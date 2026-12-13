@@ -11,7 +11,7 @@ for (const p of all) counts.set(p.data.category, (counts.get(p.data.category) ??
 const lead = featured ? posts[0] : undefined;
 const side = featured && variant === 'c' ? posts.slice(1, 3) : [];
 const rest = featured ? posts.slice(1 + side.length) : posts;
-const toolOf = (p: Post) => (p.data.tool ? getTool(p.data.tool) : undefined);
+const toolOf = (p: Post) => { const t = p.data.tool ? getTool(p.data.tool) : undefined; return t?.live ? t : undefined; };
 ---
 <div class={`gh gh-${variant}`}>
   {counts.size > 0 && (
