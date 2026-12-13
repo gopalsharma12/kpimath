@@ -379,3 +379,15 @@ main{overflow-x:clip}
   .gh-grid li:only-child .gh-snippet { grid-area: snip; -webkit-line-clamp: 5; line-clamp: 5; font-size: var(--step-0); }
   .gh-grid li:only-child .gh-foot { grid-area: foot; align-self: end; }
 }
+
+/* Guides hub, style B in the site palette: blue feature panel, yellow formula block, outlined cards with a blue top bar */
+.gh-feature { background: var(--blue); }
+.gh-answer { background: transparent; color: #fff; border-left: 4px solid var(--marker); border-radius: 0; padding: 0 0 0 1rem; }
+.gh-formula { background: var(--marker); color: var(--ink); border: 0; }
+.gh-formula:hover { background: #fff; }
+.gh-formula-label { color: var(--ink-2); }
+.gh-formula strong { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.gh-card { background: #fff; border: 2px solid var(--ink); border-top: 8px solid var(--blue); border-radius: 14px; }
+.gh-card:hover { background: var(--surface); border-color: var(--ink); border-top-color: var(--blue); }
+.gh-card .gh-tag { background: var(--surface); }
+.gh-meta { color: #fff; }
