@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import PostList from '../../components/PostList.astro';
-import { CATEGORIES } from '../../config';
+import GuideHub from '../../components/GuideHub.astro';
+import ToolCards from '../../components/ToolCards.astro';
+import { liveTools } from '../../data/tools';
 import { getPosts } from '../../lib/posts';
 const posts = await getPosts();
-const used = new Set(posts.map((p) => p.data.category));
 ---
 <BaseLayout title="Marketing metrics guides" description="Plain-English guides to marketing metrics: formulas, benchmarks and worked examples for ROAS, CAC, CLV, CTR, A/B testing and more." noindex={posts.length === 0}>
   <div class="wrap">
@@ -13,12 +13,11 @@ const used = new Set(posts.map((p) => p.data.category));
     <header class="page-head">
       <h1>Guides</h1>
       <p class="lede">How each metric is calculated, what a good number looks like and how to act on it.</p>
-      {used.size > 0 && (
-        <ul class="chips" aria-label="Topics">
-          {Object.entries(CATEGORIES).filter(([id]) => used.has(id as any)).map(([id, c]) => <li><a href={`/blog/category/${id}/`}>{c.name}</a></li>)}
-        </ul>
-      )}
     </header>
-    {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">The first guides are on ROAS and the LTV to CAC ratio.</p>}
+    {posts.length > 0 ? <GuideHub posts={posts} /> : <p class="empty">The first guides are on ROAS and the LTV to CAC ratio.</p>}
+    <section class="gh-tools" aria-labelledby="gh-tools-title">
+      <h2 id="gh-tools-title">Run the numbers yourself</h2>
+      <ToolCards tools={liveTools().slice(0, 3)} />
+    </section>
   </div>
 </BaseLayout>

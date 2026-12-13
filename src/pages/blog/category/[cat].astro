@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import PostList from '../../../components/PostList.astro';
+import GuideHub from '../../../components/GuideHub.astro';
 import { CATEGORIES, type CategoryId } from '../../../config';
 import { getPosts } from '../../../lib/posts';
 
@@ -9,11 +9,11 @@ export async function getStaticPaths() {
   const posts = await getPosts();
   // Only build categories that have at least one post (no empty pages).
   return (Object.keys(CATEGORIES) as CategoryId[])
-    .map((cat) => ({ params: { cat }, props: { posts: posts.filter((p) => p.data.category === cat) } }))
+    .map((cat) => ({ params: { cat }, props: { posts: posts.filter((p) => p.data.category === cat), all: posts } }))
     .filter((x) => x.props.posts.length > 0);
 }
 const { cat } = Astro.params as { cat: CategoryId };
-const { posts } = Astro.props;
+const { posts, all } = Astro.props;
 const c = CATEGORIES[cat];
 ---
 <BaseLayout title={`${c.name} guides`} description={`Guides on ${c.description.toLowerCase().replace(/\.$/, '')}: formulas, benchmarks and worked examples.`}>
@@ -23,6 +23,6 @@ const c = CATEGORIES[cat];
       <h1>{c.name}</h1>
       <p class="lede">{c.description}</p>
     </header>
-    <PostList posts={posts} />
+    <GuideHub posts={posts} all={all} active={cat} featured={false} />
   </div>
 </BaseLayout>
