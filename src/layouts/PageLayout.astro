@@ -1,0 +1,18 @@
+---
+// For trust and legal pages: About, Contact, Privacy, Terms, Disclaimer.
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { formatDate } from '../lib/posts';
+interface Props { title: string; description: string; updated?: string }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: title, href: Astro.url.pathname }]} />
+    <article class="doc">
+      <h1>{title}</h1>
+      {updated && <p class="muted">Last updated {formatDate(new Date(updated))}</p>}
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

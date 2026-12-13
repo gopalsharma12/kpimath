@@ -1,0 +1,20 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Disclaimer" description="Calculator results and guides on KPI Math are estimates for general information, not financial, tax or legal advice." updated="2026-12-13">
+  <h2>Estimates, not advice</h2>
+  <p>The calculators and guides on {SITE.domain} help you work out and understand marketing metrics. Their results are estimates based on the numbers you enter and the formula shown on each page. They are not financial, investment, tax, accounting or legal advice. For decisions with real money at stake, check the figures with your own data and, where it matters, a qualified professional.</p>
+
+  <h2>Benchmarks</h2>
+  <p>Benchmarks quoted in guides come from published third-party studies and public datasets, which are linked where they are used. Benchmarks vary by industry, country, platform and time period, so treat them as a rough guide rather than a target for your business.</p>
+
+  <h2>Currencies</h2>
+  <p>Calculators let you choose a currency symbol for display only. They do not convert between currencies or use live exchange rates.</p>
+
+  <h2>Advertising</h2>
+  <p>This site is supported by advertising. Ads are served by third parties such as Google and do not mean we endorse the product or company shown. Advertisers have no say in calculator results or what guides recommend.</p>
+
+  <h2>Errors</h2>
+  <p>If you spot an error in a calculator or guide, please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page link and what looks wrong. We correct confirmed errors and show the update date on the page.</p>
+</PageLayout>

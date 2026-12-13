@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, NAV, FOOTER_LINKS, LAUNCHED } from '../config';
+import { liveTools, toolUrl } from '../data/tools';
+
+interface Props {
+  title: string;          // page title without the site name
+  description: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  image?: string;
+}
+const { title, description, type = 'website', noindex = false, image } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = Astro.url.pathname === '/' ? `${SITE.name}: ${title}` : `${title} | ${SITE.name}`;
+const robots = !LAUNCHED || noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+const path = Astro.url.pathname;
+const footerTools = liveTools().slice(0, 6);
+
+const siteLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: SITE.locale },
+];
+---
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} guides`} href="/rss.xml" />
+    {LAUNCHED && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <meta name="theme-color" content="#16213a" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, SITE.url).href} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <JsonLd data={siteLd} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>kpi<span class="brand-mark">math</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <h2>{SITE.name}</h2>
+          <p>{SITE.tagline} Every calculator runs in your browser. Nothing you type is sent to us.</p>
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        </div>
+        {footerTools.length > 0 && (
+          <div>
+            <h2>Popular tools</h2>
+            <ul>{footerTools.map((t) => <li><a href={toolUrl(t.slug)}>{t.name}</a></li>)}</ul>
+          </div>
+        )}
+        <div>
+          <h2>Site</h2>
+          <ul>{FOOTER_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Privacy policy" description="How KPI Math handles data: calculators run in your browser, how advertising cookies from Google and its partners work, and your choices." updated="2026-12-13">
+  <p>This policy explains what information is collected when you use {SITE.domain} ("KPI Math", "we", "us") and what choices you have. If you have a question, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>Calculators run in your browser</h2>
+  <p>Every calculator on this site runs on your own device. The numbers you type are processed in your browser and are not sent to us or stored by us. If a calculator remembers a setting, such as your chosen currency, it is saved only in your browser's local storage, and you can clear it at any time from your browser settings.</p>
+
+  <h2>Information collected automatically</h2>
+  <p>Like most websites, our hosting provider, Cloudflare, processes technical data such as IP address, browser type and the pages requested, so that it can deliver and protect the site. We may use privacy-focused, cookie-free statistics to count page views. These statistics do not identify you.</p>
+
+  <h2>Advertising and cookies</h2>
+  <p>We use, or will use, Google AdSense to show advertising on this site. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
+  <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet. You can opt out of personalised advertising in Google's <a href="https://myadcenter.google.com/" rel="noopener">My Ad Center</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener">www.youronlinechoices.eu</a>.</p>
+  <p>Other third-party vendors and ad networks may also serve ads on this site. You can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
+
+  <h2>Your consent choices</h2>
+  <p>If you visit from the European Economic Area, the United Kingdom or Switzerland, a consent message from Google's certified consent management platform will ask for your choices before personalised ads or advertising cookies are used. You can change your choices at any time using the privacy and cookie settings link shown on the site once ads are active.</p>
+  <p>If you are a resident of a US state with a consumer privacy law, such as California, you can opt out of the sale or sharing of personal information for targeted advertising through the same settings, or by using a browser that sends a Global Privacy Control signal.</p>
+
+  <h2>Email</h2>
+  <p>If you email us, we use your email address and message only to reply to you. We do not add you to a mailing list or share your message with anyone else.</p>
+
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have the right to access, correct or delete personal information we hold about you, or to object to how it is used. Because we do not ask for accounts or store calculator inputs, we usually hold nothing beyond emails you send us. To make a request, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>Children</h2>
+  <p>This site is meant for marketing professionals and is not directed at children under 16. We do not knowingly collect information from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will update this page when our practices change, for example when advertising goes live, and change the date at the top.</p>
+</PageLayout>

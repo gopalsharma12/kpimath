@@ -1,0 +1,12 @@
+---
+/**
+ * Reserved ad container. Stays empty until AdSense is approved; then place the
+ * <ins class="adsbygoogle"> unit inside. The min-height in global.css prevents layout shift.
+ * Positions: 'after-intro' | 'mid-content' | 'end' (in-content) and 'sidebar' (desktop only).
+ */
+import { ADS_ENABLED } from '../config';
+interface Props { position: 'after-intro' | 'mid-content' | 'end' | 'sidebar' }
+const { position } = Astro.props;
+const size = position === 'sidebar' ? 'sidebar' : 'in-content';
+---
+{ADS_ENABLED && <div class="ad-slot" data-ad-position={position} data-size={size} aria-hidden="true"></div>}

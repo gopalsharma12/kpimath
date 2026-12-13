@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ToolList from '../../components/ToolList.astro';
+import { CATEGORIES } from '../../config';
+import { liveTools } from '../../data/tools';
+const tools = liveTools();
+const groups = Object.entries(CATEGORIES)
+  .map(([id, c]) => ({ id, ...c, tools: tools.filter((t) => t.category === id) }))
+  .filter((g) => g.tools.length > 0);
+---
+<BaseLayout title="Free marketing calculators" description="Free calculators for ROAS, CAC, CLV, CPM, CTR, A/B test significance and more. Each runs in your browser and shows the formula and a worked example." noindex={tools.length === 0}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Tools', href: '/tools/' }]} />
+    <header class="page-head">
+      <h1>Marketing calculators</h1>
+      <p class="lede">Each calculator works in your browser, takes any currency and explains its formula with a worked example.</p>
+    </header>
+    {groups.length > 0
+      ? groups.map((g) => (
+          <section class="section" aria-labelledby={`g-${g.id}`}>
+            <div class="section-head"><h2 id={`g-${g.id}`}>{g.name}</h2></div>
+            <ToolList tools={g.tools} />
+          </section>
+        ))
+      : <p class="empty">The first calculators, for ROAS, CAC and customer lifetime value, are being built and tested now.</p>}
+  </div>
+</BaseLayout>

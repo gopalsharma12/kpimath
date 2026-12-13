@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Contact" description="How to contact KPI Math to report an error, suggest a calculator or ask about the site.">
+  <p>The best way to reach KPI Math is by email: <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>. Messages are read by the site owner, and we aim to reply within a few working days.</p>
+  <h2>Useful things to include</h2>
+  <ul>
+    <li><strong>Reporting an error:</strong> the page link, the numbers you entered, the result you got and the result you expected.</li>
+    <li><strong>Suggesting a calculator:</strong> the metric, the inputs you would enter and how you would use the result.</li>
+    <li><strong>Privacy requests:</strong> say what you would like us to do. See the <a href="/privacy-policy/">privacy policy</a> for what we hold.</li>
+  </ul>
+  <p>We do not accept paid guest posts or paid links.</p>
+</PageLayout>

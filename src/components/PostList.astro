@@ -1,0 +1,15 @@
+---
+import { postUrl, formatDate, type Post } from '../lib/posts';
+import { CATEGORIES } from '../config';
+interface Props { posts: Post[]; headingLevel?: 'h2' | 'h3' }
+const { posts } = Astro.props;
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <h3><a href={postUrl(p)}>{p.data.title}</a></h3>
+      <p>{p.data.description}</p>
+      <p class="post-meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time> in <a href={`/blog/category/${p.data.category}/`}>{CATEGORIES[p.data.category].name}</a></p>
+    </li>
+  ))}
+</ul>

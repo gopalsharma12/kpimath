@@ -1,0 +1,30 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, AUTHORS } from '../config';
+const a = AUTHORS.gopal;
+const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: a.name, jobTitle: a.role, url: `${SITE.url}/about/`, worksFor: { '@id': `${SITE.url}/#org` }, ...(a.linkedin ? { sameAs: [a.linkedin] } : {}) };
+---
+<PageLayout title="About KPI Math" description="Who builds KPI Math, why the calculators exist and how the guides are researched, written and checked.">
+  <JsonLd data={personLd} />
+  <p>KPI Math is a set of free calculators and guides for the numbers marketers work with every day: return on ad spend, customer acquisition cost, lifetime value, click-through rate, A/B test significance and more.</p>
+
+  <h2>Who runs it</h2>
+  <p>I'm {a.name}, a digital marketing manager. My work is paid and performance marketing and the data analysis behind it. I build the calculators on KPI Math and write and edit every guide.</p>
+  {a.linkedin && <p>You can find me on <a href={a.linkedin} rel="me noopener">LinkedIn</a>.</p>}
+
+  <h2>What you will find here</h2>
+  <ul>
+    <li><strong>Calculators</strong> that run entirely in your browser. Nothing you type is sent to a server or stored by us. Each one shows the formula it uses and a worked example, so you can check the result yourself.</li>
+    <li><strong>Guides</strong> that explain a metric in plain English: how it is calculated, what a good number looks like for your channel and what to do when yours is off.</li>
+  </ul>
+
+  <h2>How the guides are made</h2>
+  <p>Drafts are written with the help of AI writing tools. I then edit every guide myself: I add examples from real campaign work, check each formula against a worked example and check each statistic against its original source, which is linked in the text. When a source or benchmark changes, the guide is updated and the update date is shown at the top.</p>
+
+  <h2>How the site is funded</h2>
+  <p>KPI Math is free to use and is supported by advertising. Ads never change what a calculator outputs or what a guide recommends. The site does not take payment for reviews or rankings.</p>
+
+  <h2>Get in touch</h2>
+  <p>Found a mistake, or want a calculator that is not here yet? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or see the <a href="/contact/">contact page</a>.</p>
+</PageLayout>

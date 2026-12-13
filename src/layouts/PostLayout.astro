@@ -1,0 +1,74 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import RelatedTool from '../components/RelatedTool.astro';
+import PostList from '../components/PostList.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Toc from '../components/Toc.astro';
+import Faq from '../components/Faq.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, AUTHORS, CATEGORIES } from '../config';
+import { formatDate, readingMinutes, wordCount, postUrl, type Post } from '../lib/posts';
+import type { MarkdownHeading } from 'astro';
+
+interface Props { post: Post; headings: MarkdownHeading[]; related: Post[] }
+const { post, headings, related } = Astro.props;
+const d = post.data;
+const author = AUTHORS[d.author];
+const cat = CATEGORIES[d.category];
+const url = new URL(postUrl(post), SITE.url).href;
+const showToc = wordCount(post.body) > 1200;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: author.name, jobTitle: author.role, url: `${SITE.url}/about/`, ...(author.linkedin ? { sameAs: [author.linkedin] } : {}) },
+  publisher: { '@id': `${SITE.url}/#org` },
+  inLanguage: SITE.locale,
+};
+---
+<BaseLayout title={d.title} description={d.description} type="article">
+  <JsonLd slot="head" data={articleLd} />
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Guides', href: '/blog/' }, { name: cat.name, href: `/blog/category/${d.category}/` }, { name: d.title, href: postUrl(post) }]} />
+    <div class="with-aside">
+      <article>
+        <header class="post-head">
+          <h1>{d.title}</h1>
+          <p class="byline">
+            <span>By <a href="/about/">{author.name}</a></span>
+            <span>Published <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></span>
+            {d.updated && <span>Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
+            <span>{readingMinutes(post.body)} min read</span>
+          </p>
+        </header>
+        {showToc && <Toc headings={headings} />}
+        <AdSlot position="after-intro" />
+        <div class="prose">
+          <slot />
+        </div>
+        <AdSlot position="end" />
+        <Faq items={d.faq} />
+        <AuthorBox id={d.author} />
+        {related.length > 0 && (
+          <section class="section" aria-labelledby="related-title">
+            <div class="section-head"><h2 id="related-title">Related guides</h2></div>
+            <PostList posts={related} />
+          </section>
+        )}
+      </article>
+      <aside class="aside">
+        <div class="aside-sticky aside">
+          <RelatedTool slug={d.tool} />
+          <AdSlot position="sidebar" />
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

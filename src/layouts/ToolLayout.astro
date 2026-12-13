@@ -1,0 +1,79 @@
+---
+/**
+ * Wrapper for every tool page (src/pages/tools/<slug>/index.astro).
+ * Slots: default = the calculator UI (an island), "explainer" = how it works,
+ * formula, worked example, interpretation. FAQ via the `faq` prop.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Faq from '../components/Faq.astro';
+import PostList from '../components/PostList.astro';
+import ToolList from '../components/ToolList.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../config';
+import { getTool, toolUrl, TOOLS } from '../data/tools';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  slug: string;
+  title: string;         // <title>, e.g. "ROAS Calculator: Return on Ad Spend"
+  description: string;
+  intro: string;         // one or two sentences under the H1
+  faq?: { q: string; a: string }[];
+  relatedTools?: string[]; // slugs
+}
+const { slug, title, description, intro, faq = [], relatedTools = [] } = Astro.props;
+const tool = getTool(slug);
+if (!tool) throw new Error(`Tool "${slug}" is missing from src/data/tools.ts`);
+const guides = (await getPosts()).filter((p) => p.data.tool === slug).slice(0, 5);
+const others = relatedTools.map((s) => TOOLS.find((t) => t.slug === s)).filter((t) => t && t.live) as typeof TOOLS;
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.name,
+  url: new URL(toolUrl(slug), SITE.url).href,
+  description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any (runs in the browser)',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': `${SITE.url}/#org` },
+};
+---
+<BaseLayout title={title} description={description}>
+  <JsonLd slot="head" data={appLd} />
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Tools', href: '/tools/' }, { name: tool.name, href: toolUrl(slug) }]} />
+    <div class="with-aside">
+      <div>
+        <header class="page-head">
+          <h1>{tool.name}</h1>
+          <p class="lede">{intro}</p>
+        </header>
+        <slot />
+        <AdSlot position="after-intro" />
+        <div class="prose">
+          <slot name="explainer" />
+        </div>
+        <AdSlot position="mid-content" />
+        <Faq items={faq} />
+        {guides.length > 0 && (
+          <section class="section" aria-labelledby="guides-title">
+            <div class="section-head"><h2 id="guides-title">Guides using this tool</h2></div>
+            <PostList posts={guides} />
+          </section>
+        )}
+        {others.length > 0 && (
+          <section class="section" aria-labelledby="others-title">
+            <div class="section-head"><h2 id="others-title">Related calculators</h2></div>
+            <ToolList tools={others} />
+          </section>
+        )}
+        <AdSlot position="end" />
+      </div>
+      <aside class="aside"><div class="aside-sticky"><AdSlot position="sidebar" /></div></aside>
+    </div>
+  </div>
+</BaseLayout>
