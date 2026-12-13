@@ -318,3 +318,14 @@ main{overflow-x:clip}
 .menu-group a:hover { background: var(--marker); color: var(--ink); text-decoration: none; }
 .nav-link, .nav-button { border-bottom-width: 3px; }
 .nav-link, .nav-button { min-height: 2.75rem; line-height: 1.2; box-sizing: border-box; }
+
+/* UX review: contrast, focus and touch targets */
+.input-wrap input::placeholder { color: #666d8f; }
+.input-wrap { border-color: #8a91b8; }
+.input-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(35,64,255,.25); }
+.input-wrap:has(input[aria-invalid='true']) { border-color: var(--bad); }
+.hero :focus-visible, .result :focus-visible, .result-panel :focus-visible, .site-footer :focus-visible { outline-color: #ffd23f; }
+.site-footer a { display: inline-block; padding-block: .45rem; }
+@media (pointer: coarse) {
+  .site-footer a, .menu-group a, #tools-menu a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+}
