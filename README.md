@@ -6,10 +6,10 @@ Astro static site for KPI Math: marketing calculators and guides. Hosted on Clou
 - `npm install` then `npm run dev` (local preview at http://localhost:4321)
 - `npm run build` writes the site to `dist/`
 
-## Cloudflare Pages settings
-- Framework preset: Astro
+## Cloudflare settings (Workers Builds)
+- Config: `wrangler.jsonc` (static assets from `dist`)
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Environment variable: `NODE_VERSION` = `22`
 
 ## Switches (src/launch.mjs)
