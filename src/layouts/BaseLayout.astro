@@ -15,7 +15,7 @@ interface Props {
   published?: string; // ISO date
   modified?: string;  // ISO date
 }
-const { title, description, type = 'website', noindex = false, image, author, published, modified } = Astro.props;
+const { title, description, type = 'website', noindex = false, image = '/og-image.png', author, published, modified } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = Astro.url.pathname === '/' ? `${SITE.name}: ${title}` : `${title} | ${SITE.name}`;
 const robots = !LAUNCHED || noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
