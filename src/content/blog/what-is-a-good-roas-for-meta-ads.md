@@ -1,16 +1,18 @@
 ---
 title: "What is a good ROAS for Meta ads? Benchmarks and break-even"
 seoTitle: "What is a good ROAS for Meta ads?"
-answer: "A good ROAS for Meta ads is any number above your break-even ROAS, which is 1 divided by your margin per sale. At a 50% margin that is 2×. One independent panel of European online shops found a median of 1.02× last-touch, so a platform-reported 3× is not the same as profit."
-description: "A good ROAS for Meta ads depends on your margin, not a fixed number. See the break-even formula, a margin table and what independent data shows."
+answer: "A good ROAS for Meta ads is any number above your break-even ROAS, which is 1 divided by your margin per sale. At a 50% margin that is 2× (a 200% target in Google Ads). One independent panel found a median of 1.02× last-touch, so a platform-reported 3× is not profit."
+description: "A good ROAS for Meta ads depends on your margin, not a fixed number. See the break-even formula, a margin table, target ROAS for Google Ads and real data."
 date: 2026-12-14
 category: ad-metrics
 tool: roas-calculator
-tags: [roas, meta ads, break-even roas, benchmarks]
+tags: [roas, meta ads, google ads, target roas, break-even roas, benchmarks]
 author: gopal
 sources:
   - title: "Google Ads Help: About Target ROAS bidding"
     url: "https://support.google.com/google-ads/answer/6268637"
+  - title: "Google Ads Help: Quality Score (a diagnostic, not a KPI)"
+    url: "https://support.google.com/google-ads/answer/2454010"
   - title: "adtribute: Good ROAS for Meta Ads 2026 (panel of European DTC brands)"
     url: "https://www.adtribute.io/data/benchmarks/meta-ads-roas"
 faq:
@@ -26,6 +28,8 @@ faq:
     a: "A very high ROAS can mean you are only reaching people who would have bought anyway, or that spend is capped too low to grow. Raising spend usually lowers ROAS, so the goal is the highest profit, not the highest ratio. This is the site's own view, not a published rule."
   - q: "What is the difference between ROAS and break-even ROAS?"
     a: "ROAS is what your ads actually returned, revenue divided by ad spend. Break-even ROAS is the lowest ROAS at which the ads stop losing money, given your margin. Compare the two: ROAS above break-even is profit on ad spend, below it is a loss."
+  - q: "How do I set target ROAS in Google Ads?"
+    a: "Google Ads writes target ROAS as a percentage: 5 in sales per 1 of spend is a 500% target. Start from your break-even ROAS, multiply by 100, then add the profit you want. A 2× break-even means a target of at least 200%. Google warns that a target set too high may limit the traffic your ads get."
   - q: "Does the same logic work for Google and Amazon ads?"
     a: "Yes. The break-even formula only uses your margin, so it works on any ad platform. Benchmarks differ by platform and by attribution method, so check each channel against its own break-even rather than against Meta numbers."
 draft: true
@@ -90,6 +94,28 @@ A store sells an item for 80. Product cost is 32 and shipping plus payment fees 
 The ad account looks profitable on one number and loses almost half its budget on the other. Neither is "right" without knowing which orders the ads really caused. What you can do is choose one source, check it against your break-even and watch the trend.
 
 <!-- [OWNER] Add ONE real example from your own campaign work here (2 to 4 sentences): the margin, the ROAS Meta showed, what you decided and what happened. Anonymise the client if needed. Delete this comment when filled. -->
+
+## What about ROAS in Google Ads?
+
+The break-even logic is identical, but Google Ads shows it differently. Target ROAS there is "the average conversion value (for example, revenue) you'd like to get for each dollar you spend on ads", and it is entered as a percentage. Google's own example is 5 in sales for 1 of spend, which is a 500% target.
+
+| Your break-even ROAS | Minimum target ROAS in Google Ads |
+| --- | --- |
+| 2.0× | 200% |
+| 2.5× | 250% |
+| 4.0× | 400% |
+
+Three points from Google's documentation matter when you pick the number:
+
+- **A target that is too high can starve the campaign.** Google warns that setting a target that is too high may limit the amount of traffic your ads get. A target at or just above break-even, raised in steps, is safer than a very ambitious one.
+- **It needs conversion history.** For Search and Shopping campaigns, Google says to have at least 15 conversions in the past 30 days at the conversion tracking level before using target ROAS.
+- **The value you track has to be right.** Target ROAS works on conversion value. If that is revenue, your break-even must use revenue margin. If you pass profit or margin as the value, the target changes accordingly. Decide this before you set the number.
+
+Google's help pages also describe Quality Score as a diagnostic that should not be optimized as a KPI, so judge Google campaigns by ROAS against break-even and by profit, not by Quality Score.
+
+Google ROAS and Meta ROAS also are not comparable one to one. Each platform counts conversions by its own rules, so compare each against its own break-even and against your independent revenue numbers.
+
+<!-- [OWNER] Add ONE real Google Ads example here (2 to 4 sentences): a Search, Shopping or Performance Max account where you set or changed a target ROAS, the break-even you worked out, the target you chose and what happened to volume and profit. Anonymise the client if needed. Delete this comment when filled. -->
 
 ## How do you improve ROAS on Meta?
 

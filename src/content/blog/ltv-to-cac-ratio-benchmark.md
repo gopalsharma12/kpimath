@@ -6,11 +6,13 @@ description: "What is a good LTV to CAC ratio? See the 3:1 guideline, how to cal
 date: 2026-12-14
 category: unit-economics
 tool: customer-lifetime-value-calculator
-tags: [ltv to cac ratio, ltv cac, customer lifetime value, cac]
+tags: [ltv to cac ratio, ltv cac, customer lifetime value, cac, google ads]
 author: gopal
 sources:
   - title: "David Skok, For Entrepreneurs: SaaS Metrics 2.0, a guide to measuring and improving what matters"
     url: "https://www.forentrepreneurs.com/saas-metrics-2/"
+  - title: "Google Ads Help: About Target ROAS bidding"
+    url: "https://support.google.com/google-ads/answer/6268637"
   - title: "IBM: What is customer lifetime value (CLV)?"
     url: "https://www.ibm.com/think/topics/customer-lifetime-value"
 faq:
@@ -26,6 +28,8 @@ faq:
     a: "The ratio says nothing about timing. Two businesses can both sit at 3:1 while one earns its acquisition cost back in 4 months and the other takes 16. A business with a long payback needs more cash to keep acquiring customers."
   - q: "How long should it take to recover CAC?"
     a: "Skok writes that many of the best SaaS businesses recover CAC in 5 to 7 months, and that profitability looks anemic when recovery stretches beyond 12 months. These figures come from SaaS, so ecommerce and other models may differ."
+  - q: "How do I use LTV to CAC with Google Ads?"
+    a: "Work out CAC from your Google Ads spend plus other acquisition costs, and compare it with gross-profit LTV for customers who came from Google. If customers repeat-buy, a first-order target ROAS can look poor while LTV to CAC is healthy. Decide which one you are managing to before setting a target."
   - q: "What is the difference between LTV to CAC and ROAS?"
     a: "ROAS compares revenue with ad spend for a campaign, usually on the first order. LTV to CAC compares a customer's lifetime gross profit with the full cost of winning them. Use ROAS to judge campaigns and LTV to CAC to judge whether the whole model works."
 draft: true
@@ -86,6 +90,18 @@ Business A needs to fund customers for more than a year before they pay back. Sk
 **4. When you are comparing different models.** The guideline comes from SaaS. A shop with a low-margin product, or a marketplace with two-sided costs, may need a different target. Compare against your own history and your own payback needs.
 
 <!-- [OWNER] Add ONE real example from your own work here (2 to 4 sentences): a client or project where the LTV to CAC ratio looked fine but payback or cash flow told a different story, or the reverse. Anonymise if needed. Delete this comment when filled. -->
+
+## How does this connect to Google Ads?
+
+Google Ads bids on conversion value. Google's help page describes target ROAS as the average conversion value you want for each dollar spent, so the number you feed it decides what it optimises for. This is the site's own reasoning from that definition:
+
+- If conversion value is **first-order revenue**, a target ROAS judges campaigns on the first sale only. That is right for one-off buyers, but it can make you cut campaigns that win customers who come back.
+- If your customers repeat-buy, work out LTV to CAC for customers from each channel and use it to set how much first-order loss you will accept. A ratio comfortably above 3:1 with acceptable payback gives room for a lower first-order target ROAS.
+- Either way, never let the target fall below what your cash can carry: payback time sets that limit.
+
+Read the first-order side in the [ROAS guide](/blog/what-is-a-good-roas-for-meta-ads/) before you decide.
+
+<!-- [OWNER] Add ONE real Google Ads example here (2 to 4 sentences): an account where you set a target ROAS or CPA using LTV rather than first-order value, what the numbers were and what happened. Anonymise the client if needed. Delete this comment when filled. -->
 
 ## How do you improve the ratio?
 
