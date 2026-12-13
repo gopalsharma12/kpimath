@@ -1,0 +1,9 @@
+---
+// Link to another tool by name only once that tool is live; plain text until then.
+import { getTool, toolUrl } from '../../data/tools';
+interface Props { slug: string; text?: string }
+const { slug, text } = Astro.props;
+const tool = getTool(slug);
+const label = text ?? tool?.name.toLowerCase() ?? slug;
+---
+{tool?.live ? <a href={toolUrl(slug)}>{label}</a> : <>{label}</>}

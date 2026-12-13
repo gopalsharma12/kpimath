@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  affix?: 'money' | 'percent' | 'times';
+  hint?: string;
+  optional?: boolean;
+  placeholder?: string;
+  example?: string;
+}
+const { id, label, affix, hint, optional = false, placeholder = '', example = '' } = Astro.props;
+const describedBy = [hint ? `${id}-hint` : '', `${id}-err`].filter(Boolean).join(' ');
+---
+<div class="field">
+  <label for={id}>{label}{optional && <span class="opt"> (optional)</span>}</label>
+  <div class="input-wrap">
+    {affix === 'money' && <span class="affix" data-money-affix aria-hidden="true"></span>}
+    <input id={id} name={id} type="text" inputmode="decimal" autocomplete="off" placeholder={placeholder} data-example={example} aria-describedby={describedBy} />
+    {affix === 'percent' && <span class="affix end" aria-hidden="true">%</span>}
+    {affix === 'times' && <span class="affix end" aria-hidden="true">×</span>}
+  </div>
+  {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="field-error" id={`${id}-err`} role="alert" hidden></p>
+</div>

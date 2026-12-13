@@ -11,7 +11,8 @@ import Faq from '../components/Faq.astro';
 import PostList from '../components/PostList.astro';
 import ToolList from '../components/ToolList.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { SITE } from '../config';
+import { SITE, AUTHORS, ADS_ENABLED } from '../config';
+import { formatDate } from '../lib/posts';
 import { getTool, toolUrl, TOOLS } from '../data/tools';
 import { getPosts } from '../lib/posts';
 
@@ -22,8 +23,10 @@ interface Props {
   intro: string;         // one or two sentences under the H1
   faq?: { q: string; a: string }[];
   relatedTools?: string[]; // slugs
+  updated: string;       // ISO date the page was last reviewed or changed
 }
-const { slug, title, description, intro, faq = [], relatedTools = [] } = Astro.props;
+const { slug, title, description, intro, faq = [], relatedTools = [], updated } = Astro.props;
+const author = AUTHORS.gopal;
 const tool = getTool(slug);
 if (!tool) throw new Error(`Tool "${slug}" is missing from src/data/tools.ts`);
 const guides = (await getPosts()).filter((p) => p.data.tool === slug).slice(0, 5);
@@ -46,14 +49,19 @@ const appLd = {
   <JsonLd slot="head" data={appLd} />
   <div class="wrap">
     <Breadcrumbs items={[{ name: 'Tools', href: '/tools/' }, { name: tool.name, href: toolUrl(slug) }]} />
-    <div class="with-aside">
+    <div class:list={['with-aside', !ADS_ENABLED && 'solo']}>
       <div>
         <header class="page-head">
           <h1>{tool.name}</h1>
           <p class="lede">{intro}</p>
+          <p class="tool-meta">By <a href="/about/">{author.name}</a> · Last updated <time datetime={updated}>{formatDate(new Date(updated))}</time></p>
         </header>
         <slot />
         <AdSlot position="after-intro" />
+        <div class="privacy-note">
+          <p><strong>Your numbers stay on your device.</strong> This calculator runs in your browser. Nothing you enter is sent to or stored on our servers.</p>
+          <p>Results are estimates for planning, not financial advice. See the <a href="/disclaimer/">disclaimer</a>.</p>
+        </div>
         <div class="prose">
           <slot name="explainer" />
         </div>
@@ -73,7 +81,7 @@ const appLd = {
         )}
         <AdSlot position="end" />
       </div>
-      <aside class="aside"><div class="aside-sticky"><AdSlot position="sidebar" /></div></aside>
+      {ADS_ENABLED && <aside class="aside"><div class="aside-sticky"><AdSlot position="sidebar" /></div></aside>}
     </div>
   </div>
 </BaseLayout>

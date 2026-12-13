@@ -1,0 +1,91 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const faq = [
+  { q: 'What is customer lifetime value (CLV)?', a: 'CLV is the total value a customer brings you over the whole time they buy from you. It is also called LTV, for lifetime value. It can be counted as revenue or, more usefully, as gross profit.' },
+  { q: 'How do I calculate CLV?', a: 'Multiply average order value by purchases per year, then by the customer lifespan in years. To get gross-profit CLV, multiply that by your gross margin. Example: 45 × 3 purchases × 4 years = 540 in revenue; at a 50% margin, 270 in gross profit.' },
+  { q: 'How do I estimate customer lifespan?', a: 'If you know your annual churn rate, lifespan in years is 1 divided by churn. A 25% annual churn rate means customers stay 1 ÷ 0.25 = 4 years on average. You can also read it from your own data by checking how long past customers kept buying. If you enter both a lifespan and a churn rate, the calculator uses the lifespan.' },
+  { q: 'Should I use revenue or gross profit?', a: 'Use gross profit when you compare CLV with what it costs to win a customer. Revenue CLV ignores what the product cost you to deliver, so it makes customers look more valuable than they are. That is why adding a gross margin gives the more useful result.' },
+  { q: 'Which gross margin should I enter?', a: 'Gross margin is the share of each sale left after the direct cost of delivering it, such as the cost of goods. Some teams also subtract payment fees and shipping so the result is closer to real profit. Use the same definition every time.' },
+  { q: 'Is this the same as LTV?', a: 'Yes. CLV and LTV are two names for the same idea. This calculator uses a simple model with no discounting, so it assumes customers keep the same order value and purchase rate throughout their lifespan.' },
+  { q: 'What does this calculator leave out?', a: 'It does not discount future profit to today\'s value and it assumes steady behaviour. Real customers spend more or less over time, and long lifespans are hard to predict, so treat the result as an estimate for planning rather than a forecast.' },
+];
+---
+<ToolLayout
+  slug="customer-lifetime-value-calculator"
+  title="Customer Lifetime Value (CLV) Calculator"
+  description="Free customer lifetime value calculator. Estimate CLV from order value, purchases per year, customer lifespan or churn rate, and gross margin."
+  intro="Estimate what a customer is worth over the whole time they buy from you, in revenue and in gross profit."
+  updated="2026-12-13"
+  faq={faq}
+  relatedTools={['cac-calculator', 'roas-calculator', 'churn-rate-calculator']}
+>
+  <Calculator>
+    <NumberField id="aov" label="Average order value" affix="money" placeholder="45" example="45" hint="What a customer spends per purchase on average." />
+    <NumberField id="frequency" label="Purchases per year" placeholder="3" example="3" hint="How often a customer buys in a year." />
+    <NumberField id="lifespan" label="Customer lifespan (years)" optional placeholder="4" example="4" hint="How long a customer keeps buying. Fill this or churn." />
+    <NumberField id="churn" label="Annual churn rate" affix="percent" optional placeholder="25" hint="Share of customers lost per year. Used when lifespan is blank." />
+    <NumberField id="margin" label="Gross margin" affix="percent" optional placeholder="50" example="50" hint="Optional. Add it to get gross-profit CLV." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>How to use the CLV calculator</h2>
+    <ol>
+      <li>Enter the average order value and how many purchases a customer makes in a year.</li>
+      <li>Enter how long customers stay, in years. If you only know your churn rate, enter that instead.</li>
+      <li>Add your gross margin to see CLV in gross profit, which is the number to compare with your acquisition cost.</li>
+      <li>Read the result, then check it against your <ToolRef slug="cac-calculator" text="customer acquisition cost" />.</li>
+    </ol>
+
+    <h2>The CLV formula</h2>
+    <p><span class="formula">CLV = average order value × purchases per year × lifespan in years</span></p>
+    <p><span class="formula">Gross-profit CLV = CLV × gross margin</span></p>
+    <p>If you use churn instead of a lifespan: <strong>lifespan = 1 ÷ annual churn rate</strong>.</p>
+
+    <h2>Worked example</h2>
+    <p>Customers spend 45 per order, buy 3 times a year and stay 4 years. Each customer is worth 45 × 3 × 4 = <strong>540</strong> in revenue. With a 50% gross margin that is 540 × 0.5 = <strong>270</strong> in gross profit.</p>
+    <p>If you only know that 25% of customers leave each year, lifespan is 1 ÷ 0.25 = 4 years, which gives the same answer.</p>
+
+    <h2>Using the result</h2>
+    <p>Set gross-profit CLV beside what it costs to win a customer. A customer worth 270 who cost 75 to acquire returns 3.6 times the acquisition cost. The same customer at a cost of 300 would not pay for themselves. Work out your acquisition cost with the <ToolRef slug="cac-calculator" text="CAC calculator" />, and your churn rate with the <ToolRef slug="churn-rate-calculator" text="churn rate calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { clv } from '../../../lib/calc/clv';
+
+  mountCalculator({
+    fields: [
+      { id: 'aov', label: 'Average order value', min: 0 },
+      { id: 'frequency', label: 'Purchases per year', minExclusive: 0 },
+      { id: 'lifespan', label: 'Customer lifespan', optional: true, minExclusive: 0 },
+      { id: 'churn', label: 'Annual churn rate', optional: true, minExclusive: 0, max: 100 },
+      { id: 'margin', label: 'Gross margin', optional: true, minExclusive: 0, max: 100 },
+    ],
+    compute(v, f) {
+      const r = clv({ aov: v.aov!, frequency: v.frequency!, lifespanYears: v.lifespan, annualChurnPct: v.churn, marginPct: v.margin });
+      if (!r) return { message: 'Enter a customer lifespan or an annual churn rate to see the result.' };
+      const years = f.num(r.lifespanYears, 2, false);
+      const rows = [
+        { label: 'Revenue per customer per year', value: f.money(r.annualRevenue) },
+        { label: r.lifespanFromChurn ? `Lifespan from ${f.num(v.churn!, 2, false)}% churn` : 'Customer lifespan', value: `${years} ${r.lifespanYears === 1 ? 'year' : 'years'}` },
+      ];
+      const hasProfit = r.profitClv !== null;
+      if (hasProfit) rows.push({ label: 'CLV in revenue', value: f.money(r.revenueClv) });
+      const caveat = 'This is a simple estimate with no discounting; it assumes customers keep the same order value and purchase rate.';
+      return {
+        label: hasProfit ? 'Customer lifetime value (gross profit)' : 'Customer lifetime value (revenue)',
+        headline: f.money(hasProfit ? r.profitClv! : r.revenueClv),
+        rows,
+        note: hasProfit
+          ? `A typical customer brings in ${f.money(r.revenueClv)} in revenue over ${years} years, of which ${f.money(r.profitClv!)} is gross profit. ${caveat}`
+          : `A typical customer brings in ${f.money(r.revenueClv)} in revenue over ${years} years. This is revenue, not profit; add a gross margin to compare it with your acquisition cost. ${caveat}`,
+        copy: `CLV ${f.money(hasProfit ? r.profitClv! : r.revenueClv)} ${hasProfit ? 'gross profit' : 'revenue'} (order value ${f.money(v.aov!)} × ${f.num(v.frequency!, 2, false)} purchases a year × ${years} years). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

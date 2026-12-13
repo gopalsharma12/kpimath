@@ -1,0 +1,87 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const faq = [
+  { q: 'What is customer acquisition cost (CAC)?', a: 'CAC is what it costs you, on average, to win one new customer. You add up everything spent on acquiring customers in a period and divide by the number of new customers won in that period.' },
+  { q: 'How do I calculate CAC?', a: 'CAC = total acquisition cost ÷ new customers. If you spent 18,000 on marketing in a month and won 240 new customers, CAC is 18,000 ÷ 240 = 75.' },
+  { q: 'Which costs should I include?', a: 'Include everything you spend to win new customers: ad spend, agency or freelancer fees, creative production, the pay of people whose work is acquiring customers, sales commissions and the software used for acquisition. Leave out money spent on keeping existing customers, such as support or loyalty offers. Whatever you choose, use the same list every period so numbers stay comparable.' },
+  { q: 'What is the difference between blended CAC and marketing-only CAC?', a: 'Blended CAC counts all acquisition costs, including sales and other costs, against all new customers. The marketing-only figure divides only your marketing spend by the same customers, so it is always lower. It is useful for comparing channels, but it understates the true cost of winning a customer.' },
+  { q: 'Which time period should I use?', a: 'Use a period long enough to smooth out noise, usually a month or a quarter, and count customers and costs from the same period. If your sales cycle is long, spend in one period produces customers in a later one, so match the costs to the customers they produced.' },
+  { q: 'What is a good CAC?', a: 'A good CAC depends on what a customer is worth. A CAC of 75 is cheap for a customer worth 500 and expensive for one worth 60. Compare CAC with customer lifetime value, ideally using gross profit rather than revenue.' },
+  { q: 'Should organic customers count?', a: 'For blended CAC, yes: count every new customer, however they arrived, against all acquisition costs. If you want the CAC of paid channels only, enter only the customers those channels produced.' },
+];
+---
+<ToolLayout
+  slug="cac-calculator"
+  title="CAC Calculator: Customer Acquisition Cost"
+  description="Free CAC calculator. Add marketing, sales and other acquisition costs, divide by new customers, and see your customer acquisition cost and where the money goes."
+  intro="Add up what you spent to win customers and divide by how many you won to see what each one cost."
+  updated="2026-12-13"
+  faq={faq}
+  relatedTools={['customer-lifetime-value-calculator', 'roas-calculator', 'cac-payback-period-calculator']}
+>
+  <Calculator>
+    <NumberField id="marketing" label="Marketing spend" affix="money" placeholder="18,000" example="18000" hint="Ads, content, creative, agency fees and tools." />
+    <NumberField id="sales" label="Sales costs" affix="money" optional placeholder="0" hint="Optional. Sales team pay and commissions for the period." />
+    <NumberField id="other" label="Other acquisition costs" affix="money" optional placeholder="0" hint="Optional. Anything else spent on winning new customers." />
+    <NumberField id="customers" label="New customers won" placeholder="240" example="240" hint="Customers who bought for the first time in the same period." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>How to use the CAC calculator</h2>
+    <ol>
+      <li>Pick a period, such as last month or last quarter.</li>
+      <li>Enter your marketing spend for that period. Add sales and other acquisition costs if you want the full picture.</li>
+      <li>Enter how many new customers you won in the same period.</li>
+      <li>Read your CAC, then compare it with what a customer is worth.</li>
+    </ol>
+
+    <h2>The CAC formula</h2>
+    <p><span class="formula">CAC = (marketing + sales + other acquisition costs) ÷ new customers</span></p>
+
+    <h2>Worked example</h2>
+    <p>A store spends 18,000 on marketing in a month and wins 240 new customers. CAC is 18,000 ÷ 240 = <strong>75</strong>.</p>
+    <p>Suppose another business spends 18,000 on marketing, 6,000 on sales and 3,000 on other costs, and wins 90 customers. Its blended CAC is 27,000 ÷ 90 = 300. Marketing alone is 18,000 ÷ 90 = 200, so counting only marketing would understate the cost of winning a customer by a third.</p>
+
+    <h2>Reading the result</h2>
+    <p>CAC on its own does not say whether you are doing well. It matters in comparison with what each customer brings in. Work out the <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value" /> for the same customers, and when ads are part of the cost, look at <ToolRef slug="roas-calculator" text="return on ad spend" /> too. The time it takes a customer to repay their CAC is covered by the <ToolRef slug="cac-payback-period-calculator" text="CAC payback period calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { cac } from '../../../lib/calc/cac';
+
+  mountCalculator({
+    fields: [
+      { id: 'marketing', label: 'Marketing spend', min: 0 },
+      { id: 'sales', label: 'Sales costs', optional: true, min: 0 },
+      { id: 'other', label: 'Other acquisition costs', optional: true, min: 0 },
+      { id: 'customers', label: 'New customers won', minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const marketing = v.marketing!, sales = v.sales ?? 0, other = v.other ?? 0, customers = v.customers!;
+      const r = cac({ marketing, sales, other, customers });
+      const rows = [
+        { label: 'Total acquisition cost', value: f.money(r.total) },
+        { label: 'New customers', value: f.num(customers, 2, false) },
+      ];
+      if (sales > 0 || other > 0) {
+        rows.push(
+          { label: 'CAC from marketing spend only', value: f.money(r.marketingOnlyCac) },
+          { label: 'Where the money went', value: `Marketing ${f.num(r.shares.marketing, 0)}%, sales ${f.num(r.shares.sales, 0)}%, other ${f.num(r.shares.other, 0)}%` },
+        );
+      }
+      return {
+        label: 'Customer acquisition cost',
+        headline: f.money(r.cac),
+        rows,
+        note: `You spent ${f.money(r.cac)} to win each new customer. Whether that is affordable depends on what a customer is worth over time, so compare it with your customer lifetime value.`,
+        copy: `CAC ${f.money(r.cac)} (${f.money(r.total)} total acquisition cost ÷ ${f.num(customers, 2, false)} new customers). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

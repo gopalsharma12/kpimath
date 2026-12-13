@@ -16,9 +16,9 @@ export interface Tool {
 }
 
 export const TOOLS: Tool[] = [
-  { slug: 'roas-calculator', name: 'ROAS calculator', keyword: 'roas calculator', summary: 'Return on ad spend from revenue and spend, with a check against your target ROAS.', category: 'ad-metrics', week: 4, live: false },
-  { slug: 'cac-calculator', name: 'CAC calculator', keyword: 'cac calculator', summary: 'Customer acquisition cost from marketing and sales spend and new customers won.', category: 'unit-economics', week: 4, live: false },
-  { slug: 'customer-lifetime-value-calculator', name: 'Customer lifetime value (CLV) calculator', keyword: 'customer lifetime value calculator', summary: 'Lifetime value from order value, purchase frequency, margin and retention.', category: 'unit-economics', week: 4, live: false },
+  { slug: 'roas-calculator', name: 'ROAS calculator', keyword: 'roas calculator', summary: 'Return on ad spend from revenue and spend, with a check against your target ROAS.', category: 'ad-metrics', week: 4, live: true },
+  { slug: 'cac-calculator', name: 'CAC calculator', keyword: 'cac calculator', summary: 'Customer acquisition cost from marketing and sales spend and new customers won.', category: 'unit-economics', week: 4, live: true },
+  { slug: 'customer-lifetime-value-calculator', name: 'Customer lifetime value (CLV) calculator', keyword: 'customer lifetime value calculator', summary: 'Lifetime value from order value, purchase frequency, margin and retention.', category: 'unit-economics', week: 4, live: true },
   { slug: 'cpm-calculator', name: 'CPM calculator', keyword: 'cpm calculator', summary: 'Cost per thousand impressions, or solve for budget or impressions.', category: 'ad-metrics', week: 5, live: false },
   { slug: 'ctr-calculator', name: 'CTR calculator', keyword: 'ctr calculator', summary: 'Click-through rate with platform benchmarks and the clicks you need for a target CTR.', category: 'ad-metrics', week: 5, live: false },
   { slug: 'statistical-significance-calculator', name: 'A/B test significance calculator', keyword: 'statistical significance calculator', summary: 'Check whether the difference between two variants is statistically significant.', category: 'experimentation', week: 6, live: false },

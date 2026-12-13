@@ -1,0 +1,31 @@
+---
+import { CURRENCIES } from '../../lib/format';
+---
+<section aria-label="Calculator" class="calculator">
+  <div class="calc-bar">
+    <div class="currency-pick">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        {CURRENCIES.map((c) => <option value={c.code}>{c.code === 'NONE' ? c.name : `${c.code}, ${c.name}`}</option>)}
+      </select>
+    </div>
+    <div class="calc-actions">
+      <button type="button" class="btn-ghost" id="use-example">Use example numbers</button>
+      <button type="button" class="btn-ghost" id="reset">Clear</button>
+    </div>
+  </div>
+  <form class="calc" id="calc" novalidate>
+    <slot />
+  </form>
+  <div class="result-panel" id="result" data-state="empty" aria-live="polite">
+    <p class="result-empty" id="result-empty">Enter your numbers above to see the result.</p>
+    <div class="result-body" id="result-body" hidden>
+      <p class="result-label" id="result-label"></p>
+      <p class="result-headline" id="result-headline"></p>
+      <dl class="result-rows" id="result-rows"></dl>
+      <p class="result-note" id="result-note" hidden></p>
+      <button type="button" class="btn" id="copy-result">Copy result</button>
+    </div>
+  </div>
+  <noscript><p class="empty">This calculator needs JavaScript. It runs in your browser and sends nothing to a server.</p></noscript>
+</section>
