@@ -1,0 +1,80 @@
+---
+// Guides hub: featured latest guide, topic filters, card grid and a calculators strip.
+// Works with 1 post or many. Filters are plain links to the category pages (no JavaScript).
+import { postUrl, formatDate, readingMinutes, type Post } from '../lib/posts';
+import { CATEGORIES, type CategoryId } from '../config';
+import { getTool, toolUrl } from '../data/tools';
+interface Props { posts: Post[]; variant?: 'a' | 'b' | 'c'; all?: Post[]; active?: CategoryId | null; featured?: boolean }
+const { posts, variant = 'a', all = posts, active = null, featured = true } = Astro.props;
+const counts = new Map<string, number>();
+for (const p of all) counts.set(p.data.category, (counts.get(p.data.category) ?? 0) + 1);
+const lead = featured ? posts[0] : undefined;
+const side = featured && variant === 'c' ? posts.slice(1, 3) : [];
+const rest = featured ? posts.slice(1 + side.length) : posts;
+const toolOf = (p: Post) => (p.data.tool ? getTool(p.data.tool) : undefined);
+---
+<div class={`gh gh-${variant}`}>
+  {counts.size > 0 && (
+    <nav class="gh-filters" aria-label="Guide topics">
+      <ul>
+        <li><a href="/blog/" aria-current={active ? undefined : 'page'}>All guides <span>{all.length}</span></a></li>
+        {Object.entries(CATEGORIES).filter(([id]) => counts.has(id)).map(([id, c]) => (
+          <li><a href={`/blog/category/${id}/`} aria-current={active === id ? 'page' : undefined} data-category={id}>{c.name} <span>{counts.get(id)}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  {lead && (
+    <div class="gh-top">
+      <article class="gh-feature">
+        <div class="gh-feature-text">
+          <p class="gh-tag" data-category={lead.data.category}>{CATEGORIES[lead.data.category].name}</p>
+          <h2><a href={postUrl(lead)}>{lead.data.title}</a></h2>
+          <p class="gh-answer">{lead.data.answer}</p>
+          <p class="gh-meta"><span>{readingMinutes(lead.body)} min read</span><span>{formatDate(lead.data.date)}</span></p>
+          <a class="gh-cta" href={postUrl(lead)}>Read the guide</a>
+        </div>
+        {toolOf(lead) && (
+          <a class="gh-formula" href={toolUrl(toolOf(lead)!.slug)}>
+            <span class="gh-formula-label">Pairs with</span>
+            <strong>{toolOf(lead)!.formula}</strong>
+            <span class="gh-formula-name">{toolOf(lead)!.name}</span>
+          </a>
+        )}
+      </article>
+      {side.length > 0 && (
+        <ul class="gh-side">
+          {side.map((p) => (
+            <li>
+              <a class="gh-card" href={postUrl(p)}>
+                <span class="gh-tag" data-category={p.data.category}>{CATEGORIES[p.data.category].name}</span>
+                <h3>{p.data.title}</h3>
+                <p class="gh-snippet">{p.data.answer}</p>
+                <span class="gh-foot"><span>{readingMinutes(p.body)} min read</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )}
+
+  {rest.length > 0 && (
+    <ul class="gh-grid">
+      {rest.map((p) => (
+        <li>
+          <a class="gh-card" href={postUrl(p)}>
+            <span class="gh-tag" data-category={p.data.category}>{CATEGORIES[p.data.category].name}</span>
+            <h3>{p.data.title}</h3>
+            <p class="gh-snippet">{p.data.answer}</p>
+            <span class="gh-foot">
+              <span>{readingMinutes(p.body)} min read</span>
+              {toolOf(p) && <span class="gh-tool">{toolOf(p)!.name}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
