@@ -8,6 +8,12 @@ const blog = defineCollection({
   loader: glob({ pattern: ['**/*.{md,mdx}', '!**/_*'], base: './src/content/blog' }),
   schema: z.object({
     title: z.string().max(70),
+    /** Shorter <title> when the headline is long. Keep it under 50 characters (the site name is added). */
+    seoTitle: z.string().max(50).optional(),
+    /** Answer-first summary shown at the top of the post and quoted by search and AI answers. 1 to 3 sentences. */
+    answer: z.string().min(60).max(360),
+    /** Sources used for facts and numbers. Shown as a list and added to the page schema. */
+    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
     description: z.string().min(70).max(160),
     slug: z.string().optional(),
     date: z.coerce.date(),

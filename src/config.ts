@@ -1,7 +1,7 @@
 export { LAUNCHED, ADS_ENABLED } from './launch.mjs';
 
 export const SITE = {
-  name: 'KPI Math',
+  name: 'kpimath.com',
   domain: 'kpimath.com',
   url: 'https://kpimath.com',
   tagline: 'Free calculators and plain-English guides for marketing metrics.',
@@ -16,7 +16,7 @@ export const AUTHORS = {
     id: 'gopal',
     name: 'Gopal Sharma',
     role: 'Digital marketing manager',
-    bio: 'Digital marketing manager working in paid and performance marketing and data analysis. Builds the calculators on KPI Math and edits every guide.',
+    bio: 'Digital marketing manager working in paid and performance marketing and data analysis. Builds the calculators on kpimath.com and edits every guide.',
     // Set these when the owner supplies them.
     photo: '' as string, // e.g. '/images/gopal-sharma.jpg' (square, 320x320)
     linkedin: 'https://www.linkedin.com/in/gopal-sharma-marketing-specialist/' as string,

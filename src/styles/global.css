@@ -1,4 +1,4 @@
-/* KPI Math design: "bold blue". Electric blue hero, white and pale-blue surfaces,
+/* kpimath.com design: "bold blue". Electric blue hero, white and pale-blue surfaces,
    yellow highlighter only on results. Schibsted Grotesk throughout. */
 :root {
   --paper: #f4f6f8;
@@ -268,3 +268,15 @@ main{overflow-x:clip}
 .field, .input-wrap { min-width: 0; }
 .input-wrap input { width: 100%; }
 .field > label { display: block; }
+
+/* ---- Answer box, sources ---- */
+.answer-box { background: var(--surface); border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; max-width: var(--measure); }
+.answer-box p { margin: 0; }
+.sources { margin-top: 2rem; font-size: var(--step--1); max-width: var(--measure); }
+.sources h2 { font-size: var(--step-1); }
+.sources ul { padding-left: 1.2em; display: grid; gap: 0.4rem; }
+.sources .note { color: var(--ink-2); }
+@media (min-width: 40rem) {
+  .result-rows { column-gap: 0; }
+  .result-rows dd { padding-left: 2rem; }
+}

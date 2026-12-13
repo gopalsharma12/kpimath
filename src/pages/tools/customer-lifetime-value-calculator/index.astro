@@ -4,6 +4,17 @@ import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
 
+const steps = [
+    'Enter the average order value and how many purchases a customer makes in a year.',
+    'Enter how long customers stay, in years. If you only know your churn rate, enter that instead.',
+    'Add your gross margin to see CLV in gross profit, which is the number to compare with your acquisition cost.',
+    'Read the result, then check it against your customer acquisition cost.',
+  ];
+const sources = [
+    { title: 'IBM: What is customer lifetime value (CLV)?', url: 'https://www.ibm.com/think/topics/customer-lifetime-value' },
+  ];
+const sourcesNote = "IBM gives the basic formula: customer value (average purchase value times purchase frequency) multiplied by average customer lifespan, and notes that fuller versions bring in gross margin. Estimating lifespan as 1 ÷ churn and the gross-margin step are this site's own simple extensions, with no discounting.";
+
 const faq = [
   { q: 'What is customer lifetime value (CLV)?', a: 'CLV is the total value a customer brings you over the whole time they buy from you. It is also called LTV, for lifetime value. It can be counted as revenue or, more usefully, as gross profit.' },
   { q: 'How do I calculate CLV?', a: 'Multiply average order value by purchases per year, then by the customer lifespan in years. To get gross-profit CLV, multiply that by your gross margin. Example: 45 × 3 purchases × 4 years = 540 in revenue; at a 50% margin, 270 in gross profit.' },
@@ -17,9 +28,12 @@ const faq = [
 <ToolLayout
   slug="customer-lifetime-value-calculator"
   title="Customer Lifetime Value (CLV) Calculator"
-  description="Free customer lifetime value calculator. Estimate CLV from order value, purchases per year, customer lifespan or churn rate, and gross margin."
-  intro="Estimate what a customer is worth over the whole time they buy from you, in revenue and in gross profit."
+  description="Free customer lifetime value calculator: estimate CLV from order value, purchases per year, lifespan or churn, and gross margin."
+  intro="Customer lifetime value (CLV) is what a customer is worth over the whole time they buy from you: order value × purchases per year × years. For example, 45 × 3 × 4 is 540 in revenue. Enter your own figures below."
   updated="2026-12-13"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['cac-calculator', 'roas-calculator', 'churn-rate-calculator']}
 >
@@ -32,14 +46,6 @@ const faq = [
   </Calculator>
 
   <div slot="explainer">
-    <h2>How to use the CLV calculator</h2>
-    <ol>
-      <li>Enter the average order value and how many purchases a customer makes in a year.</li>
-      <li>Enter how long customers stay, in years. If you only know your churn rate, enter that instead.</li>
-      <li>Add your gross margin to see CLV in gross profit, which is the number to compare with your acquisition cost.</li>
-      <li>Read the result, then check it against your <ToolRef slug="cac-calculator" text="customer acquisition cost" />.</li>
-    </ol>
-
     <h2>The CLV formula</h2>
     <p><span class="formula">CLV = average order value × purchases per year × lifespan in years</span></p>
     <p><span class="formula">Gross-profit CLV = CLV × gross margin</span></p>

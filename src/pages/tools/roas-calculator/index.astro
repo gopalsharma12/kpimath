@@ -4,6 +4,17 @@ import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
 
+const steps = [
+    'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+    'Enter the revenue your ads produced and the amount you spent on them in the same period.',
+    'Optionally add a target ROAS to see the revenue you needed and the gap.',
+    'Read the result and the plain-English line under it, then copy it if you need it for a report.',
+  ];
+const sources = [
+    { title: 'Google Ads Help: About Target ROAS bidding', url: 'https://support.google.com/google-ads/answer/6268637' },
+  ];
+const sourcesNote = "ROAS as conversion value divided by ad spend follows Google's own help page. The target comparison (revenue needed, the gap and the highest spend that reaches the target) is this site's own arithmetic on that formula.";
+
 const faq = [
   { q: 'What does ROAS mean?', a: 'ROAS stands for return on ad spend. It is the revenue your ads brought in divided by what you spent on those ads. A ROAS of 4× means 4 in revenue for every 1 spent.' },
   { q: 'How do I calculate ROAS?', a: 'Divide ad revenue by ad spend, both in the same currency. If 3,100 of ad spend produced 12,400 of revenue, ROAS is 12,400 ÷ 3,100 = 4.0, usually written 4.0× or 4:1.' },
@@ -17,9 +28,12 @@ const faq = [
 <ToolLayout
   slug="roas-calculator"
   title="ROAS Calculator: Return on Ad Spend"
-  description="Free ROAS calculator. Enter ad revenue and ad spend to get return on ad spend, compare it with a target ROAS, and see the spend or revenue that reaches it."
-  intro="Enter what your ads earned and what they cost to get your return on ad spend, and see how far it is from your target."
+  description="Free ROAS calculator: enter ad revenue and ad spend to get return on ad spend, compare it with a target, and see the spend or revenue that reaches it."
+  intro="ROAS (return on ad spend) is the revenue your ads earn divided by what you spent on them, so 12,400 of revenue from 3,100 of spend is 4.0×. Enter your own figures below to get yours, and add a target to see how far off it is."
   updated="2026-12-13"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['cac-calculator', 'customer-lifetime-value-calculator', 'break-even-roas-calculator', 'cpm-calculator']}
 >
@@ -30,14 +44,6 @@ const faq = [
   </Calculator>
 
   <div slot="explainer">
-    <h2>How to use the ROAS calculator</h2>
-    <ol>
-      <li>Choose your currency. It only changes how numbers are shown; nothing is converted.</li>
-      <li>Enter the revenue your ads produced and the amount you spent on them.</li>
-      <li>Optionally add a target ROAS to see the revenue you needed and the gap.</li>
-      <li>Read the result and the plain-English line under it, then copy it if you need it for a report.</li>
-    </ol>
-
     <h2>The ROAS formula</h2>
     <p><span class="formula">ROAS = ad revenue ÷ ad spend</span></p>
     <p>The answer is a multiple (4.0×), a ratio (4.0 : 1) or a percentage (400%). They all say the same thing.</p>

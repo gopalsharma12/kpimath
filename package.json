@@ -7,8 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "test": "node --test tests/calc.test.ts"
+    "check": "node scripts/check-seo.mjs",
+    "test": "node --test tests/calc.test.ts",
+    "verify": "astro build && node scripts/check-seo.mjs && node --test tests/calc.test.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

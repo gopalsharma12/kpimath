@@ -4,6 +4,17 @@ import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
 
+const steps = [
+    'Pick a period, such as last month or last quarter.',
+    'Enter your marketing spend for that period. Add sales and other acquisition costs for the full picture.',
+    'Enter how many new customers you won in the same period.',
+    'Read your CAC, then compare it with what a customer is worth.',
+  ];
+const sources = [
+    { title: 'LinkedIn Marketing Solutions: Customer acquisition cost', url: 'https://business.linkedin.com/marketing-solutions/success/marketing-terms/customer-acquisition-cost' },
+  ];
+const sourcesNote = "The formula, total sales and marketing expenses divided by new customers, follows LinkedIn's definition, which also lists further costs some teams include. The marketing-only figure and the split of costs are this site's own addition.";
+
 const faq = [
   { q: 'What is customer acquisition cost (CAC)?', a: 'CAC is what it costs you, on average, to win one new customer. You add up everything spent on acquiring customers in a period and divide by the number of new customers won in that period.' },
   { q: 'How do I calculate CAC?', a: 'CAC = total acquisition cost ÷ new customers. If you spent 18,000 on marketing in a month and won 240 new customers, CAC is 18,000 ÷ 240 = 75.' },
@@ -17,9 +28,12 @@ const faq = [
 <ToolLayout
   slug="cac-calculator"
   title="CAC Calculator: Customer Acquisition Cost"
-  description="Free CAC calculator. Add marketing, sales and other acquisition costs, divide by new customers, and see your customer acquisition cost and where the money goes."
-  intro="Add up what you spent to win customers and divide by how many you won to see what each one cost."
+  description="Free CAC calculator: add marketing, sales and other costs, divide by new customers, and see your customer acquisition cost and where the money goes."
+  intro="Customer acquisition cost (CAC) is the total you spend to win new customers divided by the number you won: 18,000 spent for 240 customers is 75 each. Enter your costs and customers below to find yours."
   updated="2026-12-13"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['customer-lifetime-value-calculator', 'roas-calculator', 'cac-payback-period-calculator']}
 >
@@ -31,14 +45,6 @@ const faq = [
   </Calculator>
 
   <div slot="explainer">
-    <h2>How to use the CAC calculator</h2>
-    <ol>
-      <li>Pick a period, such as last month or last quarter.</li>
-      <li>Enter your marketing spend for that period. Add sales and other acquisition costs if you want the full picture.</li>
-      <li>Enter how many new customers you won in the same period.</li>
-      <li>Read your CAC, then compare it with what a customer is worth.</li>
-    </ol>
-
     <h2>The CAC formula</h2>
     <p><span class="formula">CAC = (marketing + sales + other acquisition costs) ÷ new customers</span></p>
 
