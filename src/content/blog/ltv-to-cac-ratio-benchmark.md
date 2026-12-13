@@ -3,7 +3,7 @@ title: "LTV to CAC ratio benchmarks: what's good and when 3:1 is wrong"
 seoTitle: "LTV to CAC ratio benchmark: what is good?"
 answer: "A common guideline is an LTV to CAC ratio above 3:1, and David Skok writes that the best SaaS businesses sometimes reach 7 or 8. Treat it as a guideline only: the ratio ignores how fast you earn the money back, so check payback time too."
 description: "What is a good LTV to CAC ratio? See the 3:1 guideline, how to calculate it with gross profit, and why two businesses at 3:1 can differ hugely."
-date: 2026-12-14
+date: 2026-12-13
 category: unit-economics
 tool: customer-lifetime-value-calculator
 tags: [ltv to cac ratio, ltv cac, customer lifetime value, cac, google ads]
@@ -32,7 +32,7 @@ faq:
     a: "Work out CAC from your Google Ads spend plus other acquisition costs, and compare it with gross-profit LTV for customers who came from Google. If customers repeat-buy, a first-order target ROAS can look poor while LTV to CAC is healthy. Decide which one you are managing to before setting a target."
   - q: "What is the difference between LTV to CAC and ROAS?"
     a: "ROAS compares revenue with ad spend for a campaign, usually on the first order. LTV to CAC compares a customer's lifetime gross profit with the full cost of winning them. Use ROAS to judge campaigns and LTV to CAC to judge whether the whole model works."
-draft: true
+draft: false
 ---
 
 The LTV to CAC ratio is customer lifetime value divided by customer acquisition cost. It answers one question: for each unit of money spent winning a customer, how much do you get back over their lifetime? The usual benchmark is 3:1, and it is useful, but it hides one thing that can sink a business.

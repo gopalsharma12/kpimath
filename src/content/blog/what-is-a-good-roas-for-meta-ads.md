@@ -3,7 +3,7 @@ title: "What is a good ROAS for Meta ads? Benchmarks and break-even"
 seoTitle: "What is a good ROAS for Meta ads?"
 answer: "A good ROAS for Meta ads is any number above your break-even ROAS, which is 1 divided by your margin per sale. At a 50% margin that is 2× (a 200% target in Google Ads). One independent panel found a median of 1.02× last-touch, so a platform-reported 3× is not profit."
 description: "A good ROAS for Meta ads depends on your margin, not a fixed number. See the break-even formula, a margin table, target ROAS for Google Ads and real data."
-date: 2026-12-14
+date: 2026-12-13
 category: ad-metrics
 tool: roas-calculator
 tags: [roas, meta ads, google ads, target roas, break-even roas, benchmarks]
@@ -32,7 +32,7 @@ faq:
     a: "Google Ads writes target ROAS as a percentage: 5 in sales per 1 of spend is a 500% target. Start from your break-even ROAS, multiply by 100, then add the profit you want. A 2× break-even means a target of at least 200%. Google warns that a target set too high may limit the traffic your ads get."
   - q: "Does the same logic work for Google and Amazon ads?"
     a: "Yes. The break-even formula only uses your margin, so it works on any ad platform. Benchmarks differ by platform and by attribution method, so check each channel against its own break-even rather than against Meta numbers."
-draft: true
+draft: false
 ---
 
 If a Meta campaign shows a 3× ROAS, is that good? It is good only if your margin leaves room for it. ROAS counts revenue, not profit, so the number that matters is your **break-even ROAS**: the lowest ROAS at which your ads stop losing money.
