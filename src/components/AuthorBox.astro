@@ -1,15 +1,15 @@
 ---
-import { AUTHORS, SITE, type AuthorId } from '../config';
+import { AUTHORS, type AuthorId } from '../config';
 interface Props { id: AuthorId }
 const a = AUTHORS[Astro.props.id];
-const initials = SITE.byline.split(' ').map((w) => w[0]).join('');
+const initials = a.name.split(' ').map((w) => w[0]).join('');
 ---
 <aside class="author-box box" aria-labelledby="author-name">
-  <div class="initials" aria-hidden="true">{initials}</div>
+  {a.photo ? <img src={a.photo} alt={a.name} width="72" height="72" loading="lazy" decoding="async" /> : <div class="initials" aria-hidden="true">{initials}</div>}
   <div>
-    <h2 id="author-name">{SITE.byline}</h2>
-    <p class="role">Calculators and guides on marketing metrics</p>
-    <p>Written and checked by {a.name}, a digital marketing manager working in paid and performance marketing and data analysis.</p>
-    <p><a href="/about/">About {SITE.byline}</a>{a.linkedin && <> · <a href={a.linkedin} rel="me noopener">{a.name} on LinkedIn</a></>}</p>
+    <h2 id="author-name">{a.name}</h2>
+    <p class="role">{a.role}</p>
+    <p>{a.bio}</p>
+    <p><a href="/about/">More about the author</a>{a.linkedin && <> · <a href={a.linkedin} rel="me noopener">LinkedIn</a></>}</p>
   </div>
 </aside>
