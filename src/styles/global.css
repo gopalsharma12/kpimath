@@ -1,7 +1,5 @@
-/* KPI Math design tokens
-   Idea: a marketer's worked-sum sheet. Navy ink on cool paper, one highlighter
-   yellow used only to mark results. Bricolage Grotesque for interface and numbers,
-   Source Serif 4 for long reading. */
+/* KPI Math design: "bold blue". Electric blue hero, white and pale-blue surfaces,
+   yellow highlighter only on results. Schibsted Grotesk throughout. */
 :root {
   --paper: #f4f6f8;
   --surface: #ffffff;
@@ -178,3 +176,44 @@ p { margin: 0 0 1em; }
 .doc ul { padding-left: 1.2em; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Calculator form (shared) */
+.calc{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1.25rem}
+.calc label{display:grid;gap:.35rem;font-weight:600;font-size:var(--step--1)}
+.calc input,.calc select{font:inherit;font-weight:400;padding:.6rem .75rem;border:1px solid var(--ink-2);border-radius:var(--radius);background:var(--paper);color:var(--ink);min-height:2.75rem}
+.result{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.result b{font-size:var(--step-4);line-height:1;background:linear-gradient(transparent 55%,var(--marker) 55%);padding-inline:.1em}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0 -100vmax;z-index:-1}
+body{overflow-x:hidden}
+
+/* Variant B: bold colour block */
+:root{--paper:#ffffff;--surface:#f2f4ff;--ink:#0d1330;--ink-2:#4a5174;--rule:#dfe3f5;--link:#2340ff;--marker:#ffd23f;--blue:#2340ff;
+ --sans:'Schibsted Grotesk Variable',ui-sans-serif,system-ui,sans-serif;--serif:'Schibsted Grotesk Variable',ui-sans-serif,system-ui,sans-serif;--radius:14px}
+body{background:#fff}
+h1,h2,h3{font-weight:800}
+.site-header{background:#fff;border-bottom:0}
+.brand{color:var(--blue)}.brand-mark{color:var(--ink)}
+.hero::before{background:var(--blue)}
+.hero{color:#fff;padding-block:clamp(3.5rem,9vw,6.5rem)}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5rem);font-weight:800;letter-spacing:-.04em;max-width:12ch}
+.hero .lede{color:#dfe4ff}
+.sum{border-left:0;padding:0;gap:.75rem}
+.sum-row{background:#fff;color:var(--ink);border-radius:var(--radius);padding:.9rem 1.1rem}
+.sum-name{color:var(--ink-2)}
+.sum-eq b{background:var(--marker)}
+.box,.calc,.author-box{background:var(--surface);border:0;border-radius:18px}
+.calc input,.calc select{border:2px solid transparent;background:#fff;border-radius:10px}
+.calc input:focus,.calc select:focus{border-color:var(--blue);outline:none}
+.result b{color:var(--blue);background:none;font-size:clamp(3rem,6vw,4.5rem);font-weight:800}
+.section-head{border-bottom:0;border-top:4px solid var(--ink);padding-top:.75rem}
+.chips a{background:var(--surface);border:0;border-radius:999px;padding:.45rem 1rem}
+.related-tool{border-left:0;background:var(--blue);color:#fff}
+.related-tool p{color:#dfe4ff}
+.related-tool a.cta{background:var(--marker);color:var(--ink);border-radius:999px}
+.related-tool a.cta:hover{background:#fff}
+.prose{font-size:1.1rem;line-height:1.7}
+.site-footer{background:var(--ink);color:#b9c0e6;border-top:0}
+.site-footer a,.site-footer h2{color:#fff}
+body{font-variant-numeric:normal}
+main{overflow-x:clip}
