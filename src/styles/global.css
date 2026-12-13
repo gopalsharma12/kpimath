@@ -310,3 +310,11 @@ main{overflow-x:clip}
 .tc-sum { margin: 0; color: var(--ink-2); font-size: var(--step--1); line-height: 1.45; }
 .tc-go { margin-top: 0.4rem; font-weight: 700; color: var(--link); }
 .tool-card:hover .tc-go { text-decoration: underline; }
+
+/* Menu: outlined style */
+.menu { border-bottom: 3px solid var(--ink); border-top: 0; box-shadow: none; }
+.menu-title { border-bottom: 2px solid var(--ink); padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
+.menu-group a { padding: 0.35rem 0.5rem; margin-inline: -0.5rem; border-radius: 4px; }
+.menu-group a:hover { background: var(--marker); color: var(--ink); text-decoration: none; }
+.nav-link, .nav-button { border-bottom-width: 3px; }
+.nav-link, .nav-button { min-height: 2.75rem; line-height: 1.2; box-sizing: border-box; }
