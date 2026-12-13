@@ -7,7 +7,7 @@ export const SITE = {
   tagline: 'Free calculators and plain-English guides for marketing metrics.',
   description:
     'Free browser-based calculators for ROAS, CAC, CLV, CPM, CTR and A/B tests, with guides that show the formula and a worked example.',
-  email: 'hello@kpimath.com',
+  email: 'gopal.sharmacse@gmail.com',
   locale: 'en',
 };
 
