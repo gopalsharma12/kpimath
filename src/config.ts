@@ -19,7 +19,7 @@ export const AUTHORS = {
     bio: 'Digital marketing manager working in paid and performance marketing and data analysis. Builds the calculators on KPI Math and edits every guide.',
     // Set these when the owner supplies them.
     photo: '' as string, // e.g. '/images/gopal-sharma.jpg' (square, 320x320)
-    linkedin: '' as string,
+    linkedin: 'https://www.linkedin.com/in/gopal-sharma-marketing-specialist/' as string,
   },
 } as const;
 
