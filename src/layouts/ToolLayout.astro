@@ -15,9 +15,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Faq from '../components/Faq.astro';
 import PostList from '../components/PostList.astro';
-import ToolList from '../components/ToolList.astro';
+import ToolCards from '../components/ToolCards.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { SITE, AUTHORS, ADS_ENABLED } from '../config';
+import { SITE, ADS_ENABLED } from '../config';
 import { getTool, toolUrl, TOOLS } from '../data/tools';
 import { getPosts, formatDate } from '../lib/posts';
 
@@ -36,12 +36,11 @@ interface Props {
 const { slug, title, description, intro, steps, sources, sourcesNote, faq = [], relatedTools = [], updated } = Astro.props;
 const tool = getTool(slug);
 if (!tool) throw new Error(`Tool "${slug}" is missing from src/data/tools.ts`);
-const author = AUTHORS.gopal;
 const url = new URL(toolUrl(slug), SITE.url).href;
 const guides = (await getPosts()).filter((p) => p.data.tool === slug).slice(0, 5);
 const others = relatedTools.map((s) => TOOLS.find((t) => t.slug === s)).filter((t) => t && t.live) as typeof TOOLS;
 
-const authorLd = { '@type': 'Person', name: author.name, jobTitle: author.role, url: `${SITE.url}/about/`, ...(author.linkedin ? { sameAs: [author.linkedin] } : {}) };
+const authorLd = { '@id': `${SITE.url}/#org` };
 const appLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -66,7 +65,7 @@ const howToLd = {
   step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
 };
 ---
-<BaseLayout title={title} description={description} author={author.name} modified={updated}>
+<BaseLayout title={title} description={description} author={SITE.byline} modified={updated}>
   <JsonLd slot="head" data={[appLd, howToLd]} />
   <div class="wrap">
     <Breadcrumbs items={[{ name: 'Tools', href: '/tools/' }, { name: tool.name, href: toolUrl(slug) }]} />
@@ -75,7 +74,7 @@ const howToLd = {
         <header class="page-head">
           <h1>{tool.name}</h1>
           <p class="lede">{intro}</p>
-          <p class="tool-meta">By <a href="/about/">{author.name}</a> · Last updated <time datetime={updated}>{formatDate(new Date(updated))}</time></p>
+          <p class="tool-meta">By <a href="/about/">{SITE.byline}</a> · Last updated <time datetime={updated}>{formatDate(new Date(updated))}</time></p>
         </header>
         <slot />
         <AdSlot position="after-intro" />
@@ -106,7 +105,7 @@ const howToLd = {
         {others.length > 0 && (
           <section class="section" aria-labelledby="others-title">
             <div class="section-head"><h2 id="others-title">Related calculators</h2></div>
-            <ToolList tools={others} />
+            <ToolCards tools={others} />
           </section>
         )}
         <AdSlot position="end" />

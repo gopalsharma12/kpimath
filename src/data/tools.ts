@@ -10,27 +10,29 @@ export interface Tool {
   name: string;
   keyword: string;
   summary: string;
+  /** Short formula shown on the tool card. */
+  formula: string;
   category: CategoryId;
   week: number;
   live: boolean;
 }
 
 export const TOOLS: Tool[] = [
-  { slug: 'roas-calculator', name: 'ROAS calculator', keyword: 'roas calculator', summary: 'Return on ad spend from revenue and spend, with a check against your target ROAS.', category: 'ad-metrics', week: 4, live: true },
-  { slug: 'cac-calculator', name: 'CAC calculator', keyword: 'cac calculator', summary: 'Customer acquisition cost from marketing and sales spend and new customers won.', category: 'unit-economics', week: 4, live: true },
-  { slug: 'customer-lifetime-value-calculator', name: 'Customer lifetime value (CLV) calculator', keyword: 'customer lifetime value calculator', summary: 'Lifetime value from order value, purchase frequency, margin and retention.', category: 'unit-economics', week: 4, live: true },
-  { slug: 'cpm-calculator', name: 'CPM calculator', keyword: 'cpm calculator', summary: 'Cost per thousand impressions, or solve for budget or impressions.', category: 'ad-metrics', week: 5, live: false },
-  { slug: 'ctr-calculator', name: 'CTR calculator', keyword: 'ctr calculator', summary: 'Click-through rate with platform benchmarks and the clicks you need for a target CTR.', category: 'ad-metrics', week: 5, live: false },
-  { slug: 'statistical-significance-calculator', name: 'A/B test significance calculator', keyword: 'statistical significance calculator', summary: 'Check whether the difference between two variants is statistically significant.', category: 'experimentation', week: 6, live: false },
-  { slug: 'ab-test-sample-size-calculator', name: 'A/B test sample size and duration calculator', keyword: 'ab test sample size calculator', summary: 'Visitors per variant and days needed to detect the lift you care about.', category: 'experimentation', week: 6, live: false },
-  { slug: 'utm-builder', name: 'UTM builder', keyword: 'google utm builder', summary: 'Build single or bulk UTM links with a naming-convention check.', category: 'analytics', week: 7, live: false },
-  { slug: 'break-even-roas-calculator', name: 'Break-even ROAS calculator', keyword: 'break even roas calculator', summary: 'The lowest ROAS at which ads stop losing money, from price, COGS and fees.', category: 'ad-metrics', week: 7, live: false },
-  { slug: 'marketing-budget-calculator', name: 'Marketing budget planner', keyword: 'marketing budget calculator', summary: 'Work backwards from a revenue goal to the marketing budget it needs.', category: 'planning', week: 8, live: false },
-  { slug: 'email-marketing-roi-calculator', name: 'Email marketing ROI calculator', keyword: 'email marketing roi calculator', summary: 'Revenue and ROI of an email campaign or program from list size and rates.', category: 'planning', week: 8, live: false },
-  { slug: 'conversion-rate-calculator', name: 'Conversion rate and funnel calculator', keyword: 'conversion rate calculator', summary: 'Conversion rate for one step or a whole funnel, with the weakest stage flagged.', category: 'analytics', week: 9, live: false },
-  { slug: 'cac-payback-period-calculator', name: 'CAC payback period calculator', keyword: 'cac payback period calculator', summary: 'Months until a new customer pays back what it cost to acquire them.', category: 'unit-economics', week: 9, live: false },
-  { slug: 'churn-rate-calculator', name: 'Churn and retention rate calculator', keyword: 'churn rate calculator', summary: 'Customer churn and retention rates for any period.', category: 'unit-economics', week: 10, live: false },
-  { slug: 'cpc-calculator', name: 'CPC calculator', keyword: 'cpc calculator', summary: 'Cost per click and cost per acquisition from spend, clicks and conversions.', category: 'ad-metrics', week: 10, live: false },
+  { slug: 'roas-calculator', name: 'ROAS calculator', keyword: 'roas calculator', summary: 'Return on ad spend from revenue and spend, with a check against your target ROAS.', formula: 'revenue ÷ ad spend', category: 'ad-metrics', week: 4, live: true },
+  { slug: 'cac-calculator', name: 'CAC calculator', keyword: 'cac calculator', summary: 'Customer acquisition cost from marketing and sales spend and new customers won.', formula: 'costs ÷ new customers', category: 'unit-economics', week: 4, live: true },
+  { slug: 'customer-lifetime-value-calculator', name: 'Customer lifetime value (CLV) calculator', keyword: 'customer lifetime value calculator', summary: 'Lifetime value from order value, purchase frequency, margin and retention.', formula: 'order value × purchases × years', category: 'unit-economics', week: 4, live: true },
+  { slug: 'cpm-calculator', name: 'CPM calculator', keyword: 'cpm calculator', summary: 'Cost per thousand impressions, or solve for budget or impressions.', formula: 'cost ÷ impressions × 1,000', category: 'ad-metrics', week: 5, live: false },
+  { slug: 'ctr-calculator', name: 'CTR calculator', keyword: 'ctr calculator', summary: 'Click-through rate with platform benchmarks and the clicks you need for a target CTR.', formula: 'clicks ÷ impressions', category: 'ad-metrics', week: 5, live: false },
+  { slug: 'statistical-significance-calculator', name: 'A/B test significance calculator', keyword: 'statistical significance calculator', summary: 'Check whether the difference between two variants is statistically significant.', formula: 'two-proportion z-test', category: 'experimentation', week: 6, live: false },
+  { slug: 'ab-test-sample-size-calculator', name: 'A/B test sample size and duration calculator', keyword: 'ab test sample size calculator', summary: 'Visitors per variant and days needed to detect the lift you care about.', formula: 'baseline rate + minimum lift', category: 'experimentation', week: 6, live: false },
+  { slug: 'utm-builder', name: 'UTM builder', keyword: 'google utm builder', summary: 'Build single or bulk UTM links with a naming-convention check.', formula: 'source / medium / campaign', category: 'analytics', week: 7, live: false },
+  { slug: 'break-even-roas-calculator', name: 'Break-even ROAS calculator', keyword: 'break even roas calculator', summary: 'The lowest ROAS at which ads stop losing money, from price, COGS and fees.', formula: '1 ÷ gross margin', category: 'ad-metrics', week: 7, live: false },
+  { slug: 'marketing-budget-calculator', name: 'Marketing budget planner', keyword: 'marketing budget calculator', summary: 'Work backwards from a revenue goal to the marketing budget it needs.', formula: 'revenue goal → budget', category: 'planning', week: 8, live: false },
+  { slug: 'email-marketing-roi-calculator', name: 'Email marketing ROI calculator', keyword: 'email marketing roi calculator', summary: 'Revenue and ROI of an email campaign or program from list size and rates.', formula: '(revenue − cost) ÷ cost', category: 'planning', week: 8, live: false },
+  { slug: 'conversion-rate-calculator', name: 'Conversion rate and funnel calculator', keyword: 'conversion rate calculator', summary: 'Conversion rate for one step or a whole funnel, with the weakest stage flagged.', formula: 'conversions ÷ visitors', category: 'analytics', week: 9, live: false },
+  { slug: 'cac-payback-period-calculator', name: 'CAC payback period calculator', keyword: 'cac payback period calculator', summary: 'Months until a new customer pays back what it cost to acquire them.', formula: 'CAC ÷ monthly gross profit', category: 'unit-economics', week: 9, live: false },
+  { slug: 'churn-rate-calculator', name: 'Churn and retention rate calculator', keyword: 'churn rate calculator', summary: 'Customer churn and retention rates for any period.', formula: 'lost customers ÷ starting customers', category: 'unit-economics', week: 10, live: false },
+  { slug: 'cpc-calculator', name: 'CPC calculator', keyword: 'cpc calculator', summary: 'Cost per click and cost per acquisition from spend, clicks and conversions.', formula: 'cost ÷ clicks', category: 'ad-metrics', week: 10, live: false },
 ];
 
 export const liveTools = () => TOOLS.filter((t) => t.live);

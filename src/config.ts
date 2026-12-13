@@ -2,6 +2,8 @@ export { LAUNCHED, ADS_ENABLED } from './launch.mjs';
 
 export const SITE = {
   name: 'kpimath.com',
+  /** Name shown in bylines and author boxes. */
+  byline: 'KPI Math',
   domain: 'kpimath.com',
   url: 'https://kpimath.com',
   tagline: 'Free calculators and plain-English guides for marketing metrics.',

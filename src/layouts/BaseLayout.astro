@@ -2,7 +2,7 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '../styles/global.css';
 import JsonLd from '../components/JsonLd.astro';
-import { SITE, NAV, FOOTER_LINKS, LAUNCHED } from '../config';
+import { SITE, NAV, FOOTER_LINKS, LAUNCHED, CATEGORIES } from '../config';
 import { liveTools, toolUrl } from '../data/tools';
 
 interface Props {
@@ -21,10 +21,14 @@ const fullTitle = Astro.url.pathname === '/' ? `${SITE.name}: ${title}` : `${tit
 const robots = !LAUNCHED || noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const path = Astro.url.pathname;
 const footerTools = liveTools().slice(0, 6);
+const menuGroups = Object.entries(CATEGORIES)
+  .map(([id, c]) => ({ id, name: c.name, tools: liveTools().filter((t) => t.category === id) }))
+  .filter((g) => g.tools.length > 0);
+const otherNav = NAV.filter((n) => n.href !== '/tools/');
 
 const siteLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
-  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: SITE.locale },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: SITE.locale },
 ];
 ---
 <!doctype html>
@@ -60,7 +64,28 @@ const siteLd = [
         <a class="brand" href="/" aria-label={`${SITE.name} home`}>kpi<span class="brand-mark">math</span></a>
         <nav class="site-nav" aria-label="Main">
           <ul>
-            {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+            {menuGroups.length > 0 && (
+              <li class="nav-item" data-nav-menu data-open="false">
+                <button type="button" class="nav-link nav-button" aria-expanded="false" aria-controls="tools-menu" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>
+                  Tools
+                  <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="menu" id="tools-menu">
+                  <div class="wrap">
+                    <div class="menu-groups">
+                      {menuGroups.map((g) => (
+                        <div class="menu-group" data-category={g.id}>
+                          <p class="menu-title">{g.name}</p>
+                          <ul>{g.tools.map((t) => <li><a href={toolUrl(t.slug)}>{t.name}</a></li>)}</ul>
+                        </div>
+                      ))}
+                    </div>
+                    <p class="menu-all"><a href="/tools/">See all calculators</a></p>
+                  </div>
+                </div>
+              </li>
+            )}
+            {otherNav.map((n) => <li class="nav-item"><a class="nav-link" href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
           </ul>
         </nav>
       </div>
@@ -87,5 +112,16 @@ const siteLd = [
         </div>
       </div>
     </footer>
+    <script>
+      const item = document.querySelector<HTMLElement>('[data-nav-menu]');
+      if (item) {
+        const btn = item.querySelector('button')!;
+        const set = (open: boolean) => { item.dataset.open = String(open); btn.setAttribute('aria-expanded', String(open)); };
+        btn.addEventListener('click', () => set(item.dataset.open !== 'true'));
+        document.addEventListener('click', (e) => { if (!item.contains(e.target as Node)) set(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && item.dataset.open === 'true') { set(false); btn.focus(); } });
+        item.addEventListener('focusout', (e) => { if (!item.contains((e as FocusEvent).relatedTarget as Node | null)) set(false); });
+      }
+    </script>
   </body>
 </html>

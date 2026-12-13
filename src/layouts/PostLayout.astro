@@ -28,7 +28,7 @@ const articleLd = {
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   mainEntityOfPage: url,
-  author: { '@type': 'Person', name: author.name, jobTitle: author.role, url: `${SITE.url}/about/`, ...(author.linkedin ? { sameAs: [author.linkedin] } : {}) },
+  author: { '@id': `${SITE.url}/#org` },
   publisher: { '@id': `${SITE.url}/#org` },
   inLanguage: SITE.locale,
   articleSection: cat.name,
@@ -37,7 +37,7 @@ const articleLd = {
   ...(d.sources.length ? { citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
 };
 ---
-<BaseLayout title={d.seoTitle ?? d.title} description={d.description} type="article" author={author.name} published={d.date.toISOString()} modified={(d.updated ?? d.date).toISOString()}>
+<BaseLayout title={d.seoTitle ?? d.title} description={d.description} type="article" author={SITE.byline} published={d.date.toISOString()} modified={(d.updated ?? d.date).toISOString()}>
   <JsonLd slot="head" data={articleLd} />
   <div class="wrap">
     <Breadcrumbs items={[{ name: 'Guides', href: '/blog/' }, { name: cat.name, href: `/blog/category/${d.category}/` }, { name: d.title, href: postUrl(post) }]} />
@@ -46,7 +46,7 @@ const articleLd = {
         <header class="post-head">
           <h1>{d.title}</h1>
           <p class="byline">
-            <span>By <a href="/about/">{author.name}</a></span>
+            <span>By <a href="/about/">{SITE.byline}</a></span>
             <span>Published <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></span>
             {d.updated && <span>Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></span>}
             <span>{readingMinutes(post.body)} min read</span>

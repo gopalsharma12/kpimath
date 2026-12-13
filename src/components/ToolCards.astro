@@ -1,0 +1,16 @@
+---
+import { toolUrl, type Tool } from '../data/tools';
+interface Props { tools: Tool[] }
+---
+<ul class="tool-cards">
+  {Astro.props.tools.map((t) => (
+    <li>
+      <a class="tool-card" href={toolUrl(t.slug)} data-category={t.category}>
+        <span class="tc-formula">{t.formula}</span>
+        <h3 class="tc-name">{t.name}</h3>
+        <p class="tc-sum">{t.summary}</p>
+        <span class="tc-go">Open calculator</span>
+      </a>
+    </li>
+  ))}
+</ul>

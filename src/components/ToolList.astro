@@ -1,9 +1,0 @@
----
-import { toolUrl, type Tool } from '../data/tools';
-interface Props { tools: Tool[] }
----
-<ul class="tool-list">
-  {Astro.props.tools.map((t) => (
-    <li><a href={toolUrl(t.slug)}><span class="t-name">{t.name}</span><span class="t-sum">{t.summary}</span></a></li>
-  ))}
-</ul>

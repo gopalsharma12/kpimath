@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ToolList from '../components/ToolList.astro';
+import ToolCards from '../components/ToolCards.astro';
 import PostList from '../components/PostList.astro';
 import { SITE, CATEGORIES } from '../config';
 import { liveTools } from '../data/tools';
@@ -36,7 +36,7 @@ const usedCats = Object.entries(CATEGORIES).filter(([id]) => all.some((p) => p.d
     <section class="section" aria-labelledby="tools-title">
       <div class="section-head"><h2 id="tools-title">Calculators</h2>{tools.length > 0 && <a href="/tools/">All tools</a>}</div>
       {tools.length > 0
-        ? <ToolList tools={tools} />
+        ? <ToolCards tools={tools} />
         : <p class="empty">The first calculators, for ROAS, CAC and customer lifetime value, are being built and tested now.</p>}
     </section>
 

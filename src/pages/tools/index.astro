@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ToolList from '../../components/ToolList.astro';
+import ToolCards from '../../components/ToolCards.astro';
 import { CATEGORIES } from '../../config';
 import { liveTools } from '../../data/tools';
 const tools = liveTools();
@@ -20,7 +20,7 @@ const groups = Object.entries(CATEGORIES)
       ? groups.map((g) => (
           <section class="section" aria-labelledby={`g-${g.id}`}>
             <div class="section-head"><h2 id={`g-${g.id}`}>{g.name}</h2></div>
-            <ToolList tools={g.tools} />
+            <ToolCards tools={g.tools} />
           </section>
         ))
       : <p class="empty">The first calculators, for ROAS, CAC and customer lifetime value, are being built and tested now.</p>}
