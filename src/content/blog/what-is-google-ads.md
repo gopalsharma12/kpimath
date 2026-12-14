@@ -102,7 +102,17 @@ Keep one theme per ad group, so the ad can repeat the words people searched. To 
 
 ## Which campaign types are there?
 
-Google's "Choose the right campaign type" page groups them by goal. The main ones are Search (text ads on search results), Display (image ads on websites), Video (ads on YouTube), App, Shopping (product listings) and Performance Max, a goal-based type that runs across Google's channels from one campaign (see the [Performance Max guide](/blog/performance-max-campaigns/)). Demand Gen is a separate type for YouTube, Discover and Gmail. Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
+Google's "Choose the right campaign type" page groups campaign types by goal. The main ones:
+
+- **Search:** text ads on Google search results. Goals Google lists: sales, leads and website traffic. You choose keywords, so it captures people who are already searching.
+- **Display:** image ads on websites, apps and Google properties. Used for reach, awareness and following up with people who visited before.
+- **Video:** ads on YouTube and partner sites. Used for conversions, reach, views or a sequence of ads that tells a story.
+- **Shopping:** product listings on Google, built from the product feed in your Merchant Center account. Used by retailers to sell products online and bring people to stores.
+- **App:** promotes a mobile app across Search, Google Play, YouTube, Discover and other sites and apps. Used for installs, in-app actions and pre-registration.
+- **Performance Max:** a goal-based type that runs across Google's channels from one campaign. You give it assets and conversion goals, and Google AI decides where to show them. See the [Performance Max guide](/blog/performance-max-campaigns/).
+- **Demand Gen:** a separate type that uses image and video assets to reach people on YouTube (including Shorts), Discover, Gmail and the Google Display Network. Used to create interest before people search.
+
+Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
 
 ## How do you know if it is working?
 
