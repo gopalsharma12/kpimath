@@ -1,0 +1,103 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Enter the visitors and conversions for your control (A), the version you already had.',
+  'Enter the visitors and conversions for your variant (B), counted over the same dates.',
+  'Leave the confidence level at 95%, or set the one you decided on before the test.',
+  'Read whether the difference is statistically significant, the lift and the range it could plausibly be in.',
+];
+const sources = [
+  { title: 'NIST/SEMATECH e-Handbook of Statistical Methods: Do two samples have the same proportion of defects?', url: 'https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm' },
+];
+const sourcesNote = "The test is the two-sample z-test for proportions with a pooled proportion, as described in the NIST handbook, and it is a normal approximation that suits reasonably large samples. The two-sided p-value, the relative lift and the confidence interval for the difference (unpooled standard error) are standard statistics computed by this site. The results are estimates and do not replace a properly planned experiment.";
+
+const faq = [
+  { q: 'What does statistically significant mean in an A/B test?', a: 'It means the difference between A and B is larger than random variation alone would usually produce. At a 95% confidence level, you accept a 5% chance of calling a difference real when it was luck. It does not say the difference is large or valuable.' },
+  { q: 'How do I calculate A/B test significance?', a: 'Work out each conversion rate, pool the two groups to get a common rate, and divide the difference in rates by its standard error to get a z-score. The p-value is the chance of a gap at least that big if A and B were really the same. This calculator does all of that for you.' },
+  { q: 'What is a p-value?', a: 'The p-value is the probability of seeing a difference at least as large as yours if there were no real difference. A small p-value, below 0.05 for 95% confidence, is evidence against “no difference”. It is not the probability that B is better.' },
+  { q: 'What confidence level should I use?', a: '95% is the common default. Choose the level before you run the test, not after, and use a stricter level such as 99% when a wrong call would be costly or hard to reverse.' },
+  { q: 'Can I stop the test as soon as it is significant?', a: 'Not safely. Checking repeatedly and stopping at the first significant result inflates false positives. Decide the sample size in advance with the sample size calculator, run the test until you reach it, then check once.' },
+  { q: 'My result is not significant. Does that mean A and B are the same?', a: 'No. It means the data do not rule out chance. With too few visitors you can miss a real difference. Look at the confidence interval: if it includes both useful gains and losses, the test was too small to tell.' },
+  { q: 'Does this work for click-through rate tests?', a: 'Yes. Any pair of rates that count successes out of trials works, including clicks out of impressions or sign-ups out of visitors. It is not designed for averages such as revenue per visitor, which need a different test.' },
+];
+---
+<ToolLayout
+  slug="statistical-significance-calculator"
+  title="A/B Test Significance Calculator"
+  description="Free A/B test significance calculator: enter visitors and conversions for A and B to get the p-value, lift and confidence interval, and see the verdict."
+  intro="An A/B test result is statistically significant when the gap between A and B is bigger than chance alone would usually produce. 500 of 10,000 visitors converting on A against 580 of 10,000 on B gives a p-value of 0.012, significant at 95% confidence. Enter yours below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['ab-test-sample-size-calculator', 'conversion-rate-calculator', 'ctr-calculator']}
+>
+  <Calculator money={false}>
+    <NumberField id="va" label="Visitors in A (control)" placeholder="10,000" example="10000" hint="People who saw the original version." />
+    <NumberField id="ca" label="Conversions in A" placeholder="500" example="500" hint="Sales, sign-ups or clicks from A." />
+    <NumberField id="vb" label="Visitors in B (variant)" placeholder="10,000" example="10000" hint="People who saw the new version." />
+    <NumberField id="cb" label="Conversions in B" placeholder="580" example="580" hint="Sales, sign-ups or clicks from B." />
+    <NumberField id="conf" label="Confidence level" affix="percent" optional placeholder="95" example="95" hint="Optional. Defaults to 95%." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>How the test works</h2>
+    <p><span class="formula">z = (rate B − rate A) ÷ √[pooled rate × (1 − pooled rate) × (1 ÷ visitors A + 1 ÷ visitors B)]</span></p>
+    <p>The pooled rate is all conversions divided by all visitors. The p-value is the two-sided chance of a z-score at least this far from zero if A and B were really the same.</p>
+
+    <h2>Worked example</h2>
+    <p>A has 500 conversions from 10,000 visitors (5.0%). B has 580 from 10,000 (5.8%). The pooled rate is 1,080 ÷ 20,000 = 5.4%, and the standard error is √(0.054 × 0.946 × 0.0002) = 0.00320. The difference is 0.8 percentage points, so z = 0.008 ÷ 0.0032 = <strong>2.50</strong> and the p-value is <strong>0.012</strong>.</p>
+    <p>That is below 0.05, so the result is significant at 95% confidence. B's relative lift is 0.8 ÷ 5.0 = 16%, and the true difference plausibly sits between about +0.17 and +1.43 percentage points.</p>
+
+    <h2>Reading the result for ads and landing pages</h2>
+    <p>This is the check to run before you roll out a new ad, landing page or bid strategy on the strength of a test. In Google Ads experiments, results are only worth acting on once enough conversions have come in, so plan the size first with the <ToolRef slug="ab-test-sample-size-calculator" text="sample size calculator" />. A significant result also has to matter: check what the lift does to your <ToolRef slug="roas-calculator" text="return on ad spend" /> or <ToolRef slug="cac-calculator" text="customer acquisition cost" /> before you celebrate.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { abTest } from '../../../lib/calc/abtest';
+
+  mountCalculator({
+    fields: [
+      { id: 'va', label: 'Visitors in A', minExclusive: 0 },
+      { id: 'ca', label: 'Conversions in A', min: 0 },
+      { id: 'vb', label: 'Visitors in B', minExclusive: 0 },
+      { id: 'cb', label: 'Conversions in B', min: 0 },
+      { id: 'conf', label: 'Confidence level', optional: true, minExclusive: 50, max: 99.99 },
+    ],
+    compute(v, f) {
+      const va = v.va!, ca = v.ca!, vb = v.vb!, cb = v.cb!, conf = v.conf ?? 95;
+      if (ca > va || cb > vb) return { message: 'Conversions cannot be higher than visitors. Check both versions.' };
+      const r = abTest({ visitorsA: va, conversionsA: ca, visitorsB: vb, conversionsB: cb, confidencePct: conf });
+      const pct = (x: number, d = 2) => `${f.num(x * 100, d)}%`;
+      const signed = (x: number) => `${x >= 0 ? '+' : '−'}${f.num(Math.abs(x) * 100)} pts`;
+      const verdict = r.significant ? 'Significant' : 'Not significant';
+      const rows = [
+        { label: 'Conversion rate A', value: pct(r.rateA) },
+        { label: 'Conversion rate B', value: pct(r.rateB) },
+        { label: 'Difference (B − A)', value: signed(r.absDiff) },
+        { label: 'Relative lift', value: r.relLift == null ? 'n/a (A is 0%)' : `${r.relLift >= 0 ? '+' : '−'}${f.num(Math.abs(r.relLift) * 100, 1)}%` },
+        { label: 'p-value (two-sided)', value: r.pValue < 0.0001 ? 'below 0.0001' : f.num(r.pValue, 4) },
+        { label: 'z-score', value: f.num(r.z) },
+        { label: `${f.num(conf, 2, false)}% range for the difference`, value: `${signed(r.ciLow)} to ${signed(r.ciHigh)}` },
+      ];
+      const dir = r.absDiff >= 0 ? 'higher' : 'lower';
+      const note = r.significant
+        ? `B's conversion rate is ${dir} than A's and the gap is unlikely to be chance at ${f.num(conf, 2, false)}% confidence. Significant does not mean large: check what the lift is worth in money, and that you ran the test to the size you planned.`
+        : `The data do not rule out chance at ${f.num(conf, 2, false)}% confidence. That does not prove A and B are the same: the test may be too small. If the range includes both useful gains and losses, collect more visitors before deciding.`;
+      return {
+        label: `A/B test result at ${f.num(conf, 2, false)}% confidence`,
+        headline: verdict,
+        rows,
+        note,
+        copy: `A/B test: A ${pct(r.rateA)} (${ca}/${va}) vs B ${pct(r.rateB)} (${cb}/${vb}), p = ${f.num(r.pValue, 4)}, ${verdict.toLowerCase()} at ${f.num(conf, 2, false)}% confidence. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
