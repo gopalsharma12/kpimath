@@ -63,6 +63,8 @@ Text ads that appear on the Google results page when people search for related p
 
 ### Performance Max
 
+Performance Max is Google's goal-based campaign type that runs across all Google Ads inventory from one campaign. Read the full [Performance Max guide](/blog/performance-max-campaigns/).
+
 An AI-driven, goal-based campaign that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. You provide as much as you have: text, images and videos in asset groups, plus conversion goals and optionally a ROAS or CPA target. It targets based on that and builds its own variations from what you supplied. Google says to use it when you want to maximise performance without restricting where your ads appear, and that it can complement keyword-based Search. You give up some control over placement, so judge it on results.
 
 ### Display

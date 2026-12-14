@@ -1,0 +1,94 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Enter how many customers you had at the start of the period.',
+  'Enter how many of those customers left during the period.',
+  'Optionally enter the period length in months and the new customers you added.',
+  'Read churn, retention, expected customer lifetime and the monthly and yearly equivalents.',
+];
+const sources = [
+  { title: 'Corporate Finance Institute: Churn rate', url: 'https://corporatefinanceinstitute.com/resources/accounting/churn-rate/' },
+];
+const sourcesNote = "Customer churn as customers lost during a period divided by customers at the start of the period follows the Corporate Finance Institute. Retention as 100% minus churn, the expected lifetime (1 ÷ churn) and the monthly and yearly equivalents are this site's own arithmetic. They assume the churn rate stays constant, which real customer bases rarely do.";
+
+const faq = [
+  { q: 'What is churn rate?', a: 'Churn rate is the share of customers who leave over a period. In subscription businesses it is the proportion of customers who end their subscription in that time. A 5% monthly churn means 5 in every 100 customers at the start of the month are gone by the end.' },
+  { q: 'How do I calculate churn rate?', a: 'Divide the customers you lost during the period by the customers you had at the start of it, then multiply by 100. Losing 50 of 1,000 customers is 50 ÷ 1,000 = 5%. Do not count customers who joined during the period as part of the starting number.' },
+  { q: 'What is retention rate?', a: 'Retention is the other side of churn: the share who stayed. It is 100% minus the churn rate, so 5% churn means 95% retention.' },
+  { q: 'What is customer lifetime from churn?', a: 'If churn stays constant, the average customer lasts about 1 ÷ churn periods. At 5% monthly churn that is 20 months. It is an estimate that falls apart if your churn rate changes as customers get older.' },
+  { q: 'How do I turn monthly churn into yearly churn?', a: 'Not by multiplying by 12, because churn compounds. Keep (1 − monthly churn) to the power of 12 and subtract from 1. 5% monthly churn is 1 − 0.95¹², or about 46% of customers lost over a year.' },
+  { q: 'What is a good churn rate?', a: 'It depends on the business model, price and customer type, and this page gives no single target. Track your own rate over time and by customer group, and look for changes.' },
+  { q: 'Does this work for non-subscription businesses?', a: 'It works wherever you can say who has left, for example members, accounts or retained clients. For shops with one-off buyers, "lost" is harder to define, so use repeat purchase rate or a time-since-last-order rule instead.' },
+];
+---
+<ToolLayout
+  slug="churn-rate-calculator"
+  title="Churn Rate Calculator"
+  description="Free churn rate calculator: enter customers at the start and customers lost to get churn, retention, expected lifetime and monthly and yearly equivalents."
+  intro="Churn rate is the share of customers who leave in a period: customers lost ÷ customers at the start. Losing 50 of 1,000 customers in a month is 5% churn, 95% retention and an expected customer lifetime of 20 months. Enter your own figures below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['customer-lifetime-value-calculator', 'cac-payback-period-calculator', 'cac-calculator']}
+>
+  <Calculator money={false}>
+    <NumberField id="start" label="Customers at the start" placeholder="1,000" example="1000" hint="Customers you had on day one of the period." />
+    <NumberField id="lost" label="Customers lost" placeholder="50" example="50" hint="Of those, how many left during the period." />
+    <NumberField id="added" label="New customers added" optional placeholder="80" example="80" hint="Optional. Joined during the period, for the closing count." />
+    <NumberField id="months" label="Period length in months" optional placeholder="1" example="1" hint="Optional. Defaults to 1. Use 3 for a quarter, 12 for a year." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The churn formula</h2>
+    <p><span class="formula">churn rate = customers lost ÷ customers at the start × 100</span></p>
+    <p><span class="formula">retention = 100% − churn · expected lifetime = 1 ÷ churn</span></p>
+
+    <h2>Worked example</h2>
+    <p>A service starts the month with 1,000 customers and loses 50, while adding 80 new ones. Churn is 50 ÷ 1,000 = <strong>5%</strong> and retention is 95%. The customer count ends at 1,000 − 50 + 80 = 1,030, so the business grew even with churn.</p>
+    <p>At a constant 5% monthly churn, the average customer stays about 1 ÷ 0.05 = 20 months, and over a year the compounded churn is 1 − 0.95¹² = <strong>46.0%</strong>, not 60%.</p>
+
+    <h2>What to do with it</h2>
+    <p>Churn is the number that turns a one-off acquisition cost into lifetime value. Plug it into the <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value calculator" /> to value a customer, and into the <ToolRef slug="cac-payback-period-calculator" text="CAC payback period calculator" /> to see whether customers stay long enough to repay their <ToolRef slug="cac-calculator" text="acquisition cost" />. If you pay for ads to replace churned customers, a lower churn rate lets the same ad spend grow the base instead.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { churn } from '../../../lib/calc/churn';
+
+  mountCalculator({
+    fields: [
+      { id: 'start', label: 'Customers at the start', minExclusive: 0 },
+      { id: 'lost', label: 'Customers lost', min: 0 },
+      { id: 'added', label: 'New customers added', optional: true, min: 0 },
+      { id: 'months', label: 'Period length in months', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const start = v.start!, lost = v.lost!, months = v.months ?? 1;
+      if (lost > start) return { message: 'Customers lost cannot be higher than customers at the start. Do not count people who joined during the period.' };
+      const r = churn({ start, lost, added: v.added, periodMonths: months });
+      const unit = months === 1 ? 'month' : `${f.num(months, 2, false)}-month period`;
+      const rows = [
+        { label: 'Retention rate', value: `${f.num(r.retentionPct)}%` },
+        { label: 'Customers kept', value: f.num(start - lost, 0) },
+        { label: months === 1 ? 'Expected customer lifetime' : 'Expected lifetime in periods', value: r.lifetimePeriods != null ? (months === 1 ? `${f.num(r.lifetimePeriods, 1)} months` : `${f.num(r.lifetimePeriods, 1)} periods (${f.num(r.lifetimePeriods * months, 1)} months)`) : 'No churn yet' },
+      ];
+      if (months !== 1) rows.push({ label: 'Equivalent monthly churn', value: `${f.num(r.monthlyChurnPct)}%` });
+      rows.push({ label: 'Equivalent yearly churn (compounded)', value: `${f.num(r.annualChurnPct)}%` });
+      if (r.end != null) rows.push({ label: 'Customers at the end', value: f.num(r.end, 0) });
+      return {
+        label: `Churn rate per ${unit}`,
+        headline: `${f.num(r.churnPct)}%`,
+        rows,
+        note: `You lost ${f.num(lost, 0)} of ${f.num(start, 0)} customers. If this rate held, about ${f.num(r.annualChurnPct, 0)}% of a year's starting customers would leave within twelve months. Churn rarely stays constant, so check it by customer group and over time.`,
+        copy: `Churn ${f.num(r.churnPct)}% per ${unit} (${f.num(lost, 0)} lost of ${f.num(start, 0)}), retention ${f.num(r.retentionPct)}%. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

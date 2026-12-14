@@ -6,6 +6,15 @@ import { clv } from '../src/lib/calc/clv.ts';
 import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
 import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
+import { normCdf, normInv } from '../src/lib/calc/stats.ts';
+import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
+import { breakEven } from '../src/lib/calc/breakeven.ts';
+import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
+import { planBudget } from '../src/lib/calc/budget.ts';
+import { emailRoi } from '../src/lib/calc/email.ts';
+import { funnel } from '../src/lib/calc/funnel.ts';
+import { payback } from '../src/lib/calc/payback.ts';
+import { churn } from '../src/lib/calc/churn.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -121,4 +130,136 @@ test('CPC and CPA: hand-calculated cases', () => {
   const c = cpc(500, 250, 0);
   assert.equal(c.cpa, null);
   assert.equal(c.conversionRatePct, 0);
+});
+
+test('Normal distribution helpers', () => {
+  close(normCdf(0), 0.5, 1e-7);
+  close(normCdf(1.96), 0.9750021, 1e-6);
+  close(normInv(0.975), 1.959964, 1e-5);
+  close(normInv(0.8), 0.841621, 1e-5);
+  close(normInv(0.995), 2.575829, 1e-5);
+});
+
+test('A/B significance: hand-calculated case', () => {
+  // A 500/10,000 = 5.0%, B 580/10,000 = 5.8%; pooled 0.054, se 0.0031964, z 2.503
+  const r = abTest({ visitorsA: 10000, conversionsA: 500, visitorsB: 10000, conversionsB: 580, confidencePct: 95 });
+  close(r.rateA, 0.05); close(r.rateB, 0.058);
+  close(r.relLift!, 0.16);
+  close(r.z, 2.503, 1e-3);
+  close(r.pValue, 0.0123, 5e-4);
+  assert.equal(r.significant, true);
+  close(r.ciLow, 0.0017, 1e-4); close(r.ciHigh, 0.0143, 1e-4);
+  const n = abTest({ visitorsA: 1000, conversionsA: 50, visitorsB: 1000, conversionsB: 58, confidencePct: 95 });
+  assert.equal(n.significant, false);
+  assert.equal(abTest({ visitorsA: 100, conversionsA: 0, visitorsB: 100, conversionsB: 0, confidencePct: 95 }).pValue, 1);
+});
+
+test('A/B sample size: hand-calculated case', () => {
+  // 5% baseline, +20% relative -> 6%; n = 2 x 7.8489 x 0.055 x 0.945 / 0.0001 = 8,159
+  const r = sampleSize({ baselinePct: 5, relLiftPct: 20, confidencePct: 95, powerPct: 80, dailyVisitors: 1000 })!;
+  close(r.targetPct, 6);
+  assert.ok(Math.abs(r.perVariant - 8159) <= 1, String(r.perVariant));
+  assert.equal(r.total, r.perVariant * 2);
+  assert.equal(r.days, Math.ceil(r.total / 1000));
+  assert.equal(sampleSize({ baselinePct: 60, relLiftPct: 80, confidencePct: 95, powerPct: 80 }), null);
+});
+
+test('Break-even ROAS: hand-calculated cases', () => {
+  // AOV 80, COGS 40, other 8 -> profit 32, margin 40%, break-even ROAS 2.5, CPA 32
+  const r = breakEven({ aov: 80, cogs: 40, other: 8, targetProfitPct: 10 })!;
+  assert.equal(r.profitPerOrder, 32);
+  close(r.marginPct, 40);
+  close(r.breakEvenRoas, 2.5);
+  assert.equal(r.breakEvenCpa, 32);
+  close(r.targetRoas!, 1 / 0.3); // 3.333
+  const t = breakEven({ aov: 100, cogs: 70, targetProfitPct: 35 })!;
+  assert.equal(t.targetRoas, null);
+  assert.equal(t.targetReachable, false);
+  assert.equal(breakEven({ aov: 50, cogs: 50 }), null);
+  assert.equal(breakEven({ aov: 50, cogs: 40, other: 15 }), null);
+});
+
+test('UTM builder', () => {
+  assert.equal(tidyValue('  Summer Sale  '), 'summer-sale');
+  const a = buildUtmUrl('https://example.com/shoes', { source: 'Newsletter', medium: 'Email', campaign: 'Summer Sale' });
+  assert.equal(a.url, 'https://example.com/shoes?utm_source=newsletter&utm_medium=email&utm_campaign=summer-sale');
+  const b = buildUtmUrl('https://example.com/p?ref=1&utm_source=old#top', { source: 'google', medium: 'cpc', campaign: 'brand', term: 'red shoes', content: 'ad-a', id: '123' });
+  assert.equal(b.url, 'https://example.com/p?ref=1&utm_id=123&utm_source=google&utm_medium=cpc&utm_campaign=brand&utm_term=red-shoes&utm_content=ad-a#top');
+  assert.ok(b.warnings.some((w) => w.includes('replaced')));
+  const c = buildUtmUrl('https://example.com', { source: 'Google', medium: 'cpc', campaign: 'x y' }, false);
+  assert.equal(c.url, 'https://example.com/?utm_source=Google&utm_medium=cpc&utm_campaign=x%20y');
+  assert.equal(c.warnings.length, 2);
+  assert.ok(buildUtmUrl('example.com', { source: 'a', medium: 'b', campaign: 'c' }).error);
+  assert.ok(buildUtmUrl('https://example.com', { source: 'a', medium: '', campaign: '' }).error!.includes('utm_medium, utm_campaign'));
+});
+
+test('Marketing budget planner: hand-calculated case', () => {
+  // goal 120,000 / AOV 80 = 1,500 orders; / 2.5% = 60,000 clicks; x 0.60 = 36,000
+  const r = planBudget({ revenueGoal: 120000, aov: 80, convPct: 2.5, cpc: 0.6, months: 12 });
+  close(r.orders, 1500);
+  close(r.clicks, 60000);
+  close(r.budget, 36000);
+  close(r.budgetPctOfRevenue, 30);
+  close(r.roas, 120000 / 36000);
+  close(r.cpa, 24);
+  close(r.perMonth!, 3000);
+  assert.equal(planBudget({ revenueGoal: 1000, aov: 10, convPct: 5, cpc: 1 }).perMonth, null);
+});
+
+test('Email marketing ROI: hand-calculated case', () => {
+  // 20,000 sent, 2.5% click = 500, 3% convert = 15 orders, x 60 = 900 revenue, cost 400
+  const r = emailRoi({ sent: 20000, clickPct: 2.5, convPct: 3, aov: 60, cost: 400, marginPct: 50 });
+  close(r.clicks, 500);
+  close(r.orders, 15);
+  close(r.revenue, 900);
+  close(r.roiRevenuePct!, 125);
+  close(r.grossProfit!, 450);
+  close(r.roiProfitPct!, 12.5);
+  close(r.revenuePerEmail, 0.045);
+  close(r.costPerOrder!, 400 / 15);
+  const z = emailRoi({ sent: 1000, clickPct: 0, convPct: 5, aov: 50, cost: 0 });
+  assert.equal(z.roiRevenuePct, null);
+  assert.equal(z.costPerOrder, null);
+});
+
+test('Funnel: hand-calculated case', () => {
+  const r = funnel([10000, 2400, 900, 400]);
+  close(r.overallPct, 4);
+  close(r.steps[0].ratePct, 24);
+  close(r.steps[1].ratePct, 37.5);
+  close(r.steps[2].ratePct, 44.4444444, 1e-6);
+  assert.equal(r.biggestDrop, 0);
+  const two = funnel([1000, 50]);
+  close(two.overallPct, 5);
+  assert.equal(two.steps.length, 1);
+});
+
+test('CAC payback: hand-calculated cases', () => {
+  const a = payback({ cac: 200, monthlyRevenue: 100, marginPct: 75 })!;
+  close(a.monthlyProfit, 75);
+  close(a.months, 200 / 75); // CFI example, 2.67 months
+  assert.equal(a.monthsWithChurn, null);
+  // CAC 600, 70/month profit, 3% churn: n = ln(1 - 600 x 0.03 / 70) / ln(0.97) = 9.76
+  const b = payback({ cac: 600, monthlyRevenue: 100, marginPct: 70, churnPct: 3 })!;
+  close(b.months, 600 / 70);
+  close(b.monthsWithChurn!, Math.log(1 - 18 / 70) / Math.log(0.97), 1e-9);
+  assert.ok(Math.abs(b.monthsWithChurn! - 9.76) < 0.01);
+  close(b.lifetimeProfit!, 70 / 0.03);
+  // never pays back: lifetime profit 70 / 0.2 = 350 < CAC 600
+  assert.equal(payback({ cac: 600, monthlyRevenue: 100, marginPct: 70, churnPct: 20 })!.monthsWithChurn, Infinity);
+  assert.equal(payback({ cac: 100, monthlyRevenue: 0, marginPct: 50 }), null);
+});
+
+test('Churn: hand-calculated cases', () => {
+  const r = churn({ start: 1000, lost: 50, added: 80 });
+  close(r.churnPct, 5);
+  close(r.retentionPct, 95);
+  assert.equal(r.end, 1030);
+  close(r.lifetimePeriods!, 20);
+  close(r.monthlyChurnPct, 5);
+  close(r.annualChurnPct, (1 - Math.pow(0.95, 12)) * 100); // 45.96
+  const q = churn({ start: 400, lost: 40, periodMonths: 3 });
+  close(q.churnPct, 10);
+  close(q.monthlyChurnPct, (1 - Math.pow(0.9, 1 / 3)) * 100, 1e-9);
+  assert.equal(churn({ start: 100, lost: 0 }).lifetimePeriods, null);
 });

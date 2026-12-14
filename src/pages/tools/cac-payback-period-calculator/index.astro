@@ -1,0 +1,104 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter your customer acquisition cost (CAC), from the CAC calculator if you need to work it out.',
+  'Enter the revenue one customer brings in each month and your gross margin.',
+  'Optionally add monthly churn to see the payback when some customers leave before repaying.',
+];
+const sources = [
+  { title: 'Corporate Finance Institute: CAC payback period', url: 'https://corporatefinanceinstitute.com/resources/valuation/cac-payback-period/' },
+];
+const sourcesNote = "The basic formula, CAC divided by monthly revenue per customer times gross margin, follows the Corporate Finance Institute. The churn-adjusted payback, which assumes customers leave at a constant monthly rate and stop paying, and the lifetime profit line are this site's own arithmetic. This page gives no target period, because published targets differ by business model.";
+
+const faq = [
+  { q: 'What is CAC payback period?', a: 'It is how many months it takes a new customer’s gross profit to repay what it cost to win them. It is CAC divided by monthly revenue per customer multiplied by gross margin.' },
+  { q: 'How do I calculate CAC payback period?', a: 'Divide CAC by monthly gross profit per customer. With a CAC of 600 and a customer paying 100 a month at a 70% margin, monthly gross profit is 70 and payback is 600 ÷ 70 = 8.6 months.' },
+  { q: 'Why use gross margin and not revenue?', a: 'Revenue includes the cost of serving the customer, which you never keep. Using gross profit counts only what is left to repay the acquisition cost, so the payback period is longer and more honest.' },
+  { q: 'What does adding churn change?', a: 'The simple formula assumes every customer stays until they have repaid. If some leave first, repayment takes longer, and if too many leave it never happens. At 3% monthly churn, the same example takes about 9.8 months instead of 8.6.' },
+  { q: 'What is a good CAC payback period?', a: 'There is no single answer, and this page gives none. Shorter is safer because you get cash back sooner, but the right length depends on your margins, cash and how long customers stay. Compare it with how long customers actually stay.' },
+  { q: 'Does this work for one-off purchases?', a: 'Only loosely. It suits subscriptions or repeat buyers with regular revenue. For a single purchase, compare CAC with the gross profit of the first order, which is your break-even cost per acquisition.' },
+  { q: 'How does payback relate to LTV to CAC?', a: 'LTV to CAC compares total lifetime value with the cost of winning the customer, while payback shows how fast you get the cost back. A healthy ratio with a very long payback can still strain cash.' },
+];
+---
+<ToolLayout
+  slug="cac-payback-period-calculator"
+  title="CAC Payback Period Calculator"
+  description="Free CAC payback period calculator: divide acquisition cost by monthly gross profit per customer, and see how churn stretches the months to payback."
+  intro="CAC payback period is the number of months a customer's gross profit takes to repay what it cost to acquire them: CAC ÷ (monthly revenue × gross margin). A 600 CAC with 70 of monthly gross profit pays back in 8.6 months. Enter your own figures below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['cac-calculator', 'customer-lifetime-value-calculator', 'churn-rate-calculator', 'break-even-roas-calculator']}
+>
+  <Calculator>
+    <NumberField id="cac" label="Customer acquisition cost (CAC)" affix="money" placeholder="600" example="600" hint="What it costs to win one customer." />
+    <NumberField id="rev" label="Revenue per customer per month" affix="money" placeholder="100" example="100" hint="What one customer pays you each month." />
+    <NumberField id="margin" label="Gross margin" affix="percent" placeholder="70" example="70" hint="Share of that revenue left after direct costs." />
+    <NumberField id="churn" label="Monthly churn" affix="percent" optional placeholder="3" example="3" hint="Optional. Share of customers who leave each month." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The payback formulas</h2>
+    <p><span class="formula">CAC payback (months) = CAC ÷ (monthly revenue per customer × gross margin)</span></p>
+    <p>With churn <em>c</em> per month and monthly gross profit <em>g</em>, the months to repay are ln(1 − CAC × c ÷ g) ÷ ln(1 − c). If CAC is at least g ÷ c, the customer's lifetime profit never covers it.</p>
+
+    <h2>Worked example</h2>
+    <p>A subscription costs 600 to acquire. The customer pays 100 a month and the gross margin is 70%, so monthly gross profit is 70. Payback is 600 ÷ 70 = <strong>8.6 months</strong>.</p>
+    <p>With 3% of customers leaving each month, the expected lifetime profit per customer is 70 ÷ 0.03 = 2,333, and the months to repay stretch to <strong>9.8</strong>. At 12% monthly churn, lifetime profit is only 583, below the 600 CAC, so the average customer never pays back.</p>
+
+    <h2>Using it with your ad costs</h2>
+    <p>Work out CAC with the <ToolRef slug="cac-calculator" text="CAC calculator" />, including ad spend and sales costs, then check churn with the <ToolRef slug="churn-rate-calculator" text="churn calculator" />. For a longer view, compare lifetime value with CAC using the <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value calculator" />. In Google Ads, a Target CPA that is above what you can recover within your payback window will drain cash even when the campaign looks busy.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { payback } from '../../../lib/calc/payback';
+
+  mountCalculator({
+    fields: [
+      { id: 'cac', label: 'CAC', min: 0 },
+      { id: 'rev', label: 'Revenue per customer per month', minExclusive: 0 },
+      { id: 'margin', label: 'Gross margin', minExclusive: 0, max: 100 },
+      { id: 'churn', label: 'Monthly churn', optional: true, min: 0, max: 100 },
+    ],
+    compute(v, f) {
+      const r = payback({ cac: v.cac!, monthlyRevenue: v.rev!, marginPct: v.margin!, churnPct: v.churn });
+      if (!r) return null;
+      const rows = [
+        { label: 'Gross profit per customer per month', value: f.money(r.monthlyProfit) },
+        { label: 'Payback in years', value: f.num(r.months / 12) },
+      ];
+      let headline = `${f.num(r.months, 1)} months`;
+      let label = 'CAC payback period';
+      let note = `At ${f.money(r.monthlyProfit)} of gross profit a month, a customer repays their ${f.money(v.cac!)} acquisition cost in about ${f.num(r.months, 1)} months, if they stay that long.`;
+      if (r.monthsWithChurn != null) {
+        rows.unshift({ label: 'Simple payback, no churn', value: `${f.num(r.months, 1)} months` });
+        rows.push({ label: 'Lifetime gross profit per customer', value: f.money(r.lifetimeProfit!) });
+        if (Number.isFinite(r.monthsWithChurn)) {
+          label = `CAC payback with ${f.num(v.churn!, 2, false)}% monthly churn`;
+          headline = `${f.num(r.monthsWithChurn, 1)} months`;
+          note = `With ${f.num(v.churn!, 2, false)}% of customers leaving each month, the average customer repays the ${f.money(v.cac!)} in about ${f.num(r.monthsWithChurn, 1)} months, against ${f.num(r.months, 1)} without churn. Lifetime gross profit is ${f.money(r.lifetimeProfit!)}.`;
+        } else {
+          label = 'CAC payback with churn';
+          headline = 'Never repaid';
+          note = `At ${f.num(v.churn!, 2, false)}% monthly churn the average customer brings in only ${f.money(r.lifetimeProfit!)} of gross profit over their lifetime, which is less than the ${f.money(v.cac!)} it cost to acquire them. Lower CAC, raise margin or reduce churn.`;
+        }
+      }
+      return {
+        label,
+        headline,
+        rows,
+        note,
+        copy: `CAC payback ${headline} (CAC ${f.money(v.cac!)}, monthly gross profit ${f.money(r.monthlyProfit)}${v.churn != null ? `, ${f.num(v.churn, 2, false)}% monthly churn` : ''}). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
