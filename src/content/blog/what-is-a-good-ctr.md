@@ -30,7 +30,7 @@ faq:
     a: "Use it to find problems, not as a goal. Google describes Quality Score as a diagnostic that should not be optimised or aggregated with the rest of your data. Expected CTR is one of its inputs, so low expected CTR is a hint to review ad relevance."
   - q: "What is a good CTR for Meta ads?"
     a: "This guide does not give a Meta number, because no published benchmark with a clear method is cited here. Compare your own account over time and compare ads against each other, and check any benchmark you find for its sample and date range before trusting it."
-draft: true
+draft: false
 ---
 
 Click-through rate (CTR) is the share of people who see your ad and click it. It is clicks divided by impressions, and it is one of the first numbers anyone reads in an ad account. What counts as good depends heavily on where the ad runs.

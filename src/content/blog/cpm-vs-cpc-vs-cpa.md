@@ -30,7 +30,7 @@ faq:
     a: "No. A low CPA only matters against what a conversion is worth. If sales are worth little, a cheap CPA can still lose money. Compare CPA with margin and return on ad spend, or use Target ROAS when conversions have different values."
   - q: "What is a good CPM?"
     a: "There is no single good CPM. It depends on audience, placement, format and season, and a higher CPM is not bad if the clicks and conversions it buys are worth more. Judge CPM by what it leads to further down the funnel."
-draft: true
+draft: false
 ---
 
 CPM, CPC and CPA are three ways to count what advertising costs. CPM measures the cost of being seen, CPC the cost of a visit and CPA the cost of a result. They are not rival metrics: each one is the previous one divided by a rate, so you can move from one to the next.
