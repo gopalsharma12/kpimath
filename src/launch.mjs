@@ -8,4 +8,4 @@ export const LAUNCHED = true;
 export const ADS_ENABLED = false;
 
 // GA4 Measurement ID, e.g. 'G-XXXXXXXXXX'. Empty = analytics code and the consent banner are not rendered at all.
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-NVED7ZGKCS';
