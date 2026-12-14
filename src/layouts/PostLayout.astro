@@ -11,6 +11,7 @@ import JsonLd from '../components/JsonLd.astro';
 import { SITE, AUTHORS, CATEGORIES } from '../config';
 import { formatDate, readingMinutes, wordCount, postUrl, type Post } from '../lib/posts';
 import type { MarkdownHeading } from 'astro';
+import '../styles/guide-widgets.css';
 
 interface Props { post: Post; headings: MarkdownHeading[]; related: Post[] }
 const { post, headings, related } = Astro.props;
@@ -83,3 +84,73 @@ const articleLd = {
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // Guide extras. Each block does nothing when its elements are not on the page.
+  // 1. Click a diagram to open it larger.
+  const dlg = document.createElement('dialog');
+  dlg.className = 'img-dialog';
+  dlg.innerHTML = '<img alt="">';
+  document.body.appendChild(dlg);
+  dlg.addEventListener('click', () => dlg.close());
+  document.querySelectorAll<HTMLImageElement>('.prose img[src^="/images/guides/"]').forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    const open = () => {
+      const big = dlg.querySelector('img')!;
+      big.src = img.src;
+      big.alt = img.alt;
+      dlg.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  // 2. Daily and monthly budget converter (Google: monthly limit is 30.4 times the average daily budget).
+  document.querySelectorAll<HTMLElement>('[data-widget="budget"]').forEach((w) => {
+    const m = w.querySelector<HTMLInputElement>('[name="monthly"]')!;
+    const d = w.querySelector<HTMLInputElement>('[name="daily"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const show = () => {
+      const daily = parseFloat(d.value);
+      if (!isFinite(daily) || daily <= 0) { out.textContent = 'Enter an amount to see the limits.'; return; }
+      out.textContent = `Average daily budget ${fmt(daily)}. On one day Google can spend up to ${fmt(daily * 2)} for most campaigns. Over a month the limit is ${fmt(daily * 30.4)}.`;
+    };
+    m.addEventListener('input', () => { const v = parseFloat(m.value); d.value = isFinite(v) && v > 0 ? String(Math.round((v / 30.4) * 100) / 100) : ''; show(); });
+    d.addEventListener('input', () => { const v = parseFloat(d.value); m.value = isFinite(v) && v > 0 ? String(Math.round(v * 30.4 * 100) / 100) : ''; show(); });
+    show();
+  });
+
+  // 3. Campaign type picker.
+  document.querySelectorAll<HTMLElement>('[data-widget="picker"]').forEach((w) => {
+    const sel = w.querySelector<HTMLSelectElement>('select')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const map: Record<string, string> = {
+      intent: '<strong>Search.</strong> Text ads on Google results. Google lists sales, leads and website traffic as its goals, and you choose the keywords.',
+      products: '<strong>Shopping.</strong> Product listings on Google, built from your Merchant Center product feed.',
+      reach: '<strong>Display.</strong> Image ads on websites, apps and Google properties, used for reach, awareness and following up past visitors.',
+      video: '<strong>Video.</strong> Ads on YouTube and partner sites, for conversions, reach, views or an ad sequence.',
+      demand: '<strong>Demand Gen.</strong> Image and video ads on YouTube including Shorts, Discover, Gmail and the Display Network, to create interest before people search.',
+      app: '<strong>App.</strong> Promotes a mobile app across Search, Google Play, YouTube, Discover and other sites and apps.',
+      goal: '<strong>Performance Max.</strong> A goal-based campaign that runs across all Google Ads inventory from one campaign. See the <a href="/blog/performance-max-campaigns/">Performance Max guide</a>.'
+    };
+    const update = () => { out.innerHTML = map[sel.value] ?? 'Pick a goal to see the type that fits.'; };
+    sel.addEventListener('change', update);
+    update();
+  });
+
+  // 4. Tick-off checklists with a progress bar.
+  document.querySelectorAll<HTMLElement>('[data-widget="checklist"]').forEach((w) => {
+    const boxes = Array.from(w.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    const bar = w.querySelector<HTMLElement>('.progress > i');
+    const txt = w.querySelector<HTMLElement>('.progress-text');
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      if (bar) bar.style.width = `${(n / boxes.length) * 100}%`;
+      if (txt) txt.textContent = `${n} of ${boxes.length} done`;
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+    update();
+  });
+</script>
