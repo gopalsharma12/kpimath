@@ -1,0 +1,121 @@
+---
+title: "What is Google Ads and how does it work? A complete guide"
+seoTitle: "What is Google Ads and how does it work?"
+answer: "Google Ads is Google's advertising platform. You create campaigns, set a budget and a bid, and Google runs an auction each time ads can show, ranking ads on your bid, ad and landing page quality, and context. Depending on the campaign type, ads appear on Google Search, YouTube, Gmail, Maps, Discover and partner sites."
+description: "What Google Ads is, how the auction, bids and budgets work, the campaign types, and how to judge results with CTR, CPC, conversions and ROAS."
+date: 2027-01-04
+category: google-ads
+tool: cpc-calculator
+tags: [google ads, ppc, paid search, bidding, campaign types]
+author: gopal
+sources:
+  - title: "Google Ads Help: About the Google Ads auction"
+    url: "https://support.google.com/google-ads/answer/6366577"
+  - title: "Google Ads Help: About bidding"
+    url: "https://support.google.com/google-ads/answer/2472725"
+  - title: "Google Ads Help: About average daily budget"
+    url: "https://support.google.com/google-ads/answer/6385083"
+  - title: "Google Ads Help: Choose the right campaign type"
+    url: "https://support.google.com/google-ads/answer/2567043"
+  - title: "Google Ads Help: About Performance Max campaigns"
+    url: "https://support.google.com/google-ads/answer/10724817"
+  - title: "Google Ads Help: About clickthrough rate (CTR)"
+    url: "https://support.google.com/google-ads/answer/2615875"
+faq:
+  - q: "What is Google Ads in simple words?"
+    a: "Google Ads is the platform where businesses pay to show ads on Google Search, YouTube, Gmail, Maps and partner sites. You choose a campaign type, a budget and a way to bid, and Google decides in an auction whether and where your ad shows."
+  - q: "Is Google Ads pay per click?"
+    a: "Often, but not always. Google's bidding page says you can pay per click for traffic, per thousand viewable impressions for awareness, or per view for video. Which one applies depends on the campaign type and the bid strategy you pick."
+  - q: "How much does Google Ads cost?"
+    a: "It depends on your market, keywords and bids, and no single price applies to everyone. You set an average daily budget, and Google can spend up to two times that on a day for most campaigns, but not more than 30.4 times the daily budget in a month."
+  - q: "Do I need a website to use Google Ads?"
+    a: "Most campaign types send people to a web page, so you usually need one. Some goals, such as app installs or calls, use an app or a phone number instead. For leads and sales, a fast landing page that matches the ad matters as much as the ad."
+  - q: "What is the difference between Google Ads and SEO?"
+    a: "Google Ads is paid: you bid for ad placements. SEO is the work of earning organic results without paying per click. Paid results start when you start a campaign and stop when you stop. SEO usually takes longer but has no click charge."
+  - q: "Which Google Ads campaign type should a beginner start with?"
+    a: "Match the type to the goal. Google lists Search for sales, leads or website traffic, and Performance Max for goals across all Google inventory. Most beginners with a clear keyword-based offer start with Search because it shows exactly what people typed."
+  - q: "What is a good result in Google Ads?"
+    a: "A good result is one that makes a profit after the cost of the ads. Click-through rate and cost per click are diagnostics. Judge the account by cost per conversion and return on ad spend against your own margin, not against a generic benchmark."
+draft: true
+---
+
+Google Ads is the advertising platform run by Google. Businesses use it to put ads in front of people who are searching, watching videos or browsing, and they pay according to the bid strategy they choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.
+
+## How does Google Ads work?
+
+Every time someone searches on Google or visits a place where ads can show, Google runs an auction. Its help page says a separate auction runs for each ad location, and that the outcome depends on six factors:
+
+1. **Your bid**, the most you are willing to pay for a click. You often pay less than it.
+2. **Ad and landing page quality**, which Google summarises as Quality Score.
+3. **Expected impact of ad assets and formats**, such as extra links or a phone number.
+4. **Ad Rank thresholds**, minimum quality levels for a position.
+5. **Context**, such as the search terms, location, device and time.
+6. **How close the competition is.** When two Ad Ranks are close, they have similar chances. A bigger gap favours the higher-ranked ad.
+
+So the highest bidder does not simply win. A relevant ad on a good page can beat a bigger bid. That is why the same keyword can cost very different amounts for different advertisers.
+
+## What do you pay for?
+
+Google's bidding page names three ways to pay, and the right one follows your goal:
+
+| Goal | You pay for | Typical bid focus |
+| --- | --- | --- |
+| Website traffic | Clicks | Maximize clicks |
+| Awareness | Thousand viewable impressions (vCPM) | Viewable impressions |
+| Video views | Views and other video interactions (CPV) | Views |
+| Sales or leads | Set by the campaign; bids aim at conversions | Smart Bidding |
+
+Google describes Smart Bidding as automated bid strategies that use Google AI to optimise for conversions, including Target CPA, Target ROAS, Maximize conversions and Maximize conversion value. They need conversion tracking, and the actions you want must be marked as primary.
+
+### How does the budget work?
+
+You set an average daily budget per campaign. Google's help page says some days you will spend less and some more. For most campaigns the daily limit is two times the average daily budget and the monthly limit is 30.4 times the daily budget. To turn a monthly amount into a daily one, divide by 30.4. So a monthly amount of 304 gives a 10 daily budget.
+
+<p class="formula">Average daily budget = monthly budget ÷ 30.4</p>
+
+## What are the main parts of an account?
+
+An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks. Keep one theme per ad group, so the ad can repeat the words people searched.
+
+## Which campaign types are there?
+
+Google's "Choose the right campaign type" page groups them by goal. The main ones are Search (text ads on search results), Display (image ads on websites), Video (ads on YouTube), App, Shopping (product listings) and Performance Max, a goal-based type that runs across Google's channels from one campaign. Demand Gen is a separate type for YouTube, Discover and Gmail. Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
+
+## How do you know if it is working?
+
+Read the numbers in this order:
+
+1. **Impressions and clicks**, which give the click-through rate, clicks ÷ impressions. Google's example is 5 clicks on 100 impressions, a 5% CTR. See [what a good CTR is](/blog/what-is-a-good-ctr/).
+2. **Cost per click**, cost ÷ clicks. Try the [CPC calculator](/tools/cpc-calculator/).
+3. **Conversions and cost per conversion**, which show whether clicks turn into customers.
+4. **Return on ad spend**, revenue ÷ ad spend, against your break-even point. Use the [ROAS calculator](/tools/roas-calculator/) and read [what a good ROAS looks like](/blog/what-is-a-good-roas-for-meta-ads/).
+
+A low CPC with no conversions is a loss. A high CPC with a strong margin can be a good result. Profit decides, not the click price.
+
+## A worked example
+
+*Illustrative numbers, not a real account.*
+
+Suppose you spend 600 in a month, get 400 clicks and 20 sales, each worth 100.
+
+- Cost per click = 600 ÷ 400 = 1.50
+- Conversion rate = 20 ÷ 400 = 5%
+- Cost per sale = 600 ÷ 20 = 30
+- ROAS = 2,000 ÷ 600 = 3.33
+
+If each sale leaves a 40% margin, a sale earns 40 and costs 30 to win, so the campaign makes a small profit. If the margin were 25%, the same campaign would lose money, because break-even ROAS is 1 ÷ 0.25 = 4.
+
+<!-- [OWNER] Add ONE short paragraph (3 to 5 sentences) in your own words: how you explain Google Ads to a client or new team member, and one thing most beginners get wrong in their first account. Delete this comment when filled. -->
+
+## What mistakes do beginners make?
+
+- Starting with a broad goal such as "more traffic" and no conversion tracking, so the bids have nothing to learn from.
+- Sending every click to the home page instead of a page that matches the ad.
+- Judging by clicks or CTR alone rather than by cost per conversion and ROAS.
+- Changing bids, budgets and ads at the same time, so nothing can be learned from the change.
+
+<!-- [OWNER] Add 2 to 3 mistakes you have actually seen in real accounts (anonymised), each with what it cost or what fixed it. Delete this comment when filled. -->
+
+## Where should you go next?
+
+Pick the campaign type for your goal, set up conversion tracking before you spend, and start with a small daily budget you can afford to lose while you learn. Then read the numbers above every week and change one thing at a time.
