@@ -1,0 +1,34 @@
+---
+import { postUrl, formatDate, readingMinutes, type Post } from '../lib/posts';
+import { CATEGORIES } from '../config';
+import { getTool, toolUrl } from '../data/tools';
+interface Props { posts: Post[]; variant?: 'featured' | 'grid' | 'rows' }
+const { posts, variant = 'grid' } = Astro.props;
+const info = (p: Post) => {
+  const tool = p.data.tool ? getTool(p.data.tool) : undefined;
+  return {
+    url: postUrl(p),
+    cat: CATEGORIES[p.data.category].name,
+    mins: readingMinutes(p.body),
+    tool: tool && tool.live ? tool : undefined,
+  };
+};
+---
+<ul class={`guide-cards guide-cards--${variant}`}>
+  {posts.map((p, i) => {
+    const x = info(p);
+    return (
+      <li class={variant === 'featured' && i === 0 ? 'is-lead' : ''}>
+        <article class="guide-card">
+          <div class="gc-meta"><span class="gc-tag">{x.cat}</span><span>{x.mins} min read</span></div>
+          <h3 class="gc-title"><a href={x.url}>{p.data.title}</a></h3>
+          <p class="gc-desc">{p.data.description}</p>
+          <div class="gc-foot">
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            {x.tool && <a class="gc-tool" href={toolUrl(x.tool.slug)}>{x.tool.name}</a>}
+          </div>
+        </article>
+      </li>
+    );
+  })}
+</ul>

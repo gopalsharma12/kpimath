@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideCards from '../components/GuideCards.astro';
+import { getPosts } from '../lib/posts';
+const posts = (await getPosts()).slice(0, 4);
+const v = [['featured','A. Featured guide + stack'],['grid','B. Card grid'],['rows','C. Rows with side tile']] as const;
+---
+<BaseLayout title="Guides layout preview" description="Preview of the home page guides section layouts." noindex>
+  <div class="wrap">
+    {v.map(([id, name]) => (
+      <section class="section" id={id} aria-labelledby={`h-${id}`}>
+        <div class="section-head"><h2 id={`h-${id}`}>Latest guides</h2><a href="/blog/">All guides</a></div>
+        <GuideCards posts={posts} variant={id} />
+      </section>
+    ))}
+  </div>
+</BaseLayout>
