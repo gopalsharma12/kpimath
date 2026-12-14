@@ -42,6 +42,9 @@ Performance Max, often called PMax, is a Google Ads campaign type built around a
 
 Google describes it as a goal-based campaign type that runs across all Google Ads inventory from one campaign. Its help page lists YouTube, Display, Search, Discover, Gmail and Maps. For an advertiser that means one campaign can reach the audience on the search results page, on blogs and other websites, in video and in email.
 
+![Diagram showing assets, conversion goals and signals going into one Performance Max campaign, which Google AI shows across Search, YouTube, Display, Discover, Gmail and Maps](/images/guides/performance-max-how-it-works.svg)
+*How Performance Max turns your inputs into ads across Google's channels.*
+
 You provide the inputs:
 
 - **Assets:** text, images, logos and videos, grouped into asset groups.
