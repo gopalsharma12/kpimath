@@ -6,6 +6,8 @@ import { clv } from '../src/lib/calc/clv.ts';
 import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
 import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
+import { normCdf, normInv } from '../src/lib/calc/stats.ts';
+import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -121,4 +123,36 @@ test('CPC and CPA: hand-calculated cases', () => {
   const c = cpc(500, 250, 0);
   assert.equal(c.cpa, null);
   assert.equal(c.conversionRatePct, 0);
+});
+
+test('Normal distribution helpers', () => {
+  close(normCdf(0), 0.5, 1e-7);
+  close(normCdf(1.96), 0.9750021, 1e-6);
+  close(normInv(0.975), 1.959964, 1e-5);
+  close(normInv(0.8), 0.841621, 1e-5);
+  close(normInv(0.995), 2.575829, 1e-5);
+});
+
+test('A/B significance: hand-calculated case', () => {
+  // A 500/10,000 = 5.0%, B 580/10,000 = 5.8%; pooled 0.054, se 0.0031964, z 2.503
+  const r = abTest({ visitorsA: 10000, conversionsA: 500, visitorsB: 10000, conversionsB: 580, confidencePct: 95 });
+  close(r.rateA, 0.05); close(r.rateB, 0.058);
+  close(r.relLift!, 0.16);
+  close(r.z, 2.503, 1e-3);
+  close(r.pValue, 0.0123, 5e-4);
+  assert.equal(r.significant, true);
+  close(r.ciLow, 0.0017, 1e-4); close(r.ciHigh, 0.0143, 1e-4);
+  const n = abTest({ visitorsA: 1000, conversionsA: 50, visitorsB: 1000, conversionsB: 58, confidencePct: 95 });
+  assert.equal(n.significant, false);
+  assert.equal(abTest({ visitorsA: 100, conversionsA: 0, visitorsB: 100, conversionsB: 0, confidencePct: 95 }).pValue, 1);
+});
+
+test('A/B sample size: hand-calculated case', () => {
+  // 5% baseline, +20% relative -> 6%; n = 2 x 7.8489 x 0.055 x 0.945 / 0.0001 = 8,159
+  const r = sampleSize({ baselinePct: 5, relLiftPct: 20, confidencePct: 95, powerPct: 80, dailyVisitors: 1000 })!;
+  close(r.targetPct, 6);
+  assert.ok(Math.abs(r.perVariant - 8159) <= 1, String(r.perVariant));
+  assert.equal(r.total, r.perVariant * 2);
+  assert.equal(r.days, Math.ceil(r.total / 1000));
+  assert.equal(sampleSize({ baselinePct: 60, relLiftPct: 80, confidencePct: 95, powerPct: 80 }), null);
 });
