@@ -17,6 +17,10 @@ sources:
     url: "https://support.google.com/google-ads/answer/15899323"
   - title: "Google Ads Help: About average daily budget"
     url: "https://support.google.com/google-ads/answer/6385083"
+  - title: "Google Ads Help: Changes to Google Ads budget pacing for Ad Scheduling"
+    url: "https://support.google.com/google-ads/answer/16913225"
+  - title: "Google Ads blog: Campaign total budgets"
+    url: "https://blog.google/products/ads-commerce/campaign-total-budgets/"
   - title: "Google Ads Help: Choose the right campaign type"
     url: "https://support.google.com/google-ads/answer/2567043"
   - title: "Google Ads Help: About Performance Max campaigns"
@@ -146,8 +150,6 @@ If each sale leaves a 40% margin, a sale earns 40 and costs 30 to win, so the ca
 
 In my own words: Google Ads is a platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. I use these campaigns to capture high-intent traffic to a site. Anyone who is researching a product is a person you can reach by targeting those keywords. To make a campaign win for a keyword, I optimise the campaign assets: the headlines, descriptions and images.
 
-<!-- [OWNER] Still needed: 2 or 3 mistakes you have seen in real accounts (see below). -->
-
 ## What mistakes do beginners make?
 
 Three things I check in every account:
@@ -155,6 +157,14 @@ Three things I check in every account:
 1. **Not reading the search terms report.** Look at it regularly and build a list of negative keywords from it. Sometimes the terms an ad shows for are not the intent you set for the campaign, and you still get charged for those clicks. Blocking them keeps the campaign showing for searches that match your product and your objective.
 2. **Trusting the conversion value in Google Ads too early.** Calculate ROAS from the actual sales you see in your own records, not from the conversion value in Google Ads. Use the Google Ads figure only once the conversion data and values have been tested and are proven right.
 3. **Mismatching the campaign type and the bidding strategy.** Pick the right campaign type, then the bid strategy that fits the goal: Maximize conversions, Maximize conversion value, target ROAS, target CPA or Maximize clicks.
+
+4. **Adding too few assets.** Add a complete set of the assets a campaign asks for, so Google has variations to test and mix. A thin set gives the system little to work with.
+5. **Not using your keywords in the assets.** Work the keywords you are targeting into the headlines and descriptions properly, so the ad matches what people search for.
+6. **Working out the daily budget the wrong way.** I used to divide the total budget by the number of business days in the campaign period. That spent the budget before the end date. Google's current rule is average daily budget × 30.4 for a month, with up to 2× on a single day. For a fixed period, check whether a campaign total budget fits better (see below).
+
+<div class="callout callout-warn"><span class="callout-label">Budget rule changed</span><p>Google changed budget pacing for campaigns that use an ad schedule with days switched off. From 1 June 2026 pacing aims for up to 30.4 times the daily budget each month, whatever the schedule. Before that it aimed for the daily budget times the number of active days. If you set budgets under the old rule, review them.</p></div>
+
+For a fixed period, Google also offers campaign total budgets: you set one budget for a few days to a few weeks and Google paces it to the end date. Google announced it in open beta for Search, Performance Max and Shopping on 15 January 2026.
 
 Other common slips: judging by clicks or CTR alone instead of cost per conversion and ROAS, sending every click to the home page instead of a page that matches the ad, and changing bids, budgets and ads at the same time so nothing can be learned.
 
