@@ -3,7 +3,7 @@ title: "What is a good CTR? Google Ads benchmarks and how to read them"
 seoTitle: "What is a good CTR? Google Ads benchmarks"
 answer: "A good CTR is relative to your ad type, network and keywords. One 2026 study of US search campaigns put the median Google Ads search CTR at 6.64%, with industries ranging from 5.56% to 12.75%. Use it as a rough guide, then judge your own CTR by what it does to cost and profit."
 description: "What is a good CTR? See the formula, 2026 Google Ads search benchmarks by industry, why they mislead and how CTR affects your cost per click."
-date: 2026-12-13
+date: 2026-12-14
 category: ad-metrics
 tool: ctr-calculator
 tags: [ctr, click-through rate, google ads, benchmarks]

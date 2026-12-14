@@ -3,7 +3,7 @@ title: "CPM vs CPC vs CPA: which bidding model should you use?"
 seoTitle: "CPM vs CPC vs CPA: which to use"
 answer: "CPM charges per 1,000 impressions, CPC per click and CPA per conversion. Use CPM to reach people, CPC to drive traffic and CPA when you can track conversions reliably. All three connect: CPC = CPM ÷ (1,000 × CTR) and CPA = CPC ÷ conversion rate."
 description: "CPM vs CPC vs CPA explained with formulas, a worked example and when to use each in Google Ads. See how the three costs connect."
-date: 2026-12-13
+date: 2026-12-14
 category: ad-metrics
 tool: cpm-calculator
 tags: [cpm, cpc, cpa, google ads, bidding]
