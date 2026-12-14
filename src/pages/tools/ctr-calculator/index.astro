@@ -1,0 +1,103 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Enter the impressions your ad, campaign or email received in a period.',
+  'Enter the clicks you got in the same period and on the same ad or campaign.',
+  'Optionally add a target CTR to see the clicks you needed and the gap.',
+  'Read your CTR and the plain-English line under it, then copy it for a report.',
+];
+const sources = [
+  { title: 'Google Ads Help: About clickthrough rate (CTR)', url: 'https://support.google.com/google-ads/answer/2615875' },
+];
+const sourcesNote = "CTR as clicks divided by impressions, and the 5 clicks on 100 impressions example, follow Google's help page. Google gives no target CTR, so this page gives none either. The target comparison (clicks needed, the gap and impressions at target) is this site's own arithmetic on that formula.";
+
+const faq = [
+  { q: 'What does CTR mean?', a: 'CTR stands for click-through rate. Google describes it as a ratio showing how often people who see your ad end up clicking it. It is clicks divided by impressions, usually shown as a percentage.' },
+  { q: 'How do I calculate CTR?', a: 'Divide clicks by impressions and multiply by 100. Google gives the example of 5 clicks on 100 impressions, which is a 5% CTR. In the worked example below, 640 clicks on 10,000 impressions is a 6.4% CTR.' },
+  { q: 'What is a good CTR?', a: 'Google says a good CTR is relative to what you are advertising and on which networks, and it publishes no single target. Compare your CTR with your own past results, and compare ads in the same campaign with each other. Search, display and video ads behave very differently.' },
+  { q: 'Is a higher CTR always better?', a: 'No. A high CTR with a low conversion rate buys clicks that do not become customers. Read CTR together with conversion rate, cost per acquisition and return on ad spend, because profit is the goal, not clicks.' },
+  { q: 'Does CTR affect what I pay in Google Ads?', a: 'It can. Google lists expected CTR as a component of Ad Rank, and Ad Rank helps decide where your ad shows and what you pay. How much a better CTR saves depends on your competitors and bids, so treat it as a tendency, not a promise.' },
+  { q: 'Can CTR be above 100%?', a: 'Not for a normal ad, because a click needs an impression first. If you enter more clicks than impressions, check that both numbers cover the same ad and the same dates. Differences in how platforms count can also cause odd figures.' },
+  { q: 'How is CTR different from conversion rate?', a: 'CTR is clicks divided by impressions, so it measures interest in the ad. Conversion rate is conversions divided by clicks, so it measures what happens after the click. Cost per click and cost per acquisition link the two.' },
+];
+---
+<ToolLayout
+  slug="ctr-calculator"
+  title="CTR Calculator: Click-Through Rate"
+  description="Free CTR calculator: divide clicks by impressions to get your click-through rate, and see the clicks or impressions needed to reach a target CTR."
+  intro="Click-through rate (CTR) is the share of people who see your ad and click it: clicks divided by impressions. 640 clicks on 10,000 impressions is a 6.4% CTR. Enter your own numbers below, and add a target to see the gap."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['cpm-calculator', 'cpc-calculator', 'roas-calculator']}
+>
+  <Calculator money={false}>
+    <NumberField id="impressions" label="Impressions" placeholder="10,000" example="10000" hint="How many times the ad or link was shown." />
+    <NumberField id="clicks" label="Clicks" placeholder="640" example="640" hint="Clicks on the same ad or link in the same period." />
+    <NumberField id="target" label="Target CTR" affix="percent" optional placeholder="8" example="8" hint="Optional. For example, 8 for an 8% target." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The CTR formula</h2>
+    <p><span class="formula">CTR = clicks ÷ impressions × 100</span></p>
+
+    <h2>Worked example</h2>
+    <p>A search ad is shown 10,000 times and gets 640 clicks. CTR is 640 ÷ 10,000 = 0.064, or <strong>6.4%</strong>. That is 64 clicks for every 1,000 impressions.</p>
+    <p>If you wanted an 8% CTR at the same impressions, you would have needed 10,000 × 0.08 = 800 clicks, so 160 more. Put another way, 640 clicks would be an 8% CTR if the ad had been shown only 640 ÷ 0.08 = 8,000 times.</p>
+
+    <h2>CTR in Google Ads</h2>
+    <p>In Google Ads, CTR is shown for every ad, keyword and campaign, and expected CTR is one input to Ad Rank. Look at CTR by keyword and match type, not only account-wide: brand terms usually click far more than generic ones, so a blended figure can hide a weak ad. If CTR is low on a keyword that matters, the usual levers are the ad copy, the keyword match and the search terms that trigger it.</p>
+
+    <h2>Reading the result</h2>
+    <p>CTR says how interesting an ad is, not whether it pays. Pair it with cost: <ToolRef slug="cpm-calculator" text="CPM" /> shows what impressions cost, and the <ToolRef slug="cpc-calculator" text="cost per click and cost per acquisition" /> calculator shows what clicks and conversions cost. To check profit, use <ToolRef slug="roas-calculator" text="return on ad spend" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { ctr, ctrTarget } from '../../../lib/calc/ctr';
+
+  mountCalculator({
+    fields: [
+      { id: 'impressions', label: 'Impressions', minExclusive: 0 },
+      { id: 'clicks', label: 'Clicks', min: 0 },
+      { id: 'target', label: 'Target CTR', optional: true, minExclusive: 0, max: 100 },
+    ],
+    compute(v, f) {
+      const impressions = v.impressions!, clicks = v.clicks!, target = v.target;
+      if (clicks > impressions) return { message: 'Clicks cannot be higher than impressions. Check that both numbers cover the same ad and dates.' };
+      const c = ctr(clicks, impressions);
+      const rows = [
+        { label: 'Clicks per 1,000 impressions', value: f.num(c * 10, 1) },
+        { label: 'Impressions per click', value: clicks > 0 ? f.num(impressions / clicks, 1) : 'No clicks yet' },
+      ];
+      let note: string;
+      if (target != null) {
+        const t = ctrTarget(clicks, impressions, target);
+        rows.push(
+          { label: `Clicks needed for ${f.num(target, 2, false)}%`, value: f.num(t.clicksNeeded, 0) },
+          { label: t.gap >= 0 ? 'Clicks above target' : 'Clicks short of target', value: f.num(Math.abs(t.gap), 0) },
+          { label: 'Impressions at which your clicks hit the target', value: clicks > 0 ? f.num(t.impressionsAtTarget, 0) : 'n/a' },
+        );
+        note = c >= target
+          ? `Your CTR of ${f.num(c)}% is at or above your ${f.num(target, 2, false)}% target. A high CTR only helps if the clicks go on to convert, so check conversion rate and cost per acquisition as well.`
+          : `Your CTR of ${f.num(c)}% is below your ${f.num(target, 2, false)}% target. At ${f.num(impressions, 0)} impressions you would need ${f.num(t.clicksNeeded, 0)} clicks, ${f.num(Math.abs(t.gap), 0)} more than you got.`;
+      } else {
+        note = `About ${f.num(c * 10, 0)} in every 1,000 people who saw this clicked. What counts as good depends on the ad type and network, so compare with your own past results first.`;
+      }
+      return {
+        label: 'Click-through rate',
+        headline: `${f.num(c)}%`,
+        rows,
+        note,
+        copy: `CTR ${f.num(c)}% (${f.num(clicks, 0)} clicks ÷ ${f.num(impressions, 0)} impressions). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

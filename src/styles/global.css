@@ -391,3 +391,4 @@ main{overflow-x:clip}
 .gh-card:hover { background: var(--surface); border-color: var(--ink); border-top-color: var(--blue); }
 .gh-card .gh-tag { background: var(--surface); }
 .gh-meta { color: #fff; }
+.currency-pick[hidden] { display: none; }

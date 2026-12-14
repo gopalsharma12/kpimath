@@ -1,0 +1,106 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter what you spent and the impressions that spend bought, for the same ad and period.',
+  'Optionally add your CTR to see what each click costs at this CPM.',
+  'Optionally add a budget to see how many impressions it buys at this CPM.',
+];
+const sources = [
+  { title: 'Google Ads Help: Bidding', url: 'https://support.google.com/google-ads/faq/10286469' },
+];
+const sourcesNote = "Google's help page describes CPM as paying based on how many times your ads are shown on YouTube or the Google Display Network, and vCPM as the most you pay per 1,000 viewable impressions. The formulas, cost divided by impressions times 1,000, and CPC = CPM ÷ (1,000 × CTR), are standard arithmetic; the budget and click-cost lines are this site's own calculation.";
+
+const faq = [
+  { q: 'What is CPM?', a: 'CPM is cost per mille, meaning the cost of 1,000 impressions. It tells you what you pay for every thousand times an ad is shown, whether or not anyone clicks.' },
+  { q: 'How do I calculate CPM?', a: 'Divide cost by impressions and multiply by 1,000. If you spent 1,200 and the ad was shown 100,000 times, CPM is 1,200 ÷ 100,000 × 1,000 = 12.' },
+  { q: 'What is a good CPM?', a: 'There is no single good CPM. It depends on audience, placement, format and season, and a higher CPM is not bad if the clicks and conversions it buys are worth more. Judge CPM by what it leads to further down the funnel, not on its own.' },
+  { q: 'What is the difference between CPM and vCPM?', a: 'Google describes vCPM as cost per 1,000 viewable impressions, where you set the most you will pay for every 1,000 times your ad appears and can be seen on the Display Network. Plain CPM counts all served impressions.' },
+  { q: 'How do CPM and CPC relate?', a: 'CPC equals CPM divided by 1,000 times CTR. At a CPM of 12 and a 2% CTR, each click costs 12 ÷ (1,000 × 0.02) = 0.60. This is why a cheap CPM with a very low CTR can still be an expensive way to get clicks.' },
+  { q: 'When should I pay by CPM?', a: 'CPM suits campaigns where being seen is the goal, such as awareness, because you pay for exposure. If you want visits, CPC lets you pay only when someone clicks. If you can track conversions reliably, CPA-based bidding manages to the cost of the result.' },
+  { q: 'Why is the CPM I calculate different from my platform’s?', a: 'Platforms may count impressions differently, for example all served impressions or only viewable ones, and may report cost with or without fees and tax. Use the same source for cost and impressions, and compare like with like.' },
+];
+---
+<ToolLayout
+  slug="cpm-calculator"
+  title="CPM Calculator: Cost per 1,000 Impressions"
+  description="Free CPM calculator: divide ad cost by impressions and multiply by 1,000, then see the cost per click at your CTR and the impressions a budget buys."
+  intro="CPM (cost per mille) is what you pay for every 1,000 impressions of an ad: cost divided by impressions, times 1,000. Spending 1,200 for 100,000 impressions is a CPM of 12. Enter your own numbers below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['ctr-calculator', 'cpc-calculator', 'roas-calculator']}
+>
+  <Calculator>
+    <NumberField id="cost" label="Ad cost" affix="money" placeholder="1,200" example="1200" hint="What you spent on the ad or campaign." />
+    <NumberField id="impressions" label="Impressions" placeholder="100,000" example="100000" hint="How many times it was shown for that spend." />
+    <NumberField id="ctr" label="CTR" affix="percent" optional placeholder="2" example="2" hint="Optional. Click-through rate, to work out cost per click." />
+    <NumberField id="budget" label="Budget to plan" affix="money" optional placeholder="5,000" example="5000" hint="Optional. See the impressions this budget buys at your CPM." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The CPM formula</h2>
+    <p><span class="formula">CPM = ad cost ÷ impressions × 1,000</span></p>
+    <p>To go further down the funnel: <span class="formula">CPC = CPM ÷ (1,000 × CTR)</span></p>
+
+    <h2>Worked example</h2>
+    <p>An advertiser spends 1,200 and the ad is shown 100,000 times. CPM is 1,200 ÷ 100,000 × 1,000 = <strong>12</strong>, so every 1,000 impressions cost 12.</p>
+    <p>If 2% of people click, there are 2,000 clicks, and each costs 1,200 ÷ 2,000 = 0.60, the same as 12 ÷ (1,000 × 0.02). With a budget of 5,000 at the same CPM, you would buy 5,000 ÷ 12 × 1,000 = about 416,667 impressions.</p>
+
+    <h2>CPM in Google Ads</h2>
+    <p>Google Ads charges by CPM on YouTube and the Display Network when you choose impression-based pricing, and offers vCPM, where you set the most you will pay per 1,000 viewable impressions. Search campaigns are usually bought by the click, so CPM there is a result you can read off the report rather than the price you pay. It still helps to compare: a rising CPM with a falling CTR is a sign that auctions are getting more competitive or the ad is less relevant.</p>
+
+    <h2>Reading the result</h2>
+    <p>CPM is the cost of being seen, so it says nothing about what happens next. Check the <ToolRef slug="ctr-calculator" text="click-through rate" />, then the <ToolRef slug="cpc-calculator" text="cost per click and cost per acquisition" />, and finally <ToolRef slug="roas-calculator" text="return on ad spend" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { cpm, cpcFromCpm, impressionsForBudget } from '../../../lib/calc/cpm';
+
+  mountCalculator({
+    fields: [
+      { id: 'cost', label: 'Ad cost', min: 0 },
+      { id: 'impressions', label: 'Impressions', minExclusive: 0 },
+      { id: 'ctr', label: 'CTR', optional: true, minExclusive: 0, max: 100 },
+      { id: 'budget', label: 'Budget to plan', optional: true, min: 0 },
+    ],
+    compute(v, f) {
+      const cost = v.cost!, impressions = v.impressions!;
+      const m = cpm(cost, impressions);
+      const rows = [{ label: 'Cost per impression', value: f.money(m / 1000) }];
+      const notes: string[] = [];
+      if (v.ctr != null) {
+        const clicks = impressions * (v.ctr / 100);
+        rows.push(
+          { label: `Clicks at ${f.num(v.ctr, 2, false)}% CTR`, value: f.num(clicks, 0) },
+          { label: 'Cost per click', value: f.money(cpcFromCpm(m, v.ctr)) },
+        );
+        notes.push(`At a ${f.num(v.ctr, 2, false)}% CTR each click costs about ${f.money(cpcFromCpm(m, v.ctr))}.`);
+      }
+      if (v.budget != null) {
+        if (m > 0) {
+          rows.push({ label: `Impressions ${f.money(v.budget)} buys`, value: f.num(impressionsForBudget(v.budget, m), 0) });
+          notes.push(`A budget of ${f.money(v.budget)} would buy about ${f.num(impressionsForBudget(v.budget, m), 0)} impressions at this CPM.`);
+        } else {
+          rows.push({ label: 'Impressions the budget buys', value: 'n/a at a CPM of 0' });
+        }
+      }
+      if (!notes.length) notes.push(`Every 1,000 impressions cost ${f.money(m)}. CPM prices being seen, not results, so read it alongside CTR and cost per click.`);
+      return {
+        label: 'Cost per 1,000 impressions (CPM)',
+        headline: f.money(m),
+        rows,
+        note: notes.join(' '),
+        copy: `CPM ${f.money(m)} (cost ${f.money(cost)} ÷ ${f.num(impressions, 0)} impressions × 1,000). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

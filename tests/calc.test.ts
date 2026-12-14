@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { roas, targetCheck } from '../src/lib/calc/roas.ts';
 import { cac } from '../src/lib/calc/cac.ts';
 import { clv } from '../src/lib/calc/clv.ts';
+import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
+import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
+import { cpc } from '../src/lib/calc/cpc.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -87,4 +90,35 @@ test('format helpers', () => {
   assert.equal(formatNumber(2.5, 2, false), '2.5');
   assert.equal(currencySymbol('INR'), '₹');
   assert.equal(currencySymbol('NONE'), '');
+});
+
+test('CTR: hand-calculated cases', () => {
+  assert.equal(ctr(5, 100), 5); // Google Ads Help example
+  assert.equal(ctr(640, 10000), 6.4);
+  assert.equal(ctr(0, 500), 0);
+  const t = ctrTarget(640, 10000, 8);
+  assert.equal(t.clicksNeeded, 800);
+  assert.equal(t.gap, -160);
+  assert.equal(t.impressionsAtTarget, 8000); // 640 / 0.08
+});
+
+test('CPM: hand-calculated cases', () => {
+  assert.equal(cpm(1200, 100000), 12); // 1,200 / 100,000 x 1,000
+  assert.equal(cpm(50, 2000), 25);
+  assert.equal(impressionsForBudget(1200, 12), 100000);
+  close(cpcFromCpm(12, 2), 0.6); // 12 / (1000 x 0.02)
+});
+
+test('CPC and CPA: hand-calculated cases', () => {
+  const a = cpc(1200, 2000, 80);
+  assert.equal(a.cpc, 0.6);
+  assert.equal(a.cpa, 15);
+  assert.equal(a.conversionRatePct, 4);
+  const b = cpc(500, 250);
+  assert.equal(b.cpc, 2);
+  assert.equal(b.cpa, null);
+  assert.equal(b.conversionRatePct, null);
+  const c = cpc(500, 250, 0);
+  assert.equal(c.cpa, null);
+  assert.equal(c.conversionRatePct, 0);
 });

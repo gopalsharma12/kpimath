@@ -1,9 +1,11 @@
 ---
 import { CURRENCIES } from '../../lib/format';
+interface Props { money?: boolean }
+const { money = true } = Astro.props;
 ---
 <section aria-label="Calculator" class="calculator">
   <div class="calc-bar">
-    <div class="currency-pick">
+    <div class="currency-pick" hidden={!money}>
       <label for="currency">Currency</label>
       <select id="currency">
         {CURRENCIES.map((c) => <option value={c.code}>{c.code === 'NONE' ? c.name : `${c.code}, ${c.name}`}</option>)}
