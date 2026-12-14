@@ -57,7 +57,7 @@ Google Ads is the platform for running campaigns for your brand or product direc
 
 Every time someone searches on Google or visits a place where ads can show, Google runs an auction. Its help page says a separate auction runs for each ad location, and that the outcome depends on six factors:
 
-1. **Your bid**, the most you are willing to pay for a click. You often pay less than it.
+1. **Your bid**, the most you are willing to pay for the action you are billed on, usually a click, but it can also be a thousand viewable impressions or a video view. You often pay less than it.
 2. **Ad and landing page quality**, which Google summarises as Quality Score.
 3. **Expected impact of ad assets and formats**, such as extra links or a phone number.
 4. **Ad Rank thresholds**, minimum quality levels for a position.
@@ -101,11 +101,11 @@ Google's "Choose the right campaign type" page groups them by goal. The main one
 Read the numbers in this order:
 
 1. **Impressions and clicks**, which give the click-through rate, clicks ÷ impressions. Google's example is 5 clicks on 100 impressions, a 5% CTR. See [what a good CTR is](/blog/what-is-a-good-ctr/).
-2. **Cost per click**, cost ÷ clicks. Try the [CPC calculator](/tools/cpc-calculator/).
+2. **Cost per click**, cost ÷ clicks, for click-billed ads. For awareness campaigns billed on impressions, read cost per thousand impressions (CPM) instead. Try the [CPC calculator](/tools/cpc-calculator/) and the [CPM calculator](/tools/cpm-calculator/).
 3. **Conversions and cost per conversion**, which show whether clicks turn into customers.
 4. **Return on ad spend**, revenue ÷ ad spend, against your break-even point. Use the [ROAS calculator](/tools/roas-calculator/) and read [what a good ROAS looks like](/blog/what-is-a-good-roas-for-meta-ads/).
 
-A low CPC with no conversions is a loss. A high CPC with a strong margin can be a good result. Profit decides, not the click price.
+A low CPC with no conversions is a loss. A high CPC with a strong margin can be a good result. Profit decides, not the price per click, per thousand impressions or per view.
 
 ## A worked example
 
