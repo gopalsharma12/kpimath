@@ -55,11 +55,13 @@ Google names the main types on its "Choose the right campaign type" page. Names 
 | **App** | Search, Google Play, YouTube, Discover and other sites and apps | App installs, in-app actions, pre-registration | You promote a mobile app |
 | **Demand Gen** | YouTube including Shorts, Discover, Gmail and the Display Network | Generate demand and drive action on visual surfaces | You want to create interest, not wait for searches |
 
+How you are billed also differs by type. Google's pages say search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can bill on views or engaged views. Awareness goals can bill per thousand viewable impressions. So compare types on cost per conversion, not on one billing metric. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/), and click-billed ads with the [CPC calculator](/tools/cpc-calculator/).
+
 ## What does each type do?
 
 ### Search
 
-Text ads that appear on the Google results page when people search for related products or services, so they capture high-intent traffic. The work starts with keyword research and choosing the audience to target. Then you write headlines and descriptions around the keywords you researched, and the ads are listed on the results page. The search terms report shows what people actually typed. It is the most controllable type and the easiest to learn. Google's AI Max for Search is a set of features you can switch on inside a Search campaign, including improved search term matching, text customisation and final URL expansion. Google reports 14% more conversions or conversion value at a similar CPA or ROAS, but that is its own internal 2025 data, so test it against your current results before trusting it.
+Text ads, billed on clicks, that appear on the Google results page when people search for related products or services, so they capture high-intent traffic. The work starts with keyword research and choosing the audience to target. Then you write headlines and descriptions around the keywords you researched, and the ads are listed on the results page. The search terms report shows what people actually typed. It is the most controllable type and the easiest to learn. Google's AI Max for Search is a set of features you can switch on inside a Search campaign, including improved search term matching, text customisation and final URL expansion. Google reports 14% more conversions or conversion value at a similar CPA or ROAS, but that is its own internal 2025 data, so test it against your current results before trusting it.
 
 ### Performance Max
 
@@ -77,7 +79,7 @@ Video ads on YouTube and other sites. Google's subtypes are drive conversions, v
 
 ### Shopping
 
-Lists your products on the search results page, and for retailers also local inventory ads for physical stores. The listing is built from the product feed in your Merchant Center account: the title, image and price come from the feed, not from written ad copy. That makes feed quality part of your ad quality.
+Lists your products on the search results page (shopping ads are billed on clicks), and for retailers also local inventory ads for physical stores. The listing is built from the product feed in your Merchant Center account: the title, image and price come from the feed, not from written ad copy. That makes feed quality part of your ad quality.
 
 ### App
 
