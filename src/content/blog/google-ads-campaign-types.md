@@ -55,6 +55,9 @@ Google names the main types on its "Choose the right campaign type" page. Names 
 | **App** | Search, Google Play, YouTube, Discover and other sites and apps | App installs, in-app actions, pre-registration | You promote a mobile app |
 | **Demand Gen** | YouTube including Shorts, Discover, Gmail and the Display Network | Generate demand and drive action on visual surfaces | You want to create interest, not wait for searches |
 
+![Table-style diagram of Google Ads campaign types, where their ads show and what each is typically used for](/images/guides/google-ads-campaign-types.svg)
+*The main campaign types at a glance. Check your account for the current list.*
+
 How you are billed also differs by type. Google's pages say search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can bill on views or engaged views. Awareness goals can bill per thousand viewable impressions. So compare types on cost per conversion, not on one billing metric. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/), and click-billed ads with the [CPC calculator](/tools/cpc-calculator/).
 
 ## What does each type do?

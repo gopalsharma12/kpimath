@@ -70,6 +70,9 @@ Generative engine optimization means improving the chance that generative AI too
 | Who defines it | Google and other search engines | Industry term | Research and industry term |
 | Success looks like | Impressions, clicks, rankings | Snippet or answer appearances | Citations and mentions |
 
+![Diagram showing AEO and GEO as two layers inside SEO](/images/guides/seo-aeo-geo-relationship.svg)
+*AEO and GEO build on SEO. They do not replace it.*
+
 ## What does Google say about AI Overviews and AI Mode?
 
 *As of the date this page was last updated, based on Google Search Central documentation.*
