@@ -105,7 +105,11 @@ Suppose you spend 600 in a month, get 400 clicks and 20 sales, each worth 100.
 
 If each sale leaves a 40% margin, a sale earns 40 and costs 30 to win, so the campaign makes a small profit. If the margin were 25%, the same campaign would lose money, because break-even ROAS is 1 ÷ 0.25 = 4.
 
-<!-- [OWNER] Add ONE short paragraph (3 to 5 sentences) in your own words: how you explain Google Ads to a client or new team member, and one thing most beginners get wrong in their first account. Delete this comment when filled. -->
+## How I explain Google Ads
+
+In my own words: Google Ads is a platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. I use these campaigns to capture high-intent traffic to a site. Anyone who is researching a product is a person you can reach by targeting those keywords. To make a campaign win for a keyword, I optimise the campaign assets: the headlines, descriptions and images.
+
+<!-- [OWNER] Still needed: 2 or 3 mistakes you have seen in real accounts (see below). -->
 
 ## What mistakes do beginners make?
 

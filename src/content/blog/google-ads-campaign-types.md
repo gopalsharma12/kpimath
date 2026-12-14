@@ -108,7 +108,15 @@ Two campaigns each spend 1,000 in a month for the same product, with a sale wort
 
 Display has a lower cost per click, but its cost per sale is twice as high. It may still earn its place as a reach or remarketing tool, but it should be judged on that goal, not on direct sales.
 
-<!-- [OWNER] Add a short note (4 to 6 sentences): in the accounts you run, which campaign type do you start with, when do you add Performance Max or Demand Gen, and which one have you stopped using and why? Real examples only. Delete this comment when filled. -->
+## Which campaign types have I used?
+
+I have mainly used five: Shopping (previously called PLA, product listing ads), Search with both responsive and dynamic ads, Performance Max and Demand Gen. They work differently:
+
+- **Shopping** lists your products on the search results page, with the product details and image taken from your product data.
+- **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
+- **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
+
+<!-- [OWNER] Still needed: one line each on Dynamic Search and Demand Gen from your own use, which type you start with, when you add Performance Max or Demand Gen, and one you stopped using and why. -->
 
 ## What mistakes should you avoid?
 
