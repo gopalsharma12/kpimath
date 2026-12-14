@@ -12,6 +12,9 @@ import { breakEven } from '../src/lib/calc/breakeven.ts';
 import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
 import { planBudget } from '../src/lib/calc/budget.ts';
 import { emailRoi } from '../src/lib/calc/email.ts';
+import { funnel } from '../src/lib/calc/funnel.ts';
+import { payback } from '../src/lib/calc/payback.ts';
+import { churn } from '../src/lib/calc/churn.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -213,4 +216,44 @@ test('Email marketing ROI: hand-calculated case', () => {
   const z = emailRoi({ sent: 1000, clickPct: 0, convPct: 5, aov: 50, cost: 0 });
   assert.equal(z.roiRevenuePct, null);
   assert.equal(z.costPerOrder, null);
+test('Funnel: hand-calculated case', () => {
+  const r = funnel([10000, 2400, 900, 400]);
+  close(r.overallPct, 4);
+  close(r.steps[0].ratePct, 24);
+  close(r.steps[1].ratePct, 37.5);
+  close(r.steps[2].ratePct, 44.4444444, 1e-6);
+  assert.equal(r.biggestDrop, 0);
+  const two = funnel([1000, 50]);
+  close(two.overallPct, 5);
+  assert.equal(two.steps.length, 1);
+});
+
+test('CAC payback: hand-calculated cases', () => {
+  const a = payback({ cac: 200, monthlyRevenue: 100, marginPct: 75 })!;
+  close(a.monthlyProfit, 75);
+  close(a.months, 200 / 75); // CFI example, 2.67 months
+  assert.equal(a.monthsWithChurn, null);
+  // CAC 600, 70/month profit, 3% churn: n = ln(1 - 600 x 0.03 / 70) / ln(0.97) = 9.76
+  const b = payback({ cac: 600, monthlyRevenue: 100, marginPct: 70, churnPct: 3 })!;
+  close(b.months, 600 / 70);
+  close(b.monthsWithChurn!, Math.log(1 - 18 / 70) / Math.log(0.97), 1e-9);
+  assert.ok(Math.abs(b.monthsWithChurn! - 9.76) < 0.01);
+  close(b.lifetimeProfit!, 70 / 0.03);
+  // never pays back: lifetime profit 70 / 0.2 = 350 < CAC 600
+  assert.equal(payback({ cac: 600, monthlyRevenue: 100, marginPct: 70, churnPct: 20 })!.monthsWithChurn, Infinity);
+  assert.equal(payback({ cac: 100, monthlyRevenue: 0, marginPct: 50 }), null);
+});
+
+test('Churn: hand-calculated cases', () => {
+  const r = churn({ start: 1000, lost: 50, added: 80 });
+  close(r.churnPct, 5);
+  close(r.retentionPct, 95);
+  assert.equal(r.end, 1030);
+  close(r.lifetimePeriods!, 20);
+  close(r.monthlyChurnPct, 5);
+  close(r.annualChurnPct, (1 - Math.pow(0.95, 12)) * 100); // 45.96
+  const q = churn({ start: 400, lost: 40, periodMonths: 3 });
+  close(q.churnPct, 10);
+  close(q.monthlyChurnPct, (1 - Math.pow(0.9, 1 / 3)) * 100, 1e-9);
+  assert.equal(churn({ start: 100, lost: 0 }).lifetimePeriods, null);
 });

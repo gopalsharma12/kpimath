@@ -1,0 +1,98 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Enter the number of visitors, or ad clicks, at the top of your funnel.',
+  'Enter the number of conversions: orders, leads or sign-ups.',
+  'To see where people drop out, add the counts for up to two steps in between, such as added to cart and started checkout.',
+  'Read the overall conversion rate and the rate and drop-off at each step.',
+];
+const sources = [
+  { title: 'Google Ads Help: About conversion rate', url: 'https://support.google.com/google-ads/answer/2684489' },
+];
+const sourcesNote = "Conversion rate as conversions divided by the interactions that can be tracked to a conversion in the same period follows Google's help page, which gives 50 conversions from 1,000 interactions as 5%. Google also notes the rate can exceed 100% when you count more than one conversion per interaction; this calculator assumes one conversion per visitor. The step-by-step funnel rates and drop-off are this site's own arithmetic.";
+
+const faq = [
+  { q: 'What is conversion rate?', a: 'Conversion rate is the share of visitors, or ad clicks, who complete the action you want, such as buying or signing up. Google describes it as the average number of conversions per ad interaction, shown as a percentage.' },
+  { q: 'How do I calculate conversion rate?', a: 'Divide conversions by visitors (or clicks) for the same period and multiply by 100. Google’s example is 50 conversions from 1,000 interactions, which is 5%. In the worked example below, 400 purchases from 10,000 visitors is 4%.' },
+  { q: 'What is a good conversion rate?', a: 'It depends heavily on your product, price, traffic source and what counts as a conversion, so this page does not give a single figure. Compare your rate with your own past results and between traffic sources, and test changes to improve it.' },
+  { q: 'What is funnel conversion rate?', a: 'It is the conversion rate across several steps: how many of the people at the top reach the end. Each step has its own rate, and multiplying the step rates together gives the overall rate. In the example, 24% × 37.5% × 44.4% = 4%.' },
+  { q: 'Why is the biggest drop at the top of my funnel?', a: 'Early steps nearly always lose the most people, because many visitors are only browsing. A big drop at the top is normal. Look for steps that lose far more than you expect, or that fell compared with last month.' },
+  { q: 'Which number should I use as visitors?', a: 'Use the same count your conversions are measured against. For ad performance, use ad clicks. For site performance, use sessions or users from your analytics. Mixing the two gives rates that cannot be compared.' },
+  { q: 'Can conversion rate be above 100%?', a: 'In ad platforms it can, because one click can lead to several conversions if you count every one. This calculator assumes each visitor converts at most once, so it flags counts that grow down the funnel.' },
+];
+---
+<ToolLayout
+  slug="conversion-rate-calculator"
+  title="Conversion Rate Calculator and Funnel"
+  description="Free conversion rate calculator: enter visitors and conversions, add middle steps to see the rate and drop-off at each stage of your funnel."
+  intro="Conversion rate is the share of visitors who complete the action you want: conversions divided by visitors. 400 purchases from 10,000 visitors is a 4% conversion rate. Add the steps in between to see where the funnel loses people."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['ctr-calculator', 'statistical-significance-calculator', 'cpc-calculator', 'roas-calculator']}
+>
+  <Calculator money={false}>
+    <NumberField id="visitors" label="Visitors or clicks" placeholder="10,000" example="10000" hint="The people at the top of the funnel." />
+    <NumberField id="s2" label="Middle step 1" optional placeholder="2,400" example="2400" hint="Optional. For example, added to cart." />
+    <NumberField id="s3" label="Middle step 2" optional placeholder="900" example="900" hint="Optional. For example, started checkout." />
+    <NumberField id="conversions" label="Conversions" placeholder="400" example="400" hint="Orders, leads or sign-ups at the end." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The conversion rate formula</h2>
+    <p><span class="formula">conversion rate = conversions ÷ visitors × 100</span></p>
+    <p>For a funnel, each step's rate is the count at that step divided by the count at the step before. Multiply the step rates to get the overall rate.</p>
+
+    <h2>Worked example</h2>
+    <p>A store has 10,000 visitors. 2,400 add something to the cart, 900 start checkout and 400 buy. Overall, 400 ÷ 10,000 = <strong>4.00%</strong>.</p>
+    <p>Step by step: 2,400 ÷ 10,000 = 24.0%, then 900 ÷ 2,400 = 37.5%, then 400 ÷ 900 = 44.4%. The biggest drop is the first step, where 76% leave, which is common. The step from cart to checkout is the next to look at, because 62.5% of people with something in the cart do not start checkout.</p>
+
+    <h2>Using it with ad traffic</h2>
+    <p>For paid campaigns, use ad clicks as the top of the funnel so the rate matches what Google Ads reports as conversion rate. A higher rate lowers your cost per acquisition for the same click price, as the <ToolRef slug="cpc-calculator" text="CPC and CPA calculator" /> shows. Before trusting a change in conversion rate, check it with the <ToolRef slug="statistical-significance-calculator" text="A/B test significance calculator" />, and look at the click side with the <ToolRef slug="ctr-calculator" text="CTR calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { funnel } from '../../../lib/calc/funnel';
+
+  mountCalculator({
+    fields: [
+      { id: 'visitors', label: 'Visitors or clicks', minExclusive: 0 },
+      { id: 's2', label: 'Middle step 1', optional: true, min: 0 },
+      { id: 's3', label: 'Middle step 2', optional: true, min: 0 },
+      { id: 'conversions', label: 'Conversions', min: 0 },
+    ],
+    compute(v, f) {
+      const stages: { name: string; n: number }[] = [{ name: 'Visitors', n: v.visitors! }];
+      if (v.s2 != null) stages.push({ name: 'Middle step 1', n: v.s2 });
+      if (v.s3 != null) stages.push({ name: 'Middle step 2', n: v.s3 });
+      stages.push({ name: 'Conversions', n: v.conversions! });
+      for (let i = 1; i < stages.length; i++) {
+        if (stages[i].n > stages[i - 1].n) return { message: `${stages[i].name} (${f.num(stages[i].n, 0)}) is higher than ${stages[i - 1].name} (${f.num(stages[i - 1].n, 0)}). Each step should be the same or smaller than the one before.` };
+      }
+      const r = funnel(stages.map((s) => s.n));
+      const rows = r.steps.map((s) => ({ label: `${stages[s.from].name} → ${stages[s.to].name}`, value: `${f.num(s.ratePct, 1)}% continue, ${f.num(s.dropPct, 1)}% drop` }));
+      let note = `${f.num(stages[stages.length - 1].n, 0)} of ${f.num(stages[0].n, 0)} converted.`;
+      if (r.steps.length > 1) {
+        const b = r.steps[r.biggestDrop];
+        note += ` The largest drop is ${stages[b.from].name.toLowerCase()} to ${stages[b.to].name.toLowerCase()}, where ${f.num(b.dropPct, 1)}% are lost. Early steps usually lose the most, so also compare each step with your own earlier results.`;
+      } else {
+        note += ' Add the steps in between to see where people drop out.';
+      }
+      return {
+        label: 'Conversion rate',
+        headline: `${f.num(r.overallPct)}%`,
+        rows,
+        note,
+        copy: `Conversion rate ${f.num(r.overallPct)}% (${f.num(stages[stages.length - 1].n, 0)} conversions from ${f.num(stages[0].n, 0)} visitors). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
