@@ -77,9 +77,9 @@ Text ads that appear on the Google results page when people search for related p
 
 **AI Max for Search** is a set of features you can switch on inside a Search campaign:
 
-- improved search term matching
-- text customisation
-- final URL expansion
+- Improved search term matching
+- Text customisation
+- Final URL expansion
 
 Google reports 14% more conversions or conversion value at a similar CPA or ROAS. That is its own internal 2025 data, so test it against your current results before trusting it.
 
