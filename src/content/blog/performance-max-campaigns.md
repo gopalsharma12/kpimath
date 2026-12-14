@@ -1,0 +1,110 @@
+---
+title: "Performance Max campaigns: what they are and how they work"
+seoTitle: "Performance Max: what it is and how it works"
+answer: "Performance Max is a goal-based Google Ads campaign type that runs across all Google Ads inventory from one campaign: Search, YouTube, Display, Discover, Gmail and Maps. You supply assets and conversion goals, and Google's AI chooses where, when and how to show them. It works best with clear conversion goals and tracking."
+description: "What Performance Max is, which channels it uses, what you control, how costs work, and how to judge it against Search, Shopping and Demand Gen."
+date: 2027-01-11
+category: google-ads
+tags: [performance max, pmax, google ads, campaign types, automation]
+author: gopal
+sources:
+  - title: "Google Ads Help: About Performance Max campaigns"
+    url: "https://support.google.com/google-ads/answer/10724817"
+  - title: "Google Ads Help: Understanding costs in Performance Max campaigns"
+    url: "https://support.google.com/google-ads/answer/15899323"
+  - title: "Google Ads Help: Performance Max automation feature availability"
+    url: "https://support.google.com/google-ads/answer/16048022"
+  - title: "Google Ads Help: Choose the right campaign type"
+    url: "https://support.google.com/google-ads/answer/2567043"
+  - title: "Google Ads Help: About bidding"
+    url: "https://support.google.com/google-ads/answer/2472725"
+faq:
+  - q: "What is a Performance Max campaign?"
+    a: "It is a goal-based Google Ads campaign type that runs across all Google Ads inventory from one campaign. You provide assets such as text, images and videos plus conversion goals, and Google's AI decides where and how to show them."
+  - q: "Where do Performance Max ads show?"
+    a: "Google's help page lists YouTube, Display, Search, Discover, Gmail and Maps. In practice that means the search results page, websites and blogs, video and email, all from one campaign."
+  - q: "Is Performance Max better than Search campaigns?"
+    a: "Not automatically. Google says Performance Max can complement keyword-based Search campaigns, and that exact-match Search keywords take priority when a query matches both. Search gives more control over keywords and placement. Performance Max gives more reach and automation."
+  - q: "How is Performance Max billed?"
+    a: "Billing depends on the format and channel, not on your bid strategy. Google says search and shopping ads are billed on clicks, and YouTube instream ads on CPM. Video can also bill on engaged views, so spend can appear with zero clicks."
+  - q: "Can Performance Max create assets for me?"
+    a: "Yes. Google's automation page says that if you have no video, Google AI can generate one from your existing assets, and text customization can generate new headlines and descriptions. Final URL expansion can also send people to a more relevant page. Check which of these are switched on in your account."
+  - q: "How should I judge Performance Max results?"
+    a: "At the campaign level. Google says placement reports are for brand safety, not for performance evaluation. Compare cost per conversion and return on ad spend against your actual sales, not only the conversion value shown in Google Ads."
+  - q: "What do I need before starting Performance Max?"
+    a: "Working conversion tracking, clear goals and good assets. Google recommends it when you have specific conversion goals, such as online sales or leads, and want to maximise performance without restricting where ads appear."
+draft: true
+---
+
+Performance Max, often called PMax, is a Google Ads campaign type built around a goal instead of a placement. You tell it what a conversion is and give it creative, and it looks for those conversions across Google's channels. This guide explains how it works, what you can and cannot control, and how to judge it.
+
+## What is Performance Max?
+
+Google describes it as a goal-based campaign type that runs across all Google Ads inventory from one campaign. Its help page lists YouTube, Display, Search, Discover, Gmail and Maps. For an advertiser that means one campaign can reach the audience on the search results page, on blogs and other websites, in video and in email.
+
+You provide the inputs:
+
+- **Assets:** text, images, logos and videos, grouped into asset groups.
+- **Conversion goals,** and optionally a target ROAS or target CPA.
+- **Optional signals** about the audience you think is likely to convert.
+
+Google's AI then decides where, when and to whom to show them.
+
+## How is it different from other campaign types?
+
+| | Search | Shopping | Performance Max |
+| --- | --- | --- | --- |
+| Where ads show | Google search results | Product listings on Google | All Google Ads inventory |
+| What you set | Keywords, match types, ads | Product feed, bids | Goals, assets, signals |
+| Control over placement | High | Medium | Low |
+| Best for | People already searching | Retailers with a feed | Clear conversion goals and broad reach |
+
+Google says Performance Max can complement keyword-based Search campaigns, and that exact-match Search keywords take priority over it when a query matches both. It is meant to extend a Search setup, not to replace the thinking behind it. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for the full comparison.
+
+## What does the automation do?
+
+Google's automation page lists features that are on by default in many accounts:
+
+- **Video:** if you have no video, Google AI can generate one from your existing Performance Max assets.
+- **Images:** image enhancements can crop, uncrop, animate, blur and filter uploaded images.
+- **Text customization:** Google AI generates new headlines and descriptions.
+- **Final URL expansion:** Google AI can replace your final URL with a more relevant landing page based on the search query.
+- **Account-level assets:** such as dynamic sitelinks, callouts and business information.
+
+Availability changes, so check what is switched on in your account before you launch. Final URL expansion and text customization send people to pages and use wording you did not write, so review them against your brand and your claims.
+
+## How does it cost and bid?
+
+Google's cost page says the billing model is independent of the bidding strategy. Search and shopping ads are billed on clicks, and YouTube instream ads on CPM. Video can also bill on engaged views, which means spend can show up when clicks read zero. Google's AI adjusts bids in each auction based on expected conversion probability and value, and the system spreads budget across channels toward where it predicts the best return.
+
+Bid strategies you can choose from include Maximize conversions, Maximize conversion value, target CPA and target ROAS. Pick the one that matches your goal, and make sure conversion tracking is working first, because the AI optimises for what you tell it counts.
+
+## How should you judge results?
+
+Judge the campaign as a whole. Google says to use placement reports for brand safety, not performance evaluation. Then compare cost per conversion and return on ad spend against your own margin.
+
+Check ROAS against the actual sales you see in your own records, not only the conversion value in Google Ads. Trust the Google Ads figure once the conversion data and values have been tested and proven right. Use the [ROAS calculator](/tools/roas-calculator/) to compare against your break-even point.
+
+## A worked example
+
+*Illustrative numbers, not a real account.*
+
+A store spends 1,500 in a month on Performance Max. Google Ads reports conversion value of 6,000, a ROAS of 4.0. Your order system shows 4,200 in real sales from the same period, so the actual ROAS is 4,200 ÷ 1,500 = 2.8. If your gross margin is 40%, break-even ROAS is 1 ÷ 0.4 = 2.5. The campaign is only slightly profitable, not the comfortable winner the dashboard suggested.
+
+## How do I use it?
+
+I use Performance Max to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email. The mistakes I watch for are the same as in any account: read the search terms report, build negative keywords, and calculate ROAS from real sales.
+
+<!-- [OWNER] Add 3 to 5 sentences from your own Performance Max work: the account type (anonymised), what you gave it (assets, signals, goal), what happened to cost per conversion, and one thing you would do differently. Include real numbers only if you can share them. Delete this comment when filled. -->
+
+## What mistakes should you avoid?
+
+- Launching without reliable conversion tracking, so the AI learns from the wrong signal.
+- Using the same weak assets across every asset group.
+- Judging by the platform's conversion value instead of real sales.
+- Letting final URL expansion and text customization run without reviewing where traffic lands and what the generated text says.
+- Running it alone when a Search campaign would capture the intent more cheaply and with more control.
+
+## Where does this fit?
+
+Performance Max is one type among several. Read [what Google Ads is and how it works](/blog/what-is-google-ads/) for the auction and budget basics.
