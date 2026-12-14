@@ -40,6 +40,12 @@ draft: true
 
 SEO, AEO and GEO are three names for related work: making your content easy to find, understand and trust. SEO is the established one. AEO and GEO are newer labels that grew out of search engines answering questions directly and AI tools writing answers from web pages. Before you spend money on any of them, it helps to know what each term means and what Google itself says about them.
 
+## SEO, AEO and GEO in one sentence each
+
+- **SEO (search engine optimization):** helping search engines understand your content and helping people find your site.
+- **AEO (answer engine optimization):** shaping a page so a clear passage can be used as the direct answer to a question.
+- **GEO (generative engine optimization):** improving the chance that generative AI tools cite or include your content in their answers.
+
 ## What is SEO?
 
 Search engine optimization is the practice of helping search engines understand your content and helping people find your site. Google's own SEO Starter Guide describes it in those terms, and says plainly that there is no guarantee any particular site will be indexed and no secret that ranks a site first. The levers it names are practical: clear unique titles, accurate descriptions, helpful content, links so pages can be found, and sharp images near relevant text.
@@ -65,6 +71,8 @@ Generative engine optimization means improving the chance that generative AI too
 | Success looks like | Impressions, clicks, rankings | Snippet or answer appearances | Citations and mentions |
 
 ## What does Google say about AI Overviews and AI Mode?
+
+*As of the date this page was last updated, based on Google Search Central documentation.*
 
 Google's documentation on AI features makes four points that cut through a lot of hype:
 

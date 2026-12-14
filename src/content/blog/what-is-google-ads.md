@@ -41,6 +41,16 @@ draft: true
 
 Google Ads is the platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. That makes it a way to capture high-intent traffic: anyone researching a product is someone you can reach by targeting those keywords. Google also runs ads on YouTube, Gmail, Maps, Discover and partner sites, depending on the campaign type, and you pay according to the bid strategy you choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.
 
+## Google Ads at a glance
+
+| Question | Short answer |
+| --- | --- |
+| What is it? | Google's advertising platform, where you bid for ad placements in an auction |
+| Where do ads show? | Google Search, YouTube, Gmail, Maps, Discover and partner sites, depending on campaign type |
+| What do you pay for? | Clicks, thousand viewable impressions or video views, depending on the goal and bid strategy |
+| How is budget set? | An average daily budget; Google may spend up to 2 times it on a day, and up to 30.4 times it in a month |
+| How do you judge it? | Cost per conversion and return on ad spend against your own margin |
+
 ## How does Google Ads work?
 
 Every time someone searches on Google or visits a place where ads can show, Google runs an auction. Its help page says a separate auction runs for each ad location, and that the outcome depends on six factors:
@@ -79,7 +89,7 @@ An account holds campaigns, a campaign holds ad groups, and an ad group holds ad
 
 ## Which campaign types are there?
 
-Google's "Choose the right campaign type" page groups them by goal. The main ones are Search (text ads on search results), Display (image ads on websites), Video (ads on YouTube), App, Shopping (product listings) and Performance Max, a goal-based type that runs across Google's channels from one campaign. Demand Gen is a separate type for YouTube, Discover and Gmail. Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
+Google's "Choose the right campaign type" page groups them by goal. The main ones are Search (text ads on search results), Display (image ads on websites), Video (ads on YouTube), App, Shopping (product listings) and Performance Max, a goal-based type that runs across Google's channels from one campaign (see the [Performance Max guide](/blog/performance-max-campaigns/)). Demand Gen is a separate type for YouTube, Discover and Gmail. Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
 
 ## How do you know if it is working?
 
