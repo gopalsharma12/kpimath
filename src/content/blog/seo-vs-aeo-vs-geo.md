@@ -52,7 +52,7 @@ Search engine optimization is the practice of helping search engines understand 
 
 ## What is AEO?
 
-Answer engine optimization means shaping content so that it can be used as the direct answer to a question: a featured snippet, a "People also ask" box, a voice assistant reply or an AI answer. "AEO" is an industry term, not a Google product. Google's featured snippets page is a useful fact check here: you cannot opt in or mark a page as a featured snippet. Google's systems decide whether a page is a good fit, and you can only opt out with `nosnippet`.
+Answer engine optimization means shaping content so that it can be used as the direct answer to a question: a featured snippet, a "People also ask" box, a voice assistant reply or an AI answer. "AEO" is an industry term, not a Google product. [Google's featured snippets page](https://developers.google.com/search/docs/appearance/featured-snippets) is a useful fact check here: you cannot opt in or mark a page as a featured snippet. Google's systems decide whether a page is a good fit, and you can only opt out with `nosnippet`.
 
 In practice, AEO means writing a short, stand-alone answer to a real question near the top of the page, then supporting it below.
 
@@ -82,7 +82,7 @@ Google's documentation on AI features makes four points that cut through a lot o
 1. Generative AI features in Search are rooted in its core ranking and quality systems.
 2. Optimizing for generative AI search is "optimizing for the search experience, and thus still SEO".
 3. A page must be indexed and eligible to be shown in Search with a snippet, and indexing and serving are never guaranteed.
-4. You do not need new machine-readable files, AI text files, markup or Markdown, and structured data is not required for generative AI search. Google says llms.txt files are ignored by Google Search.
+4. You do not need new machine-readable files, AI text files, markup or Markdown, and structured data is not required for generative AI search. [Google says](https://developers.google.com/search/docs/appearance/ai-features) llms.txt files are ignored by Google Search.
 
 <div class="callout"><span class="callout-label">Google says</span><p>Optimizing for generative AI search is "optimizing for the search experience, and thus still SEO." No special markup, AI text file or schema is required.</p></div>
 
@@ -102,7 +102,7 @@ Take a page on "what is ROAS". For SEO, the title says "What is ROAS?" and the p
 
 ## What about AI-written content?
 
-Google says generative AI can help with research and structure, but using it to generate many pages without adding value may violate its spam policy on scaled content abuse. It also says to fact-check and review AI-generated content before publishing. That applies to every page on this site: drafts are checked against sources and carry the author's own examples.
+[Google says](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) generative AI can help with research and structure, but using it to generate many pages without adding value may violate its spam policy on scaled content abuse. It also says to fact-check and review AI-generated content before publishing. That applies to every page on this site: drafts are checked against sources and carry the author's own examples.
 
 ## Where should you start?
 

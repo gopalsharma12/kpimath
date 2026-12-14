@@ -62,7 +62,7 @@ Google's AI then decides where, when and to whom to show them.
 | Control over placement | High | Medium | Low |
 | Best for | People already searching | Retailers with a feed | Clear conversion goals and broad reach |
 
-Google says Performance Max can complement keyword-based Search campaigns, and that exact-match Search keywords take priority over it when a query matches both. It is meant to extend a Search setup, not to replace the thinking behind it. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for the full comparison.
+[Google says](https://support.google.com/google-ads/answer/10724817) Performance Max can complement keyword-based Search campaigns, and that exact-match Search keywords take priority over it when a query matches both. It is meant to extend a Search setup, not to replace the thinking behind it. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for the full comparison.
 
 ## What does the automation do?
 
@@ -78,7 +78,7 @@ Availability changes, so check what is switched on in your account before you la
 
 ## How does it cost and bid?
 
-Google's cost page says the billing model is independent of the bidding strategy. Search and shopping ads are billed on clicks, and YouTube instream ads on CPM. Video can also bill on engaged views, which means spend can show up when clicks read zero. Google's AI adjusts bids in each auction based on expected conversion probability and value, and the system spreads budget across channels toward where it predicts the best return.
+[Google's cost page](https://support.google.com/google-ads/answer/15899323) says the billing model is independent of the bidding strategy. Search and shopping ads are billed on clicks, and YouTube instream ads on CPM. Video can also bill on engaged views, which means spend can show up when clicks read zero. Google's AI adjusts bids in each auction based on expected conversion probability and value, and the system spreads budget across channels toward where it predicts the best return.
 
 Bid strategies you can choose from include Maximize conversions, Maximize conversion value, target CPA and target ROAS. Pick the one that matches your goal, and make sure conversion tracking is working first, because the AI optimises for what you tell it counts.
 
