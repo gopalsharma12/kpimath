@@ -162,6 +162,8 @@ test('A/B sample size: hand-calculated case', () => {
   assert.equal(r.total, r.perVariant * 2);
   assert.equal(r.days, Math.ceil(r.total / 1000));
   assert.equal(sampleSize({ baselinePct: 60, relLiftPct: 80, confidencePct: 95, powerPct: 80 }), null);
+});
+
 test('Break-even ROAS: hand-calculated cases', () => {
   // AOV 80, COGS 40, other 8 -> profit 32, margin 40%, break-even ROAS 2.5, CPA 32
   const r = breakEven({ aov: 80, cogs: 40, other: 8, targetProfitPct: 10 })!;
@@ -189,6 +191,8 @@ test('UTM builder', () => {
   assert.equal(c.warnings.length, 2);
   assert.ok(buildUtmUrl('example.com', { source: 'a', medium: 'b', campaign: 'c' }).error);
   assert.ok(buildUtmUrl('https://example.com', { source: 'a', medium: '', campaign: '' }).error!.includes('utm_medium, utm_campaign'));
+});
+
 test('Marketing budget planner: hand-calculated case', () => {
   // goal 120,000 / AOV 80 = 1,500 orders; / 2.5% = 60,000 clicks; x 0.60 = 36,000
   const r = planBudget({ revenueGoal: 120000, aov: 80, convPct: 2.5, cpc: 0.6, months: 12 });
@@ -216,6 +220,8 @@ test('Email marketing ROI: hand-calculated case', () => {
   const z = emailRoi({ sent: 1000, clickPct: 0, convPct: 5, aov: 50, cost: 0 });
   assert.equal(z.roiRevenuePct, null);
   assert.equal(z.costPerOrder, null);
+});
+
 test('Funnel: hand-calculated case', () => {
   const r = funnel([10000, 2400, 900, 400]);
   close(r.overallPct, 4);
