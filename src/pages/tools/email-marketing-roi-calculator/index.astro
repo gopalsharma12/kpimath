@@ -1,0 +1,107 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter how many emails you sent, and the click rate and the share of clicks that ordered.',
+  'Enter your average order value and the total cost of the campaign: software, creative and time.',
+  'Optionally add your gross margin to see ROI on profit, not only on revenue.',
+];
+const sources = [
+  { title: 'Corporate Finance Institute: Return on Investment (ROI) formula', url: 'https://corporatefinanceinstitute.com/resources/knowledge/other/return-on-investment-roi-formula/' },
+];
+const sourcesNote = "ROI as gain divided by the cost of the investment follows the Corporate Finance Institute, which also notes that ROI ignores time and depends on which costs you count. The email funnel (emails × click rate × conversion rate × order value) and the profit-based version using gross margin are this site's own arithmetic.";
+
+const faq = [
+  { q: 'What is email marketing ROI?', a: 'It is the gain from your email marketing relative to what it cost. Subtract the cost from the revenue or profit email produced, then divide by the cost. An ROI of 125% means every 1 spent returned 1.25 on top of the cost.' },
+  { q: 'How do I calculate email marketing ROI?', a: 'ROI = (revenue − cost) ÷ cost × 100. Work out revenue as emails sent × click rate × conversion rate × order value. In the worked example, 20,000 emails produce 900 of revenue for a 400 cost, so ROI is (900 − 400) ÷ 400 = 125%.' },
+  { q: 'Should I use revenue or profit?', a: 'Profit is the safer measure. ROI on revenue treats product costs as free, so it overstates the return. With a 50% margin the same campaign earns 450 of gross profit, and ROI falls from 125% to 12.5%. This calculator shows both when you enter a margin.' },
+  { q: 'Which costs should I include?', a: 'Include the email platform, list or data costs, design and copy, discounts you gave, and the time of the people who built and sent it. Leaving costs out inflates ROI, and the result can vary a lot with which ones you count.' },
+  { q: 'Why does this use clicks instead of opens?', a: 'Clicks are a more dependable base than opens, because privacy features in some mail apps can register opens that never happened. Starting from clicks and orders also lines up with the figures in your store or analytics.' },
+  { q: 'What is a good email ROI?', a: 'This page gives no benchmark, because published figures differ widely by method and industry. Compare each campaign with your own earlier sends and with your other channels, using the same costs every time.' },
+  { q: 'Does ROI include repeat purchases?', a: 'Not here. It counts only the orders you enter. If email brings customers back repeatedly, the true value is higher, and you can estimate it with a customer lifetime value calculation.' },
+];
+---
+<ToolLayout
+  slug="email-marketing-roi-calculator"
+  title="Email Marketing ROI Calculator"
+  description="Free email marketing ROI calculator: enter emails sent, click and conversion rates, order value and cost to get revenue, ROI and cost per order."
+  intro="Email marketing ROI is the gain from a campaign divided by its cost: (revenue − cost) ÷ cost. Sending 20,000 emails with a 2.5% click rate, 3% of clicks ordering at 60 each, for a 400 cost, earns 900 and an ROI of 125% on revenue. Enter yours below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['roas-calculator', 'customer-lifetime-value-calculator', 'ctr-calculator', 'conversion-rate-calculator']}
+>
+  <Calculator>
+    <NumberField id="sent" label="Emails sent" placeholder="20,000" example="20000" hint="Emails delivered across the campaign or period." />
+    <NumberField id="click" label="Click rate" affix="percent" placeholder="2.5" example="2.5" hint="Clicks as a share of emails sent." />
+    <NumberField id="conv" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that placed an order." />
+    <NumberField id="aov" label="Average order value" affix="money" placeholder="60" example="60" hint="What a customer pays per order." />
+    <NumberField id="cost" label="Total campaign cost" affix="money" placeholder="400" example="400" hint="Platform, creative, discounts and time." />
+    <NumberField id="margin" label="Gross margin" affix="percent" optional placeholder="50" example="50" hint="Optional. Adds ROI based on profit, not revenue." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The formulas</h2>
+    <p><span class="formula">revenue = emails × click rate × conversion rate × order value</span></p>
+    <p><span class="formula">ROI = (revenue − cost) ÷ cost × 100</span></p>
+
+    <h2>Worked example</h2>
+    <p>A store sends 20,000 emails. A 2.5% click rate gives 500 clicks, and 3% of those order, so 15 orders at 60 each is <strong>900</strong> of revenue. The campaign cost 400, so ROI on revenue is (900 − 400) ÷ 400 = <strong>125%</strong>, with 0.045 of revenue per email and 26.67 of cost per order.</p>
+    <p>With a 50% gross margin, those orders made 450 of gross profit. ROI on profit is (450 − 400) ÷ 400 = <strong>12.5%</strong>. The campaign paid for itself, but with far less to spare than the revenue figure suggested.</p>
+
+    <h2>Reading the result</h2>
+    <p>Judge email by the profit it adds, and compare it with paid channels on the same footing: put the same orders into the <ToolRef slug="roas-calculator" text="ROAS calculator" /> and check the click side with the <ToolRef slug="ctr-calculator" text="CTR calculator" />. Email often also brings repeat buyers, so weigh the first order against <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { emailRoi } from '../../../lib/calc/email';
+
+  mountCalculator({
+    fields: [
+      { id: 'sent', label: 'Emails sent', minExclusive: 0 },
+      { id: 'click', label: 'Click rate', min: 0, max: 100 },
+      { id: 'conv', label: 'Conversion rate', min: 0, max: 100 },
+      { id: 'aov', label: 'Average order value', min: 0 },
+      { id: 'cost', label: 'Total campaign cost', min: 0 },
+      { id: 'margin', label: 'Gross margin', optional: true, min: 0, max: 100 },
+    ],
+    compute(v, f) {
+      const r = emailRoi({ sent: v.sent!, clickPct: v.click!, convPct: v.conv!, aov: v.aov!, cost: v.cost!, marginPct: v.margin });
+      if (r.roiRevenuePct == null) return { message: 'Enter a campaign cost above 0 to calculate ROI. Even free emails cost time.' };
+      const sign = (n: number) => `${n >= 0 ? '' : '−'}${f.num(Math.abs(n), 1)}%`;
+      const rows = [
+        { label: 'Clicks', value: f.num(r.clicks, 0) },
+        { label: 'Orders', value: f.num(r.orders, 1, false) },
+        { label: 'Revenue', value: f.money(r.revenue) },
+        { label: 'Revenue per email', value: f.money(r.revenuePerEmail) },
+        { label: 'Cost per order', value: r.costPerOrder != null ? f.money(r.costPerOrder) : 'No orders' },
+      ];
+      let headline = sign(r.roiRevenuePct);
+      let label = 'ROI on revenue';
+      let note = `For every ${f.money(1)} spent, the campaign returned ${f.money(r.revenue / v.cost!)} in revenue. Revenue ROI ignores what the products cost, so add your gross margin to see the return on profit.`;
+      if (r.roiProfitPct != null) {
+        label = 'ROI on gross profit';
+        headline = sign(r.roiProfitPct);
+        rows.unshift({ label: 'ROI on revenue', value: sign(r.roiRevenuePct) }, { label: 'Gross profit', value: f.money(r.grossProfit!) });
+        note = r.roiProfitPct >= 0
+          ? `After product costs, the campaign made ${f.money(r.grossProfit!)} of gross profit on a ${f.money(v.cost!)} cost, an ROI of ${sign(r.roiProfitPct)}. That is lower than the ${sign(r.roiRevenuePct)} on revenue.`
+          : `After product costs, the campaign made ${f.money(r.grossProfit!)} of gross profit on a ${f.money(v.cost!)} cost, so it lost money on the first orders. Repeat purchases may still make it worthwhile.`;
+      }
+      return {
+        label,
+        headline,
+        rows,
+        note,
+        copy: `Email ROI ${headline} (${label.toLowerCase()}); revenue ${f.money(r.revenue)} on cost ${f.money(v.cost!)}. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
