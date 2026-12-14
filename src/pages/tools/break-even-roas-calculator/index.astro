@@ -1,0 +1,99 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter your average order value and what the product costs you per order.',
+  'Add other costs that rise with each order, such as shipping, packaging and payment fees.',
+  'Optionally add the profit you want to keep as a percentage of revenue, to get a target ROAS.',
+];
+const sources = [
+  { title: 'Google Ads Help: About Target ROAS bidding', url: 'https://support.google.com/google-ads/answer/6268637' },
+];
+const sourcesNote = "ROAS as conversion value divided by ad spend follows Google's help page. Break-even ROAS (1 ÷ gross margin after variable costs), break-even CPA and the target ROAS for a chosen profit share are this site's own arithmetic on that definition. They ignore fixed costs, returns and repeat purchases.";
+
+const faq = [
+  { q: 'What is break-even ROAS?', a: 'Break-even ROAS is the lowest return on ad spend at which your ads stop losing money. At that point the profit from each order exactly covers what you paid in ads to get it. It is 1 divided by your margin after product and variable costs.' },
+  { q: 'How do I calculate break-even ROAS?', a: 'Work out profit per order by subtracting product cost and other variable costs from the order value, divide that by the order value to get your margin, then divide 1 by the margin. With an order value of 80 and 48 of costs, profit is 32, margin is 40% and break-even ROAS is 1 ÷ 0.40 = 2.5×.' },
+  { q: 'What is the difference between break-even ROAS and target ROAS?', a: 'Break-even ROAS is where you make no profit from the first sale. Target ROAS is the higher figure you aim for so that some profit remains. In Google Ads, a Target ROAS strategy bids towards the conversion value per ad dollar you set, so set it above your break-even.' },
+  { q: 'What is break-even CPA?', a: 'It is the most you can pay in ads for one order without losing money, which equals your profit per order before ad spend. At 32 of profit per order, any cost per acquisition above 32 loses money on that first order.' },
+  { q: 'Which costs should I include?', a: 'Include everything that scales with an order: the product itself, shipping you pay, packaging, payment processing fees and any marketplace commission. Leave out rent, salaries and other fixed costs, or your break-even will be too high.' },
+  { q: 'Can I run ads below break-even ROAS?', a: 'Yes, if customers come back and buy again. Then the first order can lose money while lifetime value makes the customer worthwhile. Check this against your customer lifetime value and acquisition cost before you decide.' },
+  { q: 'Why does a higher margin lower the ROAS I need?', a: 'With more profit in every sale, you can spend a bigger share of revenue on ads before profit hits zero. A 50% margin breaks even at 2×, while a 20% margin needs 5×.' },
+];
+---
+<ToolLayout
+  slug="break-even-roas-calculator"
+  title="Break-Even ROAS Calculator"
+  description="Free break-even ROAS calculator: enter order value, product cost and fees to find the lowest ROAS that avoids a loss, plus break-even CPA and target ROAS."
+  intro="Break-even ROAS is the lowest return on ad spend at which your ads stop losing money: 1 divided by your margin. With an 80 order, 40 of product cost and 8 of other costs, the margin is 40% and break-even ROAS is 2.5×. Enter your own figures below."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['roas-calculator', 'cpc-calculator', 'customer-lifetime-value-calculator', 'cac-calculator']}
+>
+  <Calculator>
+    <NumberField id="aov" label="Average order value" affix="money" placeholder="80" example="80" hint="What a customer pays per order, before ad cost." />
+    <NumberField id="cogs" label="Product cost per order" affix="money" placeholder="40" example="40" hint="What the items in an average order cost you." />
+    <NumberField id="other" label="Other costs per order" affix="money" optional placeholder="8" example="8" hint="Optional. Shipping, packaging and payment fees." />
+    <NumberField id="target" label="Profit you want to keep" affix="percent" optional placeholder="10" example="10" hint="Optional. As a percentage of revenue, after ad spend." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The break-even ROAS formula</h2>
+    <p><span class="formula">Break-even ROAS = 1 ÷ margin, where margin = (order value − costs) ÷ order value</span></p>
+    <p>For a profit target, <span class="formula">Target ROAS = 1 ÷ (margin − target profit share)</span></p>
+
+    <h2>Worked example</h2>
+    <p>A shop's average order is 80. The product costs 40, and shipping, packaging and fees add 8. Profit per order is 80 − 48 = 32, so the margin is 32 ÷ 80 = 40%. Break-even ROAS is 1 ÷ 0.40 = <strong>2.5×</strong>, and the break-even cost per acquisition is <strong>32</strong>.</p>
+    <p>To keep 10% of revenue as profit after ads, the target ROAS is 1 ÷ (0.40 − 0.10) = <strong>3.33×</strong>. Below 2.5× the ads lose money on the first order, between 2.5× and 3.33× they cover costs but leave less than 10%.</p>
+
+    <h2>Using it in Google Ads</h2>
+    <p>If you use Target ROAS bidding in Google Ads, the number you enter is conversion value per unit of ad spend, so start above your break-even ROAS rather than at it. Where conversion values include tax or shipping, use the same basis here. Compare the result with your actual <ToolRef slug="roas-calculator" text="ROAS" />, and check the cost per order against your <ToolRef slug="cpc-calculator" text="cost per click and cost per acquisition" /> and your <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { breakEven } from '../../../lib/calc/breakeven';
+
+  mountCalculator({
+    fields: [
+      { id: 'aov', label: 'Average order value', minExclusive: 0 },
+      { id: 'cogs', label: 'Product cost per order', min: 0 },
+      { id: 'other', label: 'Other costs per order', optional: true, min: 0 },
+      { id: 'target', label: 'Profit you want to keep', optional: true, min: 0, max: 99 },
+    ],
+    compute(v, f) {
+      const r = breakEven({ aov: v.aov!, cogs: v.cogs!, other: v.other ?? 0, targetProfitPct: v.target });
+      if (!r) return { message: 'Your costs are as high as the order value, so no ROAS can break even. Check the numbers or raise the price.' };
+      const rows = [
+        { label: 'Profit per order before ads', value: f.money(r.profitPerOrder) },
+        { label: 'Margin', value: `${f.num(r.marginPct)}%` },
+        { label: 'Break-even cost per order (CPA)', value: f.money(r.breakEvenCpa) },
+      ];
+      let note = `Below ${f.num(r.breakEvenRoas)}× your ads lose money on the first order. This ignores fixed costs, returns and repeat purchases, so treat it as the floor, not a goal.`;
+      if (v.target != null) {
+        if (r.targetRoas != null) {
+          rows.push({ label: `Target ROAS to keep ${f.num(v.target, 2, false)}% profit`, value: `${f.num(r.targetRoas)}×` });
+          note = `Break-even is ${f.num(r.breakEvenRoas)}×. To keep ${f.num(v.target, 2, false)}% of revenue as profit after ads you need ${f.num(r.targetRoas)}×. Between those two figures the ads pay for themselves but leave less than you wanted.`;
+        } else {
+          rows.push({ label: `Target ROAS to keep ${f.num(v.target, 2, false)}% profit`, value: 'Not reachable' });
+          note = `Your margin is ${f.num(r.marginPct)}%, so a ${f.num(v.target, 2, false)}% profit after ads is not reachable on the first order. Lower the target, raise the price or cut costs.`;
+        }
+      }
+      return {
+        label: 'Break-even ROAS',
+        headline: `${f.num(r.breakEvenRoas)}×`,
+        rows,
+        note,
+        copy: `Break-even ROAS ${f.num(r.breakEvenRoas)}× (margin ${f.num(r.marginPct)}%, break-even CPA ${f.money(r.breakEvenCpa)}). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

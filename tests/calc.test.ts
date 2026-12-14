@@ -6,6 +6,8 @@ import { clv } from '../src/lib/calc/clv.ts';
 import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
 import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
+import { breakEven } from '../src/lib/calc/breakeven.ts';
+import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -121,4 +123,33 @@ test('CPC and CPA: hand-calculated cases', () => {
   const c = cpc(500, 250, 0);
   assert.equal(c.cpa, null);
   assert.equal(c.conversionRatePct, 0);
+});
+
+test('Break-even ROAS: hand-calculated cases', () => {
+  // AOV 80, COGS 40, other 8 -> profit 32, margin 40%, break-even ROAS 2.5, CPA 32
+  const r = breakEven({ aov: 80, cogs: 40, other: 8, targetProfitPct: 10 })!;
+  assert.equal(r.profitPerOrder, 32);
+  close(r.marginPct, 40);
+  close(r.breakEvenRoas, 2.5);
+  assert.equal(r.breakEvenCpa, 32);
+  close(r.targetRoas!, 1 / 0.3); // 3.333
+  const t = breakEven({ aov: 100, cogs: 70, targetProfitPct: 35 })!;
+  assert.equal(t.targetRoas, null);
+  assert.equal(t.targetReachable, false);
+  assert.equal(breakEven({ aov: 50, cogs: 50 }), null);
+  assert.equal(breakEven({ aov: 50, cogs: 40, other: 15 }), null);
+});
+
+test('UTM builder', () => {
+  assert.equal(tidyValue('  Summer Sale  '), 'summer-sale');
+  const a = buildUtmUrl('https://example.com/shoes', { source: 'Newsletter', medium: 'Email', campaign: 'Summer Sale' });
+  assert.equal(a.url, 'https://example.com/shoes?utm_source=newsletter&utm_medium=email&utm_campaign=summer-sale');
+  const b = buildUtmUrl('https://example.com/p?ref=1&utm_source=old#top', { source: 'google', medium: 'cpc', campaign: 'brand', term: 'red shoes', content: 'ad-a', id: '123' });
+  assert.equal(b.url, 'https://example.com/p?ref=1&utm_id=123&utm_source=google&utm_medium=cpc&utm_campaign=brand&utm_term=red-shoes&utm_content=ad-a#top');
+  assert.ok(b.warnings.some((w) => w.includes('replaced')));
+  const c = buildUtmUrl('https://example.com', { source: 'Google', medium: 'cpc', campaign: 'x y' }, false);
+  assert.equal(c.url, 'https://example.com/?utm_source=Google&utm_medium=cpc&utm_campaign=x%20y');
+  assert.equal(c.warnings.length, 2);
+  assert.ok(buildUtmUrl('example.com', { source: 'a', medium: 'b', campaign: 'c' }).error);
+  assert.ok(buildUtmUrl('https://example.com', { source: 'a', medium: '', campaign: '' }).error!.includes('utm_medium, utm_campaign'));
 });

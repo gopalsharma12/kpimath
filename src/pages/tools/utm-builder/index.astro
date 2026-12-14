@@ -1,0 +1,185 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Paste the full URL of the page you are linking to, starting with https://.',
+  'Enter the source (where the click comes from), the medium (the type of channel) and the campaign name.',
+  'Optionally add an ID, term and content to tell ads or links apart.',
+  'Copy the tagged link. To tag more pages with the same campaign, paste them into the bulk box, one per line.',
+];
+const sources = [
+  { title: 'Google Analytics Help: Collect campaign data with custom URLs', url: 'https://support.google.com/analytics/answer/10917952' },
+];
+const sourcesNote = "The parameter names, the three required ones (utm_source, utm_medium, utm_campaign), the case-sensitivity of values and the lowercase recommendation follow Google's help page. The tidy option (lowercase, spaces to hyphens) and the warnings are this site's own convention.";
+
+const faq = [
+  { q: 'What is a UTM link?', a: 'A UTM link is an ordinary URL with extra parameters added after a question mark, such as utm_source and utm_campaign. When someone clicks it, Google Analytics reads those parameters and reports the visit under the source, medium and campaign you chose.' },
+  { q: 'Which UTM parameters are required?', a: 'Google says you should always use utm_source, utm_medium and utm_campaign. It also recommends utm_id and utm_source_platform where relevant, because missing values show as (not set). utm_term and utm_content are optional.' },
+  { q: 'What do source, medium and campaign mean?', a: 'Source is where the traffic comes from, such as a newsletter or a website. Medium is the type of channel, such as email, cpc or social. Campaign is the name of the promotion or push, such as spring-sale.' },
+  { q: 'Are UTM values case sensitive?', a: 'Yes. Google notes that utm_source=google is different from utm_source=Google, and recommends lowercase as a standard. Mixed capitalisation splits one channel into several rows in your reports, which is why this builder tidies values by default.' },
+  { q: 'Should I use UTMs on internal links?', a: 'Avoid it. A UTM link starts a new campaign session in analytics, so tagging links within your own site can overwrite where the visitor really came from. Use UTMs only on links from outside sources that point to your site.' },
+  { q: 'What naming convention should I use?', a: 'Pick lowercase words separated by hyphens, agree the allowed source and medium values in a short list, and stick to them. For example source newsletter, medium email, campaign spring-sale. Consistency matters more than the exact style.' },
+  { q: 'Does this tool store my links?', a: 'No. The link is built in your browser and nothing is sent or stored on a server.' },
+];
+---
+<ToolLayout
+  slug="utm-builder"
+  title="UTM Builder: Campaign URL Generator"
+  description="Free UTM builder: add utm_source, medium and campaign to any URL, tidy the naming and tag many links at once. Runs in your browser; nothing is stored."
+  intro="A UTM builder adds tracking parameters to a link so Google Analytics can tell which campaign sent each visit. Enter a page URL plus a source, medium and campaign, and you get a link like example.com/shoes?utm_source=newsletter&utm_medium=email&utm_campaign=summer-sale."
+  updated="2026-12-14"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['ctr-calculator', 'conversion-rate-calculator', 'cpc-calculator']}
+>
+  <section aria-label="UTM builder" class="calculator">
+    <div class="calc-bar">
+      <div></div>
+      <div class="calc-actions">
+        <button type="button" class="btn-ghost" id="use-example">Use example</button>
+        <button type="button" class="btn-ghost" id="reset">Clear</button>
+      </div>
+    </div>
+    <form class="calc utm-form" id="utm-form" novalidate>
+      <div class="field wide">
+        <label for="url">Page URL</label>
+        <div class="input-wrap"><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com/shoes" data-example="https://example.com/shoes" aria-describedby="url-hint url-err" /></div>
+        <p class="hint" id="url-hint">The page people land on. Must start with https://.</p>
+        <p class="field-error" id="url-err" role="alert" hidden></p>
+      </div>
+      <div class="field">
+        <label for="source">Source (utm_source)</label>
+        <div class="input-wrap"><input id="source" type="text" autocomplete="off" placeholder="newsletter" data-example="newsletter" aria-describedby="source-hint" /></div>
+        <p class="hint" id="source-hint">Where the click comes from: google, newsletter, linkedin.</p>
+      </div>
+      <div class="field">
+        <label for="medium">Medium (utm_medium)</label>
+        <div class="input-wrap"><input id="medium" type="text" autocomplete="off" placeholder="email" data-example="email" aria-describedby="medium-hint" /></div>
+        <p class="hint" id="medium-hint">Type of channel: email, cpc, social, banner.</p>
+      </div>
+      <div class="field">
+        <label for="campaign">Campaign (utm_campaign)</label>
+        <div class="input-wrap"><input id="campaign" type="text" autocomplete="off" placeholder="summer-sale" data-example="Summer Sale" aria-describedby="campaign-hint" /></div>
+        <p class="hint" id="campaign-hint">The promotion or push, for example summer-sale.</p>
+      </div>
+      <div class="field">
+        <label for="id">Campaign ID <span class="opt">(optional)</span></label>
+        <div class="input-wrap"><input id="id" type="text" autocomplete="off" placeholder="123" /></div>
+        <p class="hint">utm_id. Use the ID from your ad platform if you have one.</p>
+      </div>
+      <div class="field">
+        <label for="term">Term <span class="opt">(optional)</span></label>
+        <div class="input-wrap"><input id="term" type="text" autocomplete="off" placeholder="running shoes" /></div>
+        <p class="hint">utm_term. Paid keyword, if you tag keywords by hand.</p>
+      </div>
+      <div class="field">
+        <label for="content">Content <span class="opt">(optional)</span></label>
+        <div class="input-wrap"><input id="content" type="text" autocomplete="off" placeholder="blue-button" /></div>
+        <p class="hint">utm_content. Tells two links or ads in one campaign apart.</p>
+      </div>
+      <div class="field wide">
+        <label for="bulk">More page URLs <span class="opt">(optional, one per line)</span></label>
+        <textarea id="bulk" rows="4" placeholder="https://example.com/boots&#10;https://example.com/sandals" aria-describedby="bulk-hint"></textarea>
+        <p class="hint" id="bulk-hint">Tag several pages with the same source, medium and campaign.</p>
+      </div>
+      <label class="check wide"><input type="checkbox" id="tidy" checked /> <span>Tidy values: lowercase, with hyphens instead of spaces. Recommended, because values are case sensitive in analytics.</span></label>
+    </form>
+    <div class="result-panel" id="result" data-state="empty" aria-live="polite">
+      <p class="result-empty" id="result-empty">Enter a URL, source, medium and campaign to build your link.</p>
+      <div class="result-body" id="result-body" hidden>
+        <p class="result-label">Your tagged link</p>
+        <div class="utm-out" id="utm-out"></div>
+        <ul class="utm-warn" id="utm-warn" hidden></ul>
+        <button type="button" class="btn" id="copy-result">Copy link</button>
+      </div>
+    </div>
+  </section>
+
+  <div slot="explainer">
+    <h2>What the parameters do</h2>
+    <p><span class="formula">page URL + ?utm_source=…&amp;utm_medium=…&amp;utm_campaign=…</span></p>
+    <ul>
+      <li><strong>utm_source</strong>: where the visit comes from, such as <code>newsletter</code> or <code>linkedin</code>.</li>
+      <li><strong>utm_medium</strong>: the type of channel, such as <code>email</code>, <code>cpc</code> or <code>social</code>.</li>
+      <li><strong>utm_campaign</strong>: the campaign or promotion name.</li>
+      <li><strong>utm_id, utm_term, utm_content</strong>: optional extras for an ID, a paid keyword and a link variant.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>You send a newsletter promoting a summer sale. The shoe page is <code>https://example.com/shoes</code>. Enter source <code>newsletter</code>, medium <code>email</code> and campaign <code>Summer Sale</code>. The tidy option turns the campaign into <code>summer-sale</code>, and you get:</p>
+    <p><code>https://example.com/shoes?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=summer-sale</code></p>
+    <p>Existing parameters and any #section in the URL are kept, and any UTM parameters already in it are replaced.</p>
+
+    <h2>Keep names consistent</h2>
+    <p>Reports only group clicks properly when the names match exactly, so keep a short list of the sources and mediums you use, in lowercase. Once links are live, compare channels by <ToolRef slug="conversion-rate-calculator" text="conversion rate" /> and by cost with the <ToolRef slug="cpc-calculator" text="cost per click and cost per acquisition" /> calculator. Do not put UTMs on links between pages of your own site.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { buildUtmUrl } from '../../../lib/calc/utm';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const ids = ['url', 'source', 'medium', 'campaign', 'id', 'term', 'content'] as const;
+  const input = (id: string) => $<HTMLInputElement>(id);
+  const panel = $('result'), empty = $('result-empty'), body = $('result-body'), out = $('utm-out'), warn = $('utm-warn');
+  const copyBtn = $<HTMLButtonElement>('copy-result');
+  let copyText = '', timer: number | undefined;
+
+  function showEmpty(msg: string) {
+    panel.dataset.state = 'empty';
+    empty.textContent = msg;
+    empty.hidden = false;
+    body.hidden = true;
+    copyText = '';
+  }
+
+  function update() {
+    const p = { source: input('source').value, medium: input('medium').value, campaign: input('campaign').value, id: input('id').value, term: input('term').value, content: input('content').value };
+    const tidy = $<HTMLInputElement>('tidy').checked;
+    const err = $('url-err');
+    err.hidden = true;
+    input('url').removeAttribute('aria-invalid');
+    if (!input('url').value.trim() && !p.source.trim() && !p.medium.trim() && !p.campaign.trim()) return showEmpty('Enter a URL, source, medium and campaign to build your link.');
+    const bulk = $<HTMLTextAreaElement>('bulk').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    const urls = [input('url').value, ...bulk];
+    const links: string[] = [];
+    const warnings = new Set<string>();
+    for (const [i, u] of urls.entries()) {
+      const r = buildUtmUrl(u, p, tidy);
+      r.warnings.forEach((w) => warnings.add(w));
+      if (!r.url) {
+        if (i === 0 && r.error && r.error.startsWith('Enter a full URL')) {
+          err.textContent = r.error; err.hidden = false; input('url').setAttribute('aria-invalid', 'true');
+        }
+        if (i === 0) return showEmpty(r.error ?? 'Check the fields above.');
+        warnings.add(`Skipped "${u}": ${r.error}`);
+        continue;
+      }
+      links.push(r.url);
+    }
+    panel.dataset.state = 'ready';
+    out.replaceChildren(...links.map((l) => { const c = document.createElement('code'); c.textContent = l; return c; }));
+    warn.replaceChildren(...[...warnings].map((w) => { const li = document.createElement('li'); li.textContent = w; return li; }));
+    warn.hidden = warnings.size === 0;
+    empty.hidden = true;
+    body.hidden = false;
+    copyText = links.join('\n');
+    copyBtn.textContent = links.length > 1 ? 'Copy all links' : 'Copy link';
+  }
+
+  $('utm-form').addEventListener('input', update);
+  $('utm-form').addEventListener('submit', (e) => { e.preventDefault(); update(); });
+  $('use-example').addEventListener('click', () => { ids.forEach((id) => { input(id).value = input(id).dataset.example ?? ''; }); update(); });
+  $('reset').addEventListener('click', () => { ids.forEach((id) => { input(id).value = ''; }); $<HTMLTextAreaElement>('bulk').value = ''; update(); input('url').focus(); });
+  copyBtn.addEventListener('click', async () => {
+    if (!copyText) return;
+    const label = copyBtn.textContent;
+    try { await navigator.clipboard.writeText(copyText); copyBtn.textContent = 'Copied'; } catch { copyBtn.textContent = 'Copy failed. Select the text instead.'; }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => (copyBtn.textContent = label), 2000);
+  });
+  update();
+</script>

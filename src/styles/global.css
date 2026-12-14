@@ -410,3 +410,13 @@ main{overflow-x:clip}
 
 /* B: grid */
 .guide-cards--grid { grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+
+/* UTM builder */
+.utm-form .wide { grid-column: 1 / -1; }
+.utm-form textarea { font: inherit; width: 100%; min-height: 5rem; padding: 0.6rem 0.75rem; border: 2px solid transparent; border-radius: 10px; background: #fff; color: var(--ink); resize: vertical; }
+.utm-form textarea:focus { border-color: var(--blue); outline: none; }
+.utm-form .check { display: flex; gap: 0.6rem; align-items: start; font-weight: 600; font-size: var(--step--1); }
+.utm-form .check input { margin-top: 0.2rem; width: 1.2rem; height: 1.2rem; min-height: 0; }
+.utm-out { margin: 0 0 1rem; display: grid; gap: 0.6rem; }
+.utm-out code { display: block; background: #fff; color: var(--ink); border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.9rem; overflow-wrap: anywhere; word-break: break-all; }
+.utm-warn { margin: 0 0 1rem; padding-left: 1.2rem; color: #eef0ff; }
