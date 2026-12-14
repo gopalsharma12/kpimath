@@ -91,6 +91,8 @@ You set an average daily budget per campaign. Google's help page says some days 
 
 <p class="formula">Average daily budget = monthly budget ÷ 30.4</p>
 
+<div class="widget" data-widget="budget"><h3>Try it: budget converter</h3><p class="widget-sub">Type a monthly amount or a daily budget. Uses Google's 30.4 days a month.</p><div class="widget-row"><div><label for="bm">Monthly budget</label><input id="bm" name="monthly" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 304"></div><div><label for="bd">Average daily budget</label><input id="bd" name="daily" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"></div></div><p class="widget-out" aria-live="polite">Enter an amount to see the limits.</p></div>
+
 ## What are the main parts of an account?
 
 An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks.
@@ -124,6 +126,8 @@ Read the numbers in this order:
 4. **Return on ad spend**, revenue ÷ ad spend, against your break-even point. Use the [ROAS calculator](/tools/roas-calculator/) and read [what a good ROAS looks like](/blog/what-is-a-good-roas-for-meta-ads/).
 
 A low CPC with no conversions is a loss. A high CPC with a strong margin can be a good result. Profit decides, not the price per click, per thousand impressions or per view.
+
+<div class="callout callout-tip"><span class="callout-label">Key takeaway</span><p>Judge Google Ads on profit, not on clicks. Cost per conversion and return on ad spend, checked against your real sales and margin, decide whether an account works.</p></div>
 
 ## A worked example
 

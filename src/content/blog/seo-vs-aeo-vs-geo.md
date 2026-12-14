@@ -84,17 +84,13 @@ Google's documentation on AI features makes four points that cut through a lot o
 3. A page must be indexed and eligible to be shown in Search with a snippet, and indexing and serving are never guaranteed.
 4. You do not need new machine-readable files, AI text files, markup or Markdown, and structured data is not required for generative AI search. Google says llms.txt files are ignored by Google Search.
 
+<div class="callout"><span class="callout-label">Google says</span><p>Optimizing for generative AI search is "optimizing for the search experience, and thus still SEO." No special markup, AI text file or schema is required.</p></div>
+
 So if someone sells a secret GEO tactic for Google, ask which of these four points it contradicts.
 
 ## A practical checklist that serves all three
 
-1. **Make the page eligible.** Let it be crawled and indexed, and do not block snippets you want.
-2. **Answer first.** Put a clear two or three sentence answer under the heading, with the key number or formula.
-3. **Write for people.** Google's guidance says trust is the most important part of E-E-A-T, and it asks the "why" question: was this content made to help people or to manipulate rankings?
-4. **Add original value.** Google advises non-commodity content with a unique viewpoint. A worked example or your own data does this better than rewording what is already online.
-5. **Cite sources and keep it current.** Accurate, dated information is easier to trust and quote.
-6. **Structure it.** Use clear headings, tables for comparisons and numbered steps for processes.
-7. **Measure.** Track impressions and clicks in Search Console, and note whether your pages are cited in AI tools you test by hand.
+<div class="widget" data-widget="checklist"><h3>Try it: tick off your page</h3><p class="widget-sub">Use this on any page you publish. Your ticks are not saved.</p><ul class="checklist"><li><label><input type="checkbox"><span><strong>Make the page eligible.</strong> Let it be crawled and indexed, and do not block snippets you want.</span></label></li><li><label><input type="checkbox"><span><strong>Answer first.</strong> Put a clear two or three sentence answer under the heading, with the key number or formula.</span></label></li><li><label><input type="checkbox"><span><strong>Write for people.</strong> Google's guidance says trust is the most important part of E-E-A-T, and it asks the "why" question: was this content made to help people or to manipulate rankings?</span></label></li><li><label><input type="checkbox"><span><strong>Add original value.</strong> Google advises non-commodity content with a unique viewpoint. A worked example or your own data does this better than rewording what is already online.</span></label></li><li><label><input type="checkbox"><span><strong>Cite sources and keep it current.</strong> Accurate, dated information is easier to trust and quote.</span></label></li><li><label><input type="checkbox"><span><strong>Structure it.</strong> Use clear headings, tables for comparisons and numbered steps for processes.</span></label></li><li><label><input type="checkbox"><span><strong>Measure.</strong> Track impressions and clicks in Search Console, and note whether your pages are cited in AI tools you test by hand.</span></label></li></ul><div class="progress" aria-hidden="true"><i></i></div><p class="progress-text" aria-live="polite">0 of 7 done</p></div>
 
 ## A worked example: one page, three goals
 

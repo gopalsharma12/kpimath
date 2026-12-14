@@ -94,11 +94,15 @@ Uses video and image assets to reach people across YouTube including Shorts, Dis
 
 ## How do you choose a campaign type?
 
+<div class="widget" data-widget="picker"><h3>Try it: which type fits my goal?</h3><p class="widget-sub">Pick what you want to achieve. This follows Google's own descriptions, so treat it as a starting point.</p><label for="pk">My main goal</label><select id="pk"><option value="">Choose a goal...</option><option value="intent">Get sales or leads from people already searching</option><option value="products">Sell products from a catalogue</option><option value="reach">Build reach or follow up past visitors</option><option value="video">Get attention with video</option><option value="demand">Create interest before people search</option><option value="app">Get app installs</option><option value="goal">Hit conversion goals across all Google channels</option></select><p class="widget-out" aria-live="polite">Pick a goal to see the type that fits.</p></div>
+
 1. **Write the goal as a number.** For example: 50 leads a month at a cost per lead of 20.
 2. **Check demand.** If people already search for it, start with Search.
 3. **Check assets.** Shopping needs a feed, Video needs video, Performance Max and Demand Gen need good images and text.
 4. **Check tracking.** Smart Bidding optimises for conversions, so conversion tracking must work before you scale. Google notes the actions must be marked as primary.
 5. **Start narrow.** Run one type, learn from it, then add the next.
+
+<div class="callout callout-warn"><span class="callout-label">Heads up</span><p>Types and names change. Google says Dynamic Search Ads are being upgraded to AI Max, with automatic upgrades beginning in February 2027, and Display campaigns are moving to Demand Gen. Check your account before you build.</p></div>
 
 ## A worked example of comparing types
 
