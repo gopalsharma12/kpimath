@@ -64,6 +64,9 @@ Every time someone searches on Google or visits a place where ads can show, Goog
 5. **Context**, such as the search terms, location, device and time.
 6. **How close the competition is.** When two Ad Ranks are close, they have similar chances. A bigger gap favours the higher-ranked ad.
 
+![Diagram of the six factors that feed each Google Ads auction and produce the result of whether and where an ad shows](/images/guides/google-ads-auction-factors.svg)
+*The six auction factors, from Google's help page.*
+
 So the highest bidder does not simply win. A relevant ad on a good page can beat a bigger bid. That is why the same keyword can cost very different amounts for different advertisers.
 
 ## What do you pay for?
@@ -90,7 +93,12 @@ You set an average daily budget per campaign. Google's help page says some days 
 
 ## What are the main parts of an account?
 
-An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks. Keep one theme per ad group, so the ad can repeat the words people searched. To win for a keyword, you improve the campaign assets: the headlines, descriptions and images.
+An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks.
+
+![Diagram of Google Ads account structure: an account contains campaigns, each campaign contains ad groups, and each ad group contains ads and keywords](/images/guides/google-ads-account-structure.svg)
+*Where budget, goals, keywords and ads live in an account.*
+
+Keep one theme per ad group, so the ad can repeat the words people searched. To win for a keyword, you improve the campaign assets: the headlines, descriptions and images.
 
 ## Which campaign types are there?
 
