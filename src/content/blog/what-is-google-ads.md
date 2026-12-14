@@ -13,6 +13,8 @@ sources:
     url: "https://support.google.com/google-ads/answer/6366577"
   - title: "Google Ads Help: About bidding"
     url: "https://support.google.com/google-ads/answer/2472725"
+  - title: "Google Ads Help: Understanding costs in Performance Max campaigns"
+    url: "https://support.google.com/google-ads/answer/15899323"
   - title: "Google Ads Help: About average daily budget"
     url: "https://support.google.com/google-ads/answer/6385083"
   - title: "Google Ads Help: Choose the right campaign type"
@@ -25,7 +27,7 @@ faq:
   - q: "What is Google Ads in simple words?"
     a: "Google Ads is the platform where businesses pay to show ads on Google Search, YouTube, Gmail, Maps and partner sites. You choose a campaign type, a budget and a way to bid, and Google decides in an auction whether and where your ad shows."
   - q: "Is Google Ads pay per click?"
-    a: "Often, but not always. Google's bidding page says you can pay per click for traffic, per thousand viewable impressions for awareness, or per view for video. Which one applies depends on the campaign type and the bid strategy you pick."
+    a: "Often, but not always. Pay per click is common, especially on Search and Shopping ads. Google's bidding page also describes paying per thousand viewable impressions for awareness and per view for video. Which one applies depends on your campaign type and bidding strategy."
   - q: "How much does Google Ads cost?"
     a: "It depends on your market, keywords and bids, and no single price applies to everyone. You set an average daily budget, and Google can spend up to two times that on a day for most campaigns, but not more than 30.4 times the daily budget in a month."
   - q: "Do I need a website to use Google Ads?"
@@ -47,7 +49,7 @@ Google Ads is the platform for running campaigns for your brand or product direc
 | --- | --- |
 | What is it? | Google's advertising platform, where you bid for ad placements in an auction |
 | Where do ads show? | Google Search, YouTube, Gmail, Maps, Discover and partner sites, depending on campaign type |
-| What do you pay for? | Clicks, thousand viewable impressions or video views, depending on the goal and bid strategy |
+| What do you pay for? | Most often clicks (CPC), mainly on Search and Shopping. Depending on the campaign type and bidding, you can also pay per thousand viewable impressions (vCPM) or per video view (CPV) |
 | How is budget set? | An average daily budget; Google may spend up to 2 times it on a day, and up to 30.4 times it in a month |
 | How do you judge it? | Cost per conversion and return on ad spend against your own margin |
 
@@ -66,16 +68,19 @@ So the highest bidder does not simply win. A relevant ad on a good page can beat
 
 ## What do you pay for?
 
-Google's bidding page names three ways to pay, and the right one follows your goal:
+Pay per click (CPC) is the most common model, especially on Search and Shopping ads, but it is not the only one. Google's bidding page describes three ways to pay, and which one applies depends on your campaign type and bidding strategy:
 
-| Goal | You pay for | Typical bid focus |
-| --- | --- | --- |
-| Website traffic | Clicks | Maximize clicks |
-| Awareness | Thousand viewable impressions (vCPM) | Viewable impressions |
-| Video views | Views and other video interactions (CPV) | Views |
-| Sales or leads | Set by the campaign; bids aim at conversions | Smart Bidding |
+| Billing model | You pay for | Where it is typical | Bid focus |
+| --- | --- | --- | --- |
+| **Cost per click (CPC)** | Each click on your ad | Search and Shopping ads, and campaigns aimed at website traffic | Maximize clicks, or conversion-focused strategies on click-billed ads |
+| **Cost per thousand viewable impressions (vCPM)** | Every 1,000 times your ad is viewable | Awareness and visibility goals | Viewable impressions |
+| **Cost per view (CPV)** | Video views and other video interactions | Video ads | Views |
 
-Google describes Smart Bidding as automated bid strategies that use Google AI to optimise for conversions, including Target CPA, Target ROAS, Maximize conversions and Maximize conversion value. They need conversion tracking, and the actions you want must be marked as primary.
+Google's bidding page says that for traffic, focusing on clicks can be ideal. Maximize Clicks aims for the most clicks possible within your budget. For awareness, vCPM lets you set the highest amount you will pay for each 1,000 viewable impressions. For video, CPV charges for video views and other video interactions.
+
+Some formats bill differently inside one campaign. Google's Performance Max cost page says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can also bill on engaged views, so spend can appear even when clicks read zero. It also says the billing model is independent of the bidding strategy.
+
+That last point matters. Your **bidding strategy** is how Google decides how much to bid in each auction. Your **billing model** is what you are charged for once your ad wins. Smart Bidding, for example, uses Google AI to optimise for conversions and adjusts bids in each auction. Strategies include Target CPA, Target ROAS, Maximize conversions and Maximize conversion value. They need conversion tracking, with the actions you want marked as primary. They change how bids are set, and they do not automatically change what you are billed for.
 
 ### How does the budget work?
 
