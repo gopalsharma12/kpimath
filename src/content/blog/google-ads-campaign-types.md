@@ -116,7 +116,10 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 - **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
 - **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
 
-<!-- [OWNER] Still needed: one line each on Dynamic Search and Demand Gen from your own use, which type you start with, when you add Performance Max or Demand Gen, and one you stopped using and why. -->
+- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign.
+- **Demand Gen** I used some time ago, so I keep my description of it generic and rely on Google's documentation above.
+
+<!-- [OWNER] Still needed: which type you start with, when you add Performance Max or Demand Gen, and one type you stopped using and why. -->
 
 ## What mistakes should you avoid?
 
