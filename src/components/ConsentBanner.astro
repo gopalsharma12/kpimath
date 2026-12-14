@@ -1,0 +1,17 @@
+---
+import { GA_MEASUREMENT_ID } from '../config';
+---
+{GA_MEASUREMENT_ID && (
+  <div id="consent-banner" class="consent" role="dialog" aria-label="Cookie choices" hidden>
+    <p>We use Google Analytics cookies to see which calculators and guides are used. Nothing is loaded unless you accept. <a href="/privacy-policy/#analytics">Details</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn-consent" data-consent="denied">Reject</button>
+      <button type="button" class="btn-consent btn-consent-yes" data-consent="granted">Accept</button>
+    </div>
+  </div>
+  <script define:vars={{ id: GA_MEASUREMENT_ID }}>window.__GA_ID = id;</script>
+  <script>
+    import { initAnalytics } from '../lib/analytics';
+    initAnalytics((window as unknown as { __GA_ID: string }).__GA_ID);
+  </script>
+)}

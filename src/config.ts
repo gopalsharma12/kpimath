@@ -1,4 +1,4 @@
-export { LAUNCHED, ADS_ENABLED } from './launch.mjs';
+export { LAUNCHED, ADS_ENABLED, GA_MEASUREMENT_ID } from './launch.mjs';
 
 export const SITE = {
   name: 'kpimath.com',

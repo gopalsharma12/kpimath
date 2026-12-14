@@ -2,7 +2,8 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '../styles/global.css';
 import JsonLd from '../components/JsonLd.astro';
-import { SITE, NAV, FOOTER_LINKS, LAUNCHED, CATEGORIES } from '../config';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { SITE, NAV, FOOTER_LINKS, LAUNCHED, CATEGORIES, GA_MEASUREMENT_ID } from '../config';
 import { liveTools, toolUrl } from '../data/tools';
 
 interface Props {
@@ -99,6 +100,7 @@ const siteLd = [
           <h2>{SITE.name}</h2>
           <p>{SITE.tagline} Every calculator runs in your browser. Nothing you type is sent to us.</p>
           <p>&copy; {new Date().getFullYear()} {SITE.name}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          {GA_MEASUREMENT_ID && <p><button type="button" class="link-btn" data-open-consent>Cookie settings</button></p>}
         </div>
         {footerTools.length > 0 && (
           <div>
@@ -112,6 +114,7 @@ const siteLd = [
         </div>
       </div>
     </footer>
+    <ConsentBanner />
     <script>
       const item = document.querySelector<HTMLElement>('[data-nav-menu]');
       if (item) {

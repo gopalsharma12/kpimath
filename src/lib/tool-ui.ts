@@ -26,6 +26,9 @@ export interface Options {
 }
 
 const STORE_KEY = 'kpimath:currency';
+type Track = { kpiTrack?: (n: string, p?: Record<string, unknown>) => void };
+const track = (n: string, p?: Record<string, unknown>) => (window as unknown as Track).kpiTrack?.(n, { tool: location.pathname.split('/')[2], ...p });
+let used = false;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 function savedCurrency(): string {
@@ -136,6 +139,7 @@ export function mountCalculator(opts: Options) {
     empty.hidden = true;
     body.hidden = false;
     copyText = out.copy;
+    if (!used) { used = true; track('calculator_use'); }
   }
 
   function list(items: string[]): string {
@@ -151,6 +155,7 @@ export function mountCalculator(opts: Options) {
   });
 
   $('use-example').addEventListener('click', () => {
+    track('use_example');
     for (const f of opts.fields) inputOf(f.id).value = inputOf(f.id).dataset.example ?? '';
     update();
   });
@@ -164,6 +169,7 @@ export function mountCalculator(opts: Options) {
     if (!copyText) return;
     try {
       await navigator.clipboard.writeText(copyText);
+      track('copy_result');
       copyBtn.textContent = 'Copied';
     } catch {
       copyBtn.textContent = 'Copy failed. Select the text instead.';
