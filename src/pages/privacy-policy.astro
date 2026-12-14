@@ -2,14 +2,18 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE } from '../config';
 ---
-<PageLayout title="Privacy policy" description="How kpimath.com handles data: calculators run in your browser, how advertising cookies from Google and its partners work, and your choices." updated="2026-12-13">
+<PageLayout title="Privacy policy" description="How kpimath.com handles data: calculators run in your browser, how advertising cookies from Google and its partners work, and your choices." updated="2026-12-14">
   <p>This policy explains what information is collected when you use {SITE.domain} ("we", "us") and what choices you have. If you have a question, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 
   <h2>Calculators run in your browser</h2>
   <p>Every calculator on this site runs on your own device. The numbers you type are processed in your browser and are not sent to us or stored by us. If a calculator remembers a setting, such as your chosen currency, it is saved only in your browser's local storage, and you can clear it at any time from your browser settings.</p>
 
   <h2>Information collected automatically</h2>
-  <p>Like most websites, our hosting provider, Cloudflare, processes technical data such as IP address, browser type and the pages requested, so that it can deliver and protect the site. We may use privacy-focused, cookie-free statistics to count page views. These statistics do not identify you.</p>
+  <p>Like most websites, our hosting provider, Cloudflare, processes technical data such as IP address, browser type and the pages requested, so that it can deliver and protect the site. Analytics are described in the next section.</p>
+
+  <h2 id="analytics">Analytics</h2>
+  <p>We use Google Analytics 4 to understand which calculators and guides are used, so we can improve them. It sets cookies and collects data such as pages viewed, approximate location, device and browser type, and whether a calculator was used (never the numbers you enter). Google Analytics does not run until you click Accept on the cookie banner. If you click Reject, nothing is loaded and no analytics cookies are set. You can change your choice at any time with the Cookie settings link in the footer.</p>
+  <p>Analytics data is processed by Google, which may transfer it outside your country. Our Google Analytics property keeps data for a limited period set in the account. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from sites that use its services</a>. You can also block analytics for all sites with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>.</p>
 
   <h2>Advertising and cookies</h2>
   <p>We use, or will use, Google AdSense to show advertising on this site. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
