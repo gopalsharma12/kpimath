@@ -6,6 +6,8 @@ import { clv } from '../src/lib/calc/clv.ts';
 import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
 import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
+import { planBudget } from '../src/lib/calc/budget.ts';
+import { emailRoi } from '../src/lib/calc/email.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -121,4 +123,33 @@ test('CPC and CPA: hand-calculated cases', () => {
   const c = cpc(500, 250, 0);
   assert.equal(c.cpa, null);
   assert.equal(c.conversionRatePct, 0);
+});
+
+test('Marketing budget planner: hand-calculated case', () => {
+  // goal 120,000 / AOV 80 = 1,500 orders; / 2.5% = 60,000 clicks; x 0.60 = 36,000
+  const r = planBudget({ revenueGoal: 120000, aov: 80, convPct: 2.5, cpc: 0.6, months: 12 });
+  close(r.orders, 1500);
+  close(r.clicks, 60000);
+  close(r.budget, 36000);
+  close(r.budgetPctOfRevenue, 30);
+  close(r.roas, 120000 / 36000);
+  close(r.cpa, 24);
+  close(r.perMonth!, 3000);
+  assert.equal(planBudget({ revenueGoal: 1000, aov: 10, convPct: 5, cpc: 1 }).perMonth, null);
+});
+
+test('Email marketing ROI: hand-calculated case', () => {
+  // 20,000 sent, 2.5% click = 500, 3% convert = 15 orders, x 60 = 900 revenue, cost 400
+  const r = emailRoi({ sent: 20000, clickPct: 2.5, convPct: 3, aov: 60, cost: 400, marginPct: 50 });
+  close(r.clicks, 500);
+  close(r.orders, 15);
+  close(r.revenue, 900);
+  close(r.roiRevenuePct!, 125);
+  close(r.grossProfit!, 450);
+  close(r.roiProfitPct!, 12.5);
+  close(r.revenuePerEmail, 0.045);
+  close(r.costPerOrder!, 400 / 15);
+  const z = emailRoi({ sent: 1000, clickPct: 0, convPct: 5, aov: 50, cost: 0 });
+  assert.equal(z.roiRevenuePct, null);
+  assert.equal(z.costPerOrder, null);
 });
