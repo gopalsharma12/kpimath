@@ -64,33 +64,69 @@ How you are billed also differs by type. [Google's Performance Max cost page](ht
 
 ### Search
 
-Text ads, billed on clicks, that appear on the Google results page when people search for related products or services, so they capture high-intent traffic. The work starts with keyword research and choosing the audience to target. Then you write headlines and descriptions around the keywords you researched, and the ads are listed on the results page. The search terms report shows what people actually typed. It is the most controllable type and the easiest to learn. Google's AI Max for Search is a set of features you can switch on inside a Search campaign, including improved search term matching, text customisation and final URL expansion. Google reports 14% more conversions or conversion value at a similar CPA or ROAS, but that is its own internal 2025 data, so test it against your current results before trusting it.
+Text ads that appear on the Google results page when people search for related products or services. They capture high-intent traffic.
+
+- **Billed on:** clicks.
+- **How you build it:**
+  1. Research keywords.
+  2. Choose the audience to target.
+  3. Write headlines and descriptions around those keywords.
+  4. The ads are listed on the results page.
+- **What to check:** the search terms report shows what people actually typed.
+- **Why start here:** it is the most controllable type and the easiest to learn.
+
+**AI Max for Search** is a set of features you can switch on inside a Search campaign:
+
+- improved search term matching
+- text customisation
+- final URL expansion
+
+Google reports 14% more conversions or conversion value at a similar CPA or ROAS. That is its own internal 2025 data, so test it against your current results before trusting it.
 
 ### Performance Max
 
-Performance Max is Google's goal-based campaign type that runs across all Google Ads inventory from one campaign. Read the full [Performance Max guide](/blog/performance-max-campaigns/).
+A goal-based, AI-driven campaign that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. Read the full [Performance Max guide](/blog/performance-max-campaigns/).
 
-An AI-driven, goal-based campaign that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. You provide as much as you have: text, images and videos in asset groups, plus conversion goals and optionally a ROAS or CPA target. It targets based on that and builds its own variations from what you supplied. Google says to use it when you want to maximise performance without restricting where your ads appear, and that it can complement keyword-based Search. You give up some control over placement, so judge it on results.
+- **You provide:** text, images and videos in asset groups, plus conversion goals and optionally a ROAS or CPA target.
+- **Google does:** targets based on that and builds its own variations from your assets.
+- **Use it when:** you want to maximise performance without restricting where your ads appear. Google says it can complement keyword-based Search.
+- **Trade-off:** you give up some control over placement, so judge it on results.
 
 ### Display
 
-Image ads shown while people browse websites, apps and Google properties. Google lists sales and leads, awareness and consideration, reach and following up with past visitors as its goals. [Google's Demand Gen page](https://support.google.com/google-ads/answer/13695777) states that Display ads campaigns are moving to Demand Gen, so confirm what applies to your account.
+Image ads shown while people browse websites, apps and Google properties.
+
+- **Goals Google lists:** sales and leads, awareness and consideration, reach, and following up with past visitors.
+- **Heads up:** [Google's Demand Gen page](https://support.google.com/google-ads/answer/13695777) states that Display ads campaigns are moving to Demand Gen, so confirm what applies to your account.
 
 ### Video
 
-Video ads on YouTube and other sites. Google's subtypes are drive conversions, video reach, get views and ad sequence. Billing follows the goal: for views, [Google's bidding page](https://support.google.com/google-ads/answer/2472725) lists cost per view, and for awareness, a cost per thousand viewable impressions. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/).
+Video ads on YouTube and other sites.
+
+- **Subtypes:** drive conversions, video reach, get views and ad sequence.
+- **Billing follows the goal:** for views, [Google's bidding page](https://support.google.com/google-ads/answer/2472725) lists cost per view. For awareness, it lists a cost per thousand viewable impressions.
+- **Tool:** compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/).
 
 ### Shopping
 
-Lists your products on the search results page (shopping ads are billed on clicks), and for retailers also local inventory ads for physical stores. The listing is built from the product feed in your Merchant Center account: the title, image and price come from the feed, not from written ad copy. That makes feed quality part of your ad quality.
+Lists your products on the search results page. For retailers it also covers local inventory ads for physical stores.
+
+- **Billed on:** clicks.
+- **Where the ad comes from:** the product feed in your Merchant Center account. The title, image and price come from the feed, not from written ad copy.
+- **What that means:** feed quality is part of your ad quality.
 
 ### App
 
-Promotes a mobile app across Search, Google Play, YouTube, Discover and other sites and apps, with subtypes for installs, engagement and pre-registration.
+Promotes a mobile app across Search, Google Play, YouTube, Discover and other sites and apps.
+
+- **Subtypes:** installs, engagement and pre-registration.
 
 ### Demand Gen
 
-Uses video and image assets to reach people across YouTube including Shorts, Discover, Gmail and the Google Display Network. Google lists clicks, conversions and conversion value as bid options. Use it to build demand before people search, then pair it with Search to capture it.
+Uses video and image assets to reach people across YouTube including Shorts, Discover, Gmail and the Google Display Network.
+
+- **Bid options Google lists:** clicks, conversions and conversion value.
+- **Use it to:** build demand before people search, then pair it with Search to capture it.
 
 ## How do you choose a campaign type?
 
@@ -102,7 +138,7 @@ Uses video and image assets to reach people across YouTube including Shorts, Dis
 4. **Check tracking.** Smart Bidding optimises for conversions, so conversion tracking must work before you scale. Google notes the actions must be marked as primary.
 5. **Start narrow.** Run one type, learn from it, then add the next.
 
-<div class="callout callout-warn"><span class="callout-label">Heads up</span><p>Types and names change. Google says [Dynamic Search Ads are being upgraded to AI Max](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/), with automatic upgrades beginning in February 2027, and Display campaigns are moving to Demand Gen. Check your account before you build.</p></div>
+<div class="callout callout-warn"><span class="callout-label">Heads up</span><p>Types and names change. Google says <a href="https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/">Dynamic Search Ads are being upgraded to AI Max</a>, with automatic upgrades beginning in February 2027, and Display campaigns are moving to Demand Gen. Check your account before you build.</p></div>
 
 ## A worked example of comparing types
 
