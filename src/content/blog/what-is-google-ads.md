@@ -113,12 +113,13 @@ In my own words: Google Ads is a platform for running campaigns for your brand o
 
 ## What mistakes do beginners make?
 
-- Starting with a broad goal such as "more traffic" and no conversion tracking, so the bids have nothing to learn from.
-- Sending every click to the home page instead of a page that matches the ad.
-- Judging by clicks or CTR alone rather than by cost per conversion and ROAS.
-- Changing bids, budgets and ads at the same time, so nothing can be learned from the change.
+Three things I check in every account:
 
-<!-- [OWNER] Add 2 to 3 mistakes you have actually seen in real accounts (anonymised), each with what it cost or what fixed it. Delete this comment when filled. -->
+1. **Not reading the search terms report.** Look at it regularly and build a list of negative keywords from it. Sometimes the terms an ad shows for are not the intent you set for the campaign, and you still get charged for those clicks. Blocking them keeps the campaign showing for searches that match your product and your objective.
+2. **Trusting the conversion value in Google Ads too early.** Calculate ROAS from the actual sales you see in your own records, not from the conversion value in Google Ads. Use the Google Ads figure only once the conversion data and values have been tested and are proven right.
+3. **Mismatching the campaign type and the bidding strategy.** Pick the right campaign type, then the bid strategy that fits the goal: Maximize conversions, Maximize conversion value, target ROAS, target CPA or Maximize clicks.
+
+Other common slips: judging by clicks or CTR alone instead of cost per conversion and ROAS, sending every click to the home page instead of a page that matches the ad, and changing bids, budgets and ads at the same time so nothing can be learned.
 
 ## Where should you go next?
 

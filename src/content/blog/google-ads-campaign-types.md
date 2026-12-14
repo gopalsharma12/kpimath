@@ -19,6 +19,8 @@ sources:
     url: "https://support.google.com/google-ads/answer/15910366"
   - title: "Google Ads Help: About bidding"
     url: "https://support.google.com/google-ads/answer/2472725"
+  - title: "Google blog: Dynamic Search Ads are upgrading to AI Max"
+    url: "https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/"
 faq:
   - q: "How many campaign types does Google Ads have?"
     a: "It changes, so check the live list in your account. Google's campaign type guide currently names Performance Max, Search, Display, Video, App and Shopping, and Demand Gen has its own help pages. Narrower types exist for special cases, so check your account."
@@ -116,10 +118,11 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 - **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
 - **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
 
-- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign.
+- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign. I have stopped using them, because Google is sunsetting the type. Google says automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
+- **Performance Max** I use to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 - **Demand Gen** I used some time ago, so I keep my description of it generic and rely on Google's documentation above.
 
-<!-- [OWNER] Still needed: which type you start with, when you add Performance Max or Demand Gen, and one type you stopped using and why. -->
+<!-- [OWNER] Still needed (optional): which type you start with, and when you add Performance Max. -->
 
 ## What mistakes should you avoid?
 
