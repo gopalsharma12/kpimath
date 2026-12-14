@@ -88,6 +88,8 @@ Judge the campaign as a whole. Google says to use placement reports for brand sa
 
 Check ROAS against the actual sales you see in your own records, not only the conversion value in Google Ads. Trust the Google Ads figure once the conversion data and values have been tested and proven right. Use the [ROAS calculator](/tools/roas-calculator/) to compare against your break-even point.
 
+<div class="callout callout-warn"><span class="callout-label">Watch out</span><p>Do not trust the conversion value in Google Ads until you have tested it. Compare ROAS with the actual sales in your own records first.</p></div>
+
 ## A worked example
 
 *Illustrative numbers, not a real account.*
