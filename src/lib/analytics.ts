@@ -1,4 +1,6 @@
-// Google Analytics 4 with Consent Mode v2. Nothing is loaded or sent until the visitor accepts.
+// Google Analytics 4 with Consent Mode v2 in "advanced" mode: gtag loads for everyone with all storage denied,
+// so before consent Google receives only cookieless pings (no cookies set, no identifiers).
+// Accept grants analytics_storage; Reject keeps it denied.
 // With an empty GA_MEASUREMENT_ID (src/launch.mjs) this file does nothing and no banner is shown.
 const KEY = 'kpimath:consent';
 type Choice = 'granted' | 'denied';
@@ -33,8 +35,7 @@ export function initAnalytics(id: string) {
   const apply = (c: Choice) => {
     try { localStorage.setItem(KEY, c); } catch { /* storage blocked: choice lasts for this page only */ }
     w.gtag!('consent', 'update', { analytics_storage: c }); // ads signals stay denied until ads are enabled
-    if (c === 'granted') load();
-    else if (loaded) {
+    if (c === 'denied' && loaded) {
       // Withdrawal: stop GA and clear its cookies.
       (w as unknown as Record<string, boolean>)[`ga-disable-${id}`] = true;
       document.cookie.split(';').map((c) => c.trim().split('=')[0]).filter((n) => n === '_ga' || n.startsWith('_ga_')).forEach((n) => {
@@ -44,7 +45,8 @@ export function initAnalytics(id: string) {
     }
   };
 
-  w.kpiTrack = (name, params) => { if (loaded && read() === 'granted') w.gtag!('event', name, params ?? {}); };
+  w.kpiTrack = (name, params) => { w.gtag!('event', name, params ?? {}); };
+  load(); // advanced mode: loads with storage denied until the visitor accepts
 
   const banner = document.getElementById('consent-banner');
   const show = () => { if (banner) { banner.hidden = false; (banner.querySelector('[data-consent="granted"]') as HTMLElement | null)?.focus(); } };
@@ -55,6 +57,6 @@ export function initAnalytics(id: string) {
   document.querySelectorAll('[data-open-consent]').forEach((b) => b.addEventListener('click', show));
 
   const saved = read();
-  if (saved === 'granted') { w.gtag('consent', 'update', { analytics_storage: 'granted' }); load(); }
+  if (saved === 'granted') w.gtag('consent', 'update', { analytics_storage: 'granted' });
   else if (saved === null) show();
 }
