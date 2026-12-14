@@ -112,7 +112,7 @@ Display has a lower cost per click, but its cost per sale is twice as high. It m
 
 I have mainly used five: Shopping (previously called PLA, product listing ads), Search with both responsive and dynamic ads, Performance Max and Demand Gen. They work differently:
 
-- **Shopping** lists your products on the search results page, with the product details and image taken from your product data.
+- **Shopping** lists your products on the search results page, with the details and image taken from the product feed in your Merchant Center account.
 - **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
 - **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
 
