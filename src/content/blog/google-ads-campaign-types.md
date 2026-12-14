@@ -41,7 +41,7 @@ draft: true
 
 A Google Ads campaign type decides where your ads can show, which formats you can use and what the system optimises for. Pick the wrong one and good ads still go nowhere. Pick by goal first, then by how much control you want.
 
-Google names the main types on its "Choose the right campaign type" page. Names and options change often, so this guide follows Google's own pages and tells you what to verify in your account.
+Google names the main types on its "Choose the right campaign type" page. Names and options change often, so this guide follows Google's own pages, such as [Choose the right campaign type](https://support.google.com/google-ads/answer/2567043), and tells you what to verify in your account.
 
 ## What are the Google Ads campaign types?
 
@@ -58,7 +58,7 @@ Google names the main types on its "Choose the right campaign type" page. Names 
 ![Table-style diagram of Google Ads campaign types, where their ads show and what each is typically used for](/images/guides/google-ads-campaign-types.svg)
 *The main campaign types at a glance. Check your account for the current list.*
 
-How you are billed also differs by type. Google's pages say search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can bill on views or engaged views. Awareness goals can bill per thousand viewable impressions. So compare types on cost per conversion, not on one billing metric. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/), and click-billed ads with the [CPC calculator](/tools/cpc-calculator/).
+How you are billed also differs by type. [Google's Performance Max cost page](https://support.google.com/google-ads/answer/15899323) says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can bill on views or engaged views. Awareness goals can bill per thousand viewable impressions. So compare types on cost per conversion, not on one billing metric. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/), and click-billed ads with the [CPC calculator](/tools/cpc-calculator/).
 
 ## What does each type do?
 
@@ -74,11 +74,11 @@ An AI-driven, goal-based campaign that runs across YouTube, Display, Search, Dis
 
 ### Display
 
-Image ads shown while people browse websites, apps and Google properties. Google lists sales and leads, awareness and consideration, reach and following up with past visitors as its goals. Google's Demand Gen page states that Display ads campaigns are moving to Demand Gen, so confirm what applies to your account.
+Image ads shown while people browse websites, apps and Google properties. Google lists sales and leads, awareness and consideration, reach and following up with past visitors as its goals. [Google's Demand Gen page](https://support.google.com/google-ads/answer/13695777) states that Display ads campaigns are moving to Demand Gen, so confirm what applies to your account.
 
 ### Video
 
-Video ads on YouTube and other sites. Google's subtypes are drive conversions, video reach, get views and ad sequence. Billing follows the goal: for views, Google's bidding page lists cost per view, and for awareness, a cost per thousand viewable impressions. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/).
+Video ads on YouTube and other sites. Google's subtypes are drive conversions, video reach, get views and ad sequence. Billing follows the goal: for views, [Google's bidding page](https://support.google.com/google-ads/answer/2472725) lists cost per view, and for awareness, a cost per thousand viewable impressions. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/).
 
 ### Shopping
 
@@ -102,7 +102,7 @@ Uses video and image assets to reach people across YouTube including Shorts, Dis
 4. **Check tracking.** Smart Bidding optimises for conversions, so conversion tracking must work before you scale. Google notes the actions must be marked as primary.
 5. **Start narrow.** Run one type, learn from it, then add the next.
 
-<div class="callout callout-warn"><span class="callout-label">Heads up</span><p>Types and names change. Google says Dynamic Search Ads are being upgraded to AI Max, with automatic upgrades beginning in February 2027, and Display campaigns are moving to Demand Gen. Check your account before you build.</p></div>
+<div class="callout callout-warn"><span class="callout-label">Heads up</span><p>Types and names change. Google says [Dynamic Search Ads are being upgraded to AI Max](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/), with automatic upgrades beginning in February 2027, and Display campaigns are moving to Demand Gen. Check your account before you build.</p></div>
 
 ## A worked example of comparing types
 
@@ -129,7 +129,7 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 - **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
 - **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
 
-- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign. I have stopped using them, because Google is sunsetting the type. Google says automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
+- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign. I have stopped using them, because Google is sunsetting the type. [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
 - **Performance Max** I use to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 - **Demand Gen** I used some time ago, so I keep my description of it generic and rely on Google's documentation above.
 

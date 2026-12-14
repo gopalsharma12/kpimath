@@ -69,7 +69,7 @@ Every time someone searches on Google or visits a place where ads can show, Goog
 6. **How close the competition is.** When two Ad Ranks are close, they have similar chances. A bigger gap favours the higher-ranked ad.
 
 ![Diagram of the six factors that feed each Google Ads auction and produce the result of whether and where an ad shows](/images/guides/google-ads-auction-factors.svg)
-*The six auction factors, from Google's help page.*
+*The six auction factors, from [Google’s auction help page](https://support.google.com/google-ads/answer/6366577).*
 
 So the highest bidder does not simply win. A relevant ad on a good page can beat a bigger bid. That is why the same keyword can cost very different amounts for different advertisers.
 
@@ -83,15 +83,15 @@ Pay per click (CPC) is the most common model, especially on Search and Shopping 
 | **Cost per thousand viewable impressions (vCPM)** | Every 1,000 times your ad is viewable | Awareness and visibility goals | Viewable impressions |
 | **Cost per view (CPV)** | Video views and other video interactions | Video ads | Views |
 
-Google's bidding page says that for traffic, focusing on clicks can be ideal. Maximize Clicks aims for the most clicks possible within your budget. For awareness, vCPM lets you set the highest amount you will pay for each 1,000 viewable impressions. For video, CPV charges for video views and other video interactions.
+[Google's bidding page](https://support.google.com/google-ads/answer/2472725) says that for traffic, focusing on clicks can be ideal. Maximize Clicks aims for the most clicks possible within your budget. For awareness, vCPM lets you set the highest amount you will pay for each 1,000 viewable impressions. For video, CPV charges for video views and other video interactions.
 
-Some formats bill differently inside one campaign. Google's Performance Max cost page says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can also bill on engaged views, so spend can appear even when clicks read zero. It also says the billing model is independent of the bidding strategy.
+Some formats bill differently inside one campaign. [Google's Performance Max cost page](https://support.google.com/google-ads/answer/15899323) says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can also bill on engaged views, so spend can appear even when clicks read zero. It also says the billing model is independent of the bidding strategy.
 
 That last point matters. Your **bidding strategy** is how Google decides how much to bid in each auction. Your **billing model** is what you are charged for once your ad wins. Smart Bidding, for example, uses Google AI to optimise for conversions and adjusts bids in each auction. Strategies include Target CPA, Target ROAS, Maximize conversions and Maximize conversion value. They need conversion tracking, with the actions you want marked as primary. They change how bids are set, and they do not automatically change what you are billed for.
 
 ### How does the budget work?
 
-You set an average daily budget per campaign. Google's help page says some days you will spend less and some more. For most campaigns the daily limit is two times the average daily budget and the monthly limit is 30.4 times the daily budget. To turn a monthly amount into a daily one, divide by 30.4. So a monthly amount of 304 gives a 10 daily budget.
+You set an average daily budget per campaign. [Google's average daily budget page](https://support.google.com/google-ads/answer/6385083) says some days you will spend less and some more. For most campaigns the daily limit is two times the average daily budget and the monthly limit is 30.4 times the daily budget. To turn a monthly amount into a daily one, divide by 30.4. So a monthly amount of 304 gives a 10 daily budget.
 
 <p class="formula">Average daily budget = monthly budget ÷ 30.4</p>
 
@@ -108,7 +108,7 @@ Keep one theme per ad group, so the ad can repeat the words people searched. To 
 
 ## Which campaign types are there?
 
-Google's "Choose the right campaign type" page groups campaign types by goal. The main ones:
+[Google's "Choose the right campaign type" page](https://support.google.com/google-ads/answer/2567043) groups campaign types by goal. The main ones:
 
 - **Search:** text ads on Google search results. Goals Google lists: sales, leads and website traffic. You choose keywords, so it captures people who are already searching.
 - **Display:** image ads on websites, apps and Google properties. Used for reach, awareness and following up with people who visited before.
@@ -118,7 +118,7 @@ Google's "Choose the right campaign type" page groups campaign types by goal. Th
 - **Performance Max:** a goal-based type that runs across Google's channels from one campaign. You give it assets and conversion goals, and Google AI decides where to show them. See the [Performance Max guide](/blog/performance-max-campaigns/).
 - **Demand Gen:** a separate type that uses image and video assets to reach people on YouTube (including Shorts), Discover, Gmail and the Google Display Network. Used to create interest before people search.
 
-Names and rules change often, so check Google's pages before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
+Names and rules change often, so check [Google’s campaign type page](https://support.google.com/google-ads/answer/2567043) before you build. See the [overview of every campaign type](/blog/google-ads-campaign-types/) for when to use each.
 
 ## How do you know if it is working?
 
