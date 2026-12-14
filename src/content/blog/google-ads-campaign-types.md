@@ -57,11 +57,11 @@ Google names the main types on its "Choose the right campaign type" page. Names 
 
 ### Search
 
-Text ads that appear when people search on Google for related products or services. You choose keywords and match types, and the search terms report shows what people actually typed. It is the most controllable type and the easiest to learn. Google's AI Max for Search is a set of features you can switch on inside a Search campaign, including improved search term matching, text customisation and final URL expansion. Google reports 14% more conversions or conversion value at a similar CPA or ROAS, but that is its own internal 2025 data, so test it against your current results before trusting it.
+Text ads that appear on the Google results page when people search for related products or services, so they capture high-intent traffic. The work starts with keyword research and choosing the audience to target. Then you write headlines and descriptions around the keywords you researched, and the ads are listed on the results page. The search terms report shows what people actually typed. It is the most controllable type and the easiest to learn. Google's AI Max for Search is a set of features you can switch on inside a Search campaign, including improved search term matching, text customisation and final URL expansion. Google reports 14% more conversions or conversion value at a similar CPA or ROAS, but that is its own internal 2025 data, so test it against your current results before trusting it.
 
 ### Performance Max
 
-A goal-based type that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. You give it text, images and videos in asset groups, plus conversion goals and optionally a ROAS or CPA target. Google says to use it when you want to maximise performance without restricting where your ads appear, and that it can complement keyword-based Search. You give up some control over placement, so judge it on results.
+An AI-driven, goal-based campaign that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. You provide as much as you have: text, images and videos in asset groups, plus conversion goals and optionally a ROAS or CPA target. It targets based on that and builds its own variations from what you supplied. Google says to use it when you want to maximise performance without restricting where your ads appear, and that it can complement keyword-based Search. You give up some control over placement, so judge it on results.
 
 ### Display
 
@@ -73,7 +73,7 @@ Video ads on YouTube and other sites. Google's subtypes are drive conversions, v
 
 ### Shopping
 
-Product listings for retailers, plus local inventory ads for physical stores. It needs a Merchant Center account with a product feed, so feed quality becomes part of your ad quality.
+Lists your products on the search results page, and for retailers also local inventory ads for physical stores. The listing is built from the product feed in your Merchant Center account: the title, image and price come from the feed, not from written ad copy. That makes feed quality part of your ad quality.
 
 ### App
 

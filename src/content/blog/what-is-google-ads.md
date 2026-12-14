@@ -39,7 +39,7 @@ faq:
 draft: true
 ---
 
-Google Ads is the advertising platform run by Google. Businesses use it to put ads in front of people who are searching, watching videos or browsing, and they pay according to the bid strategy they choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.
+Google Ads is the platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. That makes it a way to capture high-intent traffic: anyone researching a product is someone you can reach by targeting those keywords. Google also runs ads on YouTube, Gmail, Maps, Discover and partner sites, depending on the campaign type, and you pay according to the bid strategy you choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.
 
 ## How does Google Ads work?
 
@@ -75,7 +75,7 @@ You set an average daily budget per campaign. Google's help page says some days 
 
 ## What are the main parts of an account?
 
-An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks. Keep one theme per ad group, so the ad can repeat the words people searched.
+An account holds campaigns, a campaign holds ad groups, and an ad group holds ads and keywords or other targeting. The campaign carries the budget, the goal and the networks. Keep one theme per ad group, so the ad can repeat the words people searched. To win for a keyword, you improve the campaign assets: the headlines, descriptions and images.
 
 ## Which campaign types are there?
 
