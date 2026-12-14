@@ -392,3 +392,21 @@ main{overflow-x:clip}
 .gh-card .gh-tag { background: var(--surface); }
 .gh-meta { color: #fff; }
 .currency-pick[hidden] { display: none; }
+
+/* Guide cards (home page "Latest guides" variants) */
+.guide-cards { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.guide-card { position: relative; display: grid; align-content: start; gap: .6rem; height: 100%; padding: 1.25rem; background: var(--surface); border: 2px solid transparent; border-radius: 18px; }
+.guide-card:hover, .guide-card:focus-within { border-color: var(--blue); }
+.gc-meta { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; font-size: var(--step--1); color: var(--ink-2); }
+.gc-tag { background: #fff; color: var(--blue); font-weight: 700; padding: .25rem .65rem; border-radius: 8px; }
+.gc-title { margin: 0; font-size: var(--step-1); line-height: 1.2; }
+.gc-title a { color: var(--ink); text-decoration: none; }
+.gc-title a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.gc-desc { margin: 0; color: var(--ink-2); font-size: var(--step--1); line-height: 1.45; }
+.gc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-top: .4rem; font-size: var(--step--1); color: var(--ink-2); }
+.gc-tool { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--link); }
+.gc-tool::before { content: 'Try: '; font-weight: 500; color: var(--ink-2); white-space: pre; }
+.gc-tool:hover { text-decoration: underline; }
+
+/* B: grid */
+.guide-cards--grid { grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }

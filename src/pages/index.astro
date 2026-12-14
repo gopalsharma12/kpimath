@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolCards from '../components/ToolCards.astro';
-import PostList from '../components/PostList.astro';
+import GuideCards from '../components/GuideCards.astro';
 import { SITE, CATEGORIES } from '../config';
 import { liveTools } from '../data/tools';
 import { getPosts } from '../lib/posts';
 const tools = liveTools().slice(0, 8);
 const all = await getPosts();
-const posts = all.slice(0, 5);
+const posts = all.slice(0, 4);
 const usedCats = Object.entries(CATEGORIES).filter(([id]) => all.some((p) => p.data.category === id));
 ---
 <BaseLayout title="Marketing metric calculators and guides" description={SITE.description}>
@@ -43,7 +43,7 @@ const usedCats = Object.entries(CATEGORIES).filter(([id]) => all.some((p) => p.d
     <section class="section" aria-labelledby="posts-title">
       <div class="section-head"><h2 id="posts-title">Latest guides</h2>{posts.length > 0 && <a href="/blog/">All guides</a>}</div>
       {posts.length > 0
-        ? <PostList posts={posts} />
+        ? <GuideCards posts={posts} variant="grid" />
         : <p class="empty">Guides explain each metric with a formula, benchmarks and a worked example. The first ones are on ROAS and the LTV to CAC ratio.</p>}
     </section>
 
