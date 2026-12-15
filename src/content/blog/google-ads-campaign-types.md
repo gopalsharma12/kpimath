@@ -36,7 +36,7 @@ faq:
     a: "Yes, and many accounts do. Keep goals and budgets separate so you can see what each type produces, and watch for overlap. Google notes that exact-match Search keywords take priority over Performance Max when a query matches both."
   - q: "What is AI Max for Search?"
     a: "AI Max is a set of features for Search campaigns, including improved search term matching, text customisation and final URL expansion. Google says advertisers who turn it on typically see 14% more conversions or conversion value at a similar CPA or ROAS, based on its own 2025 data, so test it against your baseline."
-draft: true
+draft: false
 ---
 
 A Google Ads campaign type decides where your ads can show, which formats you can use and what the system optimises for. Pick the wrong one and good ads still go nowhere. Pick by goal first, then by how much control you want.
