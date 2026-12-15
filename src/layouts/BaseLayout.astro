@@ -42,6 +42,7 @@ const siteLd = [
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} guides`} href="/rss.xml" />
     {LAUNCHED && <link rel="sitemap" href="/sitemap-index.xml" />}
     <meta name="theme-color" content="#2340ff" />
@@ -62,7 +63,7 @@ const siteLd = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}>kpi<span class="brand-mark">math</span></a>
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}><svg class="brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 16Q0 0 16 0H64V48Q64 64 48 64H16Q0 64 0 48Z" fill="#0d1330"/><path d="M14.58 35V17.15H18.76V26.78L23.28 22.15H27.88L23.22 26.93L28.08 35H23.48L20.46 29.82L18.76 31.58V35ZM29.92 35V22.15H33.98V24.16Q34.59 22.99 35.56 22.41Q36.53 21.83 37.83 21.83Q39.19 21.83 40.11 22.47Q41.03 23.12 41.47 24.38Q42.24 22.99 43.34 22.41Q44.44 21.83 45.62 21.83Q47.61 21.83 48.63 23.22Q49.66 24.61 49.66 27.26V35H45.49V27.15Q45.49 26.56 45.37 26.06Q45.25 25.55 44.94 25.23Q44.63 24.91 44.03 24.91Q43.28 24.91 42.8 25.44Q42.32 25.97 42.1 26.85Q41.87 27.74 41.87 28.82V35H37.71V27.15Q37.71 26.56 37.59 26.05Q37.48 25.54 37.17 25.22Q36.85 24.91 36.24 24.91Q35.49 24.91 35.02 25.43Q34.54 25.96 34.32 26.84Q34.1 27.73 34.1 28.84V35Z" fill="#fff"/><rect x="16" y="46" width="14" height="5" rx="2.5" fill="#fff"/><rect x="34" y="46" width="14" height="5" rx="2.5" fill="#ffd23f"/></svg><span>kpi<span class="brand-mark">math</span></span></a>
         <nav class="site-nav" aria-label="Main">
           <ul>
             {menuGroups.length > 0 && (

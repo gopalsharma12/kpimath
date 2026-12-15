@@ -193,7 +193,7 @@ body{overflow-x:hidden}
 body{background:#fff}
 h1,h2,h3{font-weight:800}
 .site-header{background:#fff;border-bottom:0}
-.brand{color:var(--blue)}.brand-mark{color:var(--ink)}
+.brand{color:var(--ink);align-items:center;gap:.6rem;font-weight:700}.brand-mark{color:var(--ink);font-weight:700}.brand-icon{flex:none;display:block}
 .hero::before{background:var(--blue)}
 .hero{color:#fff;padding-block:clamp(3.5rem,9vw,6.5rem)}
 .hero h1{font-size:clamp(2.8rem,6.5vw,5rem);font-weight:800;letter-spacing:-.04em;max-width:12ch}
