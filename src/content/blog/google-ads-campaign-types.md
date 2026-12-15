@@ -60,7 +60,9 @@ Google names the main types on its "Choose the right campaign type" page. Names 
 
 How you are billed also differs by type. [Google's Performance Max cost page](https://support.google.com/google-ads/answer/15899323) says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can bill on views or engaged views. Awareness goals can bill per thousand viewable impressions. So compare types on cost per conversion, not on one billing metric. Compare reach campaigns with the [CPM calculator](/tools/cpm-calculator/), and click-billed ads with the [CPC calculator](/tools/cpc-calculator/).
 
-## What does each type do?
+## What does each type do, and how do I use it?
+
+I have mainly used five types: Shopping, Search with responsive ads, Dynamic Search Ads, Performance Max and Demand Gen. Where I have used a type, the block ends with how I use it.
 
 ### Search
 
@@ -74,6 +76,7 @@ Text ads that appear on the Google results page when people search for related p
   4. The ads are listed on the results page.
 - **What to check:** the search terms report shows what people actually typed.
 - **Why start here:** it is the most controllable type and the easiest to learn.
+- **How I use it:** I write the headlines and descriptions around the researched keywords, then check the search terms report regularly.
 
 **AI Max for Search** is a set of features you can switch on inside a Search campaign:
 
@@ -93,6 +96,7 @@ Search ads that work from your landing pages instead of a keyword list.
   2. Google crawls the domain.
   3. Any matching URL becomes part of the campaign.
 - **Heads up:** [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so do not build anything new on them.
+- **How I use it:** I have stopped using it, because Google is sunsetting the type.
 
 ### Performance Max
 
@@ -102,6 +106,7 @@ A goal-based, AI-driven campaign that runs across YouTube, Display, Search, Disc
 - **Google does:** targets based on that and builds its own variations from your assets.
 - **Use it when:** you want to maximise performance without restricting where your ads appear. Google says it can complement keyword-based Search.
 - **Trade-off:** you give up some control over placement, so judge it on results.
+- **How I use it:** to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 
 ### Display
 
@@ -125,6 +130,7 @@ Lists your products on the search results page. For retailers it also covers loc
 - **Billed on:** clicks.
 - **Where the ad comes from:** the product feed in your Merchant Center account. The title, image and price come from the feed, not from written ad copy.
 - **What that means:** feed quality is part of your ad quality.
+- **How I use it:** I focus on the quality of the product feed, because the ad comes from it. This type used to be called PLA, product listing ads.
 
 ### App
 
@@ -167,15 +173,6 @@ Two campaigns each spend 1,000 in a month for the same product, with a sale wort
 | ROAS | 1.6 | 0.8 |
 
 Display has a lower cost per click, but its cost per sale is twice as high. It may still earn its place as a reach or remarketing tool, but it should be judged on that goal, not on direct sales.
-
-## Which campaign types have I used?
-
-I have mainly used five: Shopping (previously called PLA, product listing ads), Search with responsive ads, Dynamic Search Ads, Performance Max and Demand Gen. Each is explained above. This is how I use them:
-
-- **Shopping:** I focus on the quality of the product feed, because the ad comes from it.
-- **Search with responsive ads:** I write headlines and descriptions around the researched keywords, and I check the search terms report to see what people actually typed.
-- **Dynamic Search Ads:** I have stopped using them, because Google is sunsetting the type.
-- **Performance Max:** I use it to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 
 ## What mistakes should you avoid?
 
