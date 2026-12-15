@@ -159,15 +159,42 @@ Display has a lower cost per click, but its cost per sale is twice as high. It m
 
 ## Which campaign types have I used?
 
-I have mainly used five: Shopping (previously called PLA, product listing ads), Search with both responsive and dynamic ads, Performance Max and Demand Gen. They work differently:
+I have mainly used five: Shopping (previously called PLA, product listing ads), Search with responsive ads, Dynamic Search Ads, Performance Max and Demand Gen. Each one works differently, so here is how I use them.
 
-- **Shopping** lists your products on the search results page, with the details and image taken from the product feed in your Merchant Center account.
-- **Search** starts with keyword research and the audience to target. Then I write headlines and descriptions around the researched keywords, and the ads are listed on the results page.
-- **Performance Max** is an AI-driven campaign. You give it as much detail and as many assets as you have, and it targets based on that and builds its own variations from what you provided.
+### Shopping
 
-- **Dynamic Search Ads** work from your landing pages rather than a keyword list: the ad assets are fetched from the landing page. You can also set page rules, for example if the URL contains a term or condition you provide. Google then crawls the domain, and any matching URL becomes part of the campaign. I have stopped using them, because Google is sunsetting the type. [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
-- **Performance Max** I use to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
-- **Demand Gen** I used some time ago, so I keep my description of it generic and rely on Google's documentation above.
+- **What it does:** lists your products on the search results page.
+- **Where the ad comes from:** the product feed in your Merchant Center account. The details and the image are taken from the feed, so I do not write ad copy for it.
+- **What I focus on:** the quality of the feed.
+
+### Search with responsive ads
+
+- **What it does:** shows text ads on the results page when people search for your keywords.
+- **How I build it:**
+  1. Do keyword research.
+  2. Choose the audience to target.
+  3. Write headlines and descriptions around the researched keywords.
+  4. The ads are listed on the results page.
+- **What I focus on:** the search terms report, to see what people actually typed.
+
+### Dynamic Search Ads
+
+- **What it does:** works from your landing pages instead of a keyword list. The ad assets are fetched from the landing page.
+- **How it is set up:**
+  1. Set page rules, for example if the URL contains a term or condition you provide.
+  2. Google crawls the domain.
+  3. Any matching URL becomes part of the campaign.
+- **Why I stopped using it:** Google is sunsetting the type. [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
+
+### Performance Max
+
+- **What it does:** an AI-driven campaign. You give it as much detail and as many assets as you have. It targets based on that and builds its own variations from what you provided.
+- **Why I use it:** to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
+- **More:** read the [Performance Max guide](/blog/performance-max-campaigns/).
+
+### Demand Gen
+
+- **What I can say:** I used it some time ago, so I keep my description of it generic and rely on Google's documentation above.
 
 <!-- [OWNER] Still needed (optional): which type you start with, and when you add Performance Max. -->
 
