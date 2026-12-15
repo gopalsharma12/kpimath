@@ -33,6 +33,8 @@ export const CATEGORIES = {
   experimentation: { name: 'Testing and experiments', description: 'A/B test significance, sample size and duration.' },
   analytics: { name: 'Tracking and analytics', description: 'UTM tagging, funnels and conversion rates.' },
   planning: { name: 'Budgets and planning', description: 'Marketing budgets, email ROI and forecasting.' },
+  'google-ads': { name: 'Google Ads', description: 'How Google Ads works, campaign types, bidding and measurement.' },
+  'seo-aeo-geo': { name: 'SEO, AEO and GEO', description: 'Search and AI-answer visibility, explained and tested.' },
 } as const;
 
 export type CategoryId = keyof typeof CATEGORIES;
