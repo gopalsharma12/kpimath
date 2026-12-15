@@ -1,0 +1,100 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter your total marketing spend for the period.',
+  'Enter the number of leads you got from that spend.',
+  'Optionally add your lead-to-customer rate to see the cost of winning a customer.',
+];
+const sources = [
+  { title: 'WordStream: Cost per lead', url: 'https://www.wordstream.com/cost-per-lead' },
+];
+const sourcesNote = 'WordStream defines cost per lead as total marketing spend divided by the number of leads generated. Cost per customer (spend ÷ customers won) uses the same arithmetic and equals CPL divided by the lead-to-customer rate; the optional return line is this site\'s own calculation.';
+const faq = [
+  { q: 'What is cost per lead (CPL)?', a: 'Cost per lead is how much you spend, on average, to get one lead. It equals total marketing spend divided by the number of leads. Spending 4,000 for 200 leads gives a CPL of 20.' },
+  { q: 'How do I calculate CPL?', a: 'Divide total marketing spend by the leads generated in the same period. Use the same date range for both numbers, and count only the leads that came from that spend.' },
+  { q: 'What is the difference between CPL and CAC?', a: 'CPL is the cost of a lead, someone who showed interest. CAC is the cost of a paying customer. CAC equals CPL divided by the share of leads that become customers, so a low CPL can still mean a high CAC.' },
+  { q: 'What is a good cost per lead?', a: 'It depends on what a customer is worth. A CPL of 20 is cheap if 10% of leads buy and each customer earns 600, and expensive if only 1% buy. Compare CPL with your lead-to-customer rate and customer value.' },
+  { q: 'Should I count unqualified leads?', a: 'Count them, but also track cost per qualified lead. A form that attracts many poor leads lowers CPL while raising the cost of each real customer, so measure both.' },
+  { q: 'How can I lower CPL?', a: 'Improve the landing page conversion rate, tighten targeting so fewer unqualified people click, and test the offer. A higher conversion rate lowers CPL as long as lead quality holds.' },
+];
+---
+<ToolLayout
+  slug="cost-per-lead-calculator"
+  title="Cost per Lead (CPL) Calculator and Formula"
+  description="Free cost per lead calculator: divide marketing spend by leads for CPL, then add your lead-to-customer rate to see the cost of winning one customer."
+  intro="Cost per lead (CPL) is total marketing spend divided by the leads it brings in. Spending 4,000 for 200 leads is a CPL of 20. Add your close rate to see what each customer costs. Enter your own numbers below."
+  updated="2026-12-15"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['cac-calculator', 'cpc-calculator', 'conversion-rate-calculator', 'roas-calculator']}
+>
+  <Calculator>
+    <NumberField id="spend" label="Marketing spend" affix="money" placeholder="4,000" example="4000" hint="Total spend on the campaign or period." />
+    <NumberField id="leads" label="Leads generated" placeholder="200" example="200" hint="Leads from that spend, same period." />
+    <NumberField id="close" label="Lead-to-customer rate" affix="percent" optional placeholder="10" example="10" hint="Optional. Share of leads who become customers." />
+    <NumberField id="value" label="Revenue per customer" affix="money" optional placeholder="600" example="600" hint="Optional. For the return on each customer." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The cost per lead formula</h2>
+    <p><span class="formula">CPL = marketing spend ÷ leads</span></p>
+    <p><span class="formula">cost per customer = CPL ÷ lead-to-customer rate</span></p>
+
+    <h2>Worked example</h2>
+    <p>A campaign costs 4,000 and generates 200 leads, so CPL is 4,000 ÷ 200 = <strong>20</strong>. If 10% of leads become customers, you win 20 customers and each one costs 4,000 ÷ 20 = <strong>200</strong>. If a customer brings 600 in revenue, you keep 400 per customer before other costs.</p>
+
+    <h2>CPL is not the whole picture</h2>
+    <p>A low CPL can hide poor lead quality. Always read CPL together with the lead-to-customer rate: a channel with a higher CPL but a better close rate can cost less per customer.</p>
+
+    <h2>Reading the result</h2>
+    <p>The cost per customer here is the same idea as <ToolRef slug="cac-calculator" text="customer acquisition cost" /> for one channel. For the click side, see the <ToolRef slug="cpc-calculator" text="CPC calculator" />, and to improve the lead rate use the <ToolRef slug="conversion-rate-calculator" text="conversion rate calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { cpl } from '../../../lib/calc/cpl';
+
+  mountCalculator({
+    fields: [
+      { id: 'spend', label: 'Marketing spend', min: 0 },
+      { id: 'leads', label: 'Leads generated', minExclusive: 0 },
+      { id: 'close', label: 'Lead-to-customer rate', optional: true, min: 0, max: 100 },
+      { id: 'value', label: 'Revenue per customer', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const r = cpl(v.spend!, v.leads!, v.close);
+      const rows: { label: string; value: string }[] = [];
+      let note = `Each lead cost ${f.money(r.cpl)} on average. Add your lead-to-customer rate to see what each customer costs.`;
+      if (v.close != null) {
+        rows.push({ label: 'Customers won', value: f.num(r.customers!, 1, false) });
+        if (r.costPerCustomer != null) {
+          rows.push({ label: 'Cost per customer', value: f.money(r.costPerCustomer) });
+          note = `Each lead cost ${f.money(r.cpl)} and each customer ${f.money(r.costPerCustomer)}.`;
+          if (v.value != null) {
+            const diff = v.value - r.costPerCustomer;
+            rows.push({ label: diff >= 0 ? 'Left per customer after this cost' : 'Loss per customer after this cost', value: f.money(Math.abs(diff)) });
+            note += diff >= 0 ? ` At ${f.money(v.value)} of revenue per customer, ${f.money(diff)} is left before other costs.` : ` At ${f.money(v.value)} of revenue per customer, each one loses ${f.money(-diff)}.`;
+          }
+        } else {
+          rows.push({ label: 'Cost per customer', value: 'No customers yet' });
+          note = `Each lead cost ${f.money(r.cpl)}, but with no customers there is no cost per customer yet.`;
+        }
+      }
+      return {
+        label: 'Cost per lead (CPL)',
+        headline: f.money(r.cpl),
+        rows,
+        note,
+        copy: `CPL ${f.money(r.cpl)} (spend ${f.money(v.spend!)} ÷ ${f.num(v.leads!, 0)} leads)${r.costPerCustomer != null ? `, cost per customer ${f.money(r.costPerCustomer)}` : ''}. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

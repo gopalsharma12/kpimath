@@ -1,0 +1,86 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter the revenue your marketing brought in for the period.',
+  'Enter everything you spent on that marketing: ad spend, tools, agency fees and creative.',
+  'Optionally enter the cost of the products sold, so ROI is based on profit and not only revenue.',
+];
+const sources = [
+  { title: 'OWOX: How to calculate marketing ROI', url: 'https://www.owox.com/blog/articles/how-to-calculate-roi' },
+];
+const sourcesNote = 'OWOX gives marketing ROI as (return − cost) ÷ cost × 100% and notes that the attribution rule you choose changes the number. Subtracting product costs first is a common way to measure profit instead of revenue; the optional cost field is this site\'s own addition.';
+const faq = [
+  { q: 'What is marketing ROI?', a: 'Marketing ROI is the return on what you spent on marketing, shown as a percentage. It equals (return − cost) ÷ cost × 100. Spending 1,000 and getting 3,000 back is a 200% ROI.' },
+  { q: 'How do I calculate marketing ROI?', a: 'Subtract your marketing cost from the return, divide by the cost, and multiply by 100. If you can, use gross profit as the return instead of revenue, since revenue ignores what the products cost.' },
+  { q: 'What is the difference between ROI and ROAS?', a: 'ROAS is revenue divided by ad spend, a ratio such as 3×. ROI subtracts the cost first and counts all costs you include, so it shows profit made per unit spent. A 3× ROAS is not a 300% ROI.' },
+  { q: 'What is a good marketing ROI?', a: 'Any ROI above 0% means the return covered the cost, but that is before overheads. What you need depends on your margins and how quickly you need payback, so compare ROI with your own targets.' },
+  { q: 'Which costs should I include?', a: 'Include every cost of running the marketing: ad spend, agency or freelancer fees, software, creative and staff time if you can estimate it. Leaving costs out makes ROI look better than it is.' },
+  { q: 'Why can ROI look different between tools?', a: 'Attribution decides which sales count as marketing-driven. Last-click, first-click and platform-reported numbers can credit the same order differently, so use one consistent method when comparing periods.' },
+];
+---
+<ToolLayout
+  slug="marketing-roi-calculator"
+  title="Marketing ROI Calculator: Formula and Example"
+  description="Free marketing ROI calculator: enter revenue and marketing cost to get ROI as a percentage, net profit and the return per unit spent."
+  intro="Marketing ROI is (return − cost) ÷ cost × 100. If 1,000 of marketing brings back 3,000, ROI is (3,000 − 1,000) ÷ 1,000 = 200%. Enter your own revenue and costs below."
+  updated="2026-12-15"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['roas-calculator', 'break-even-roas-calculator', 'email-marketing-roi-calculator', 'cac-calculator']}
+>
+  <Calculator>
+    <NumberField id="revenue" label="Revenue from marketing" affix="money" placeholder="30,000" example="30000" hint="Sales credited to this marketing." />
+    <NumberField id="cost" label="Marketing cost" affix="money" placeholder="10,000" example="10000" hint="Ads, tools, fees and creative." />
+    <NumberField id="cogs" label="Cost of the products sold" affix="money" optional placeholder="12,000" example="12000" hint="Optional. Makes ROI profit-based." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The marketing ROI formula</h2>
+    <p><span class="formula">ROI = (return − marketing cost) ÷ marketing cost × 100</span></p>
+    <p>Here the return is revenue, or revenue minus product costs when you enter them.</p>
+
+    <h2>Worked example</h2>
+    <p>A campaign costs 10,000 and brings 30,000 in revenue. Without product costs, ROI is (30,000 − 10,000) ÷ 10,000 = <strong>200%</strong>. If the products sold cost 12,000, the return is 18,000, net profit is 8,000 and ROI is 8,000 ÷ 10,000 = <strong>80%</strong>. The second number is the one that tells you whether marketing paid for itself.</p>
+
+    <h2>ROI and attribution</h2>
+    <p>Marketing ROI depends on which sales you credit to marketing. Platforms each claim their own conversions, so two of them can count the same order. Pick one attribution rule and keep it the same when you compare months.</p>
+
+    <h2>Reading the result</h2>
+    <p>ROI shows profit per unit spent, while <ToolRef slug="roas-calculator" text="ROAS" /> shows revenue per unit spent. To find the ROAS you need just to break even, use the <ToolRef slug="break-even-roas-calculator" text="break-even ROAS calculator" />. For email specifically, see the <ToolRef slug="email-marketing-roi-calculator" text="email marketing ROI calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { marketingRoi } from '../../../lib/calc/mroi';
+
+  mountCalculator({
+    fields: [
+      { id: 'revenue', label: 'Revenue from marketing', min: 0 },
+      { id: 'cost', label: 'Marketing cost', minExclusive: 0 },
+      { id: 'cogs', label: 'Cost of the products sold', optional: true, min: 0 },
+    ],
+    compute(v, f) {
+      const r = marketingRoi(v.revenue!, v.cost!, v.cogs ?? 0);
+      const word = r.net >= 0 ? 'Net profit' : 'Net loss';
+      return {
+        label: 'Marketing ROI',
+        headline: `${f.num(r.roiPct)}%`,
+        rows: [
+          { label: v.cogs != null ? 'Gross profit (return)' : 'Return', value: f.money(r.gain) },
+          { label: word, value: f.money(Math.abs(r.net)) },
+          { label: 'Return per 1 spent', value: f.num(r.ratio) },
+        ],
+        note: r.net >= 0 ? `Every 1 spent on marketing returned ${f.num(r.ratio)}, leaving ${f.num(r.roiPct)}% after the cost.` : `Marketing returned less than it cost, a loss of ${f.money(-r.net)}.`,
+        copy: `Marketing ROI ${f.num(r.roiPct)}% (return ${f.money(r.gain)}, cost ${f.money(v.cost!)}). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

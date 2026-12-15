@@ -33,6 +33,9 @@ export const TOOLS: Tool[] = [
   { slug: 'cac-payback-period-calculator', name: 'CAC payback period calculator', keyword: 'cac payback period calculator', summary: 'Months until a new customer pays back what it cost to acquire them.', formula: 'CAC ÷ monthly gross profit', category: 'unit-economics', week: 9, live: true },
   { slug: 'churn-rate-calculator', name: 'Churn and retention rate calculator', keyword: 'churn rate calculator', summary: 'Customer churn and retention rates for any period.', formula: 'lost customers ÷ starting customers', category: 'unit-economics', week: 10, live: true },
   { slug: 'cpc-calculator', name: 'CPC calculator', keyword: 'cpc calculator', summary: 'Cost per click, plus cost per acquisition and conversion rate from spend, clicks and conversions.', formula: 'cost ÷ clicks', category: 'ad-metrics', week: 10, live: true },
+  { slug: 'google-ads-budget-calculator', name: 'Google Ads budget calculator', keyword: 'google ads budget calculator', summary: 'Daily and monthly Google Ads budget from your conversion goal, conversion rate and CPC.', formula: 'conversions ÷ CR × CPC', category: 'planning', week: 11, live: true },
+  { slug: 'marketing-roi-calculator', name: 'Marketing ROI calculator', keyword: 'marketing roi calculator', summary: 'Marketing ROI as a percentage from revenue, marketing cost and optional product costs.', formula: '(return − cost) ÷ cost', category: 'planning', week: 11, live: true },
+  { slug: 'cost-per-lead-calculator', name: 'Cost per lead (CPL) calculator', keyword: 'cost per lead calculator', summary: 'Cost per lead, plus the cost of each customer from your lead-to-customer rate.', formula: 'spend ÷ leads', category: 'ad-metrics', week: 11, live: true },
 ];
 
 export const liveTools = () => TOOLS.filter((t) => t.live);

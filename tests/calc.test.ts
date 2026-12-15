@@ -15,6 +15,9 @@ import { emailRoi } from '../src/lib/calc/email.ts';
 import { funnel } from '../src/lib/calc/funnel.ts';
 import { payback } from '../src/lib/calc/payback.ts';
 import { churn } from '../src/lib/calc/churn.ts';
+import { adsBudget } from '../src/lib/calc/adsbudget.ts';
+import { marketingRoi } from '../src/lib/calc/mroi.ts';
+import { cpl } from '../src/lib/calc/cpl.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -262,4 +265,33 @@ test('Churn: hand-calculated cases', () => {
   close(q.churnPct, 10);
   close(q.monthlyChurnPct, (1 - Math.pow(0.9, 1 / 3)) * 100, 1e-9);
   assert.equal(churn({ start: 100, lost: 0 }).lifetimePeriods, null);
+});
+
+test('Google Ads budget: hand-calculated cases', () => {
+  const r = adsBudget(100, 3, 1.5, 80);
+  close(r.clicks, 100 / 0.03); // 3,333.33
+  close(r.monthly, 5000); // 3,333.33 x 1.50
+  close(r.daily, 5000 / 30.4);
+  close(r.cpa, 50);
+  close(r.revenue!, 8000);
+  close(r.roas!, 1.6);
+  assert.equal(adsBudget(10, 2, 1).roas, null);
+});
+
+test('Marketing ROI: hand-calculated cases', () => {
+  const a = marketingRoi(3000, 1000); // OWOX example: 1,000 spend, 3,000 back = 200%
+  close(a.roiPct, 200);
+  const b = marketingRoi(30000, 10000, 12000);
+  assert.equal(b.net, 8000);
+  close(b.roiPct, 80);
+  close(marketingRoi(500, 1000).roiPct, -50);
+});
+
+test('Cost per lead: hand-calculated cases', () => {
+  const r = cpl(4000, 200, 10);
+  close(r.cpl, 20);
+  close(r.customers!, 20);
+  close(r.costPerCustomer!, 200);
+  assert.equal(cpl(100, 10).costPerCustomer, null);
+  assert.equal(cpl(100, 10, 0).costPerCustomer, null);
 });
