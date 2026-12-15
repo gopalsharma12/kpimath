@@ -18,6 +18,12 @@ import { churn } from '../src/lib/calc/churn.ts';
 import { adsBudget } from '../src/lib/calc/adsbudget.ts';
 import { marketingRoi } from '../src/lib/calc/mroi.ts';
 import { cpl } from '../src/lib/calc/cpl.ts';
+import { engagement } from '../src/lib/calc/engagement.ts';
+import { retention } from '../src/lib/calc/retention.ts';
+import { acosToRoas, roasToAcos } from '../src/lib/calc/acos.ts';
+import { mrr } from '../src/lib/calc/mrr.ts';
+import { breakEvenPoint } from '../src/lib/calc/breakeven-units.ts';
+import { arpu } from '../src/lib/calc/arpu.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
 
@@ -294,4 +300,56 @@ test('Cost per lead: hand-calculated cases', () => {
   close(r.costPerCustomer!, 200);
   assert.equal(cpl(100, 10).costPerCustomer, null);
   assert.equal(cpl(100, 10, 0).costPerCustomer, null);
+});
+
+test('Engagement rate: hand-calculated cases', () => {
+  const r = engagement(450, 12000, 9000, 15000);
+  close(r.byFollowersPct, 3.75);
+  close(r.byReachPct!, 5);
+  close(r.byImpressionsPct!, 3);
+  assert.equal(engagement(10, 100).byReachPct, null);
+});
+
+test('Retention rate: hand-calculated cases', () => {
+  const r = retention(500, 520, 120)!; // CFI/Productive formula (E - N) / S
+  close(r.retentionPct, 80);
+  close(r.lostPct, 20);
+  assert.equal(r.lost, 100);
+  assert.equal(retention(500, 700, 100), null); // would retain more than the start
+  assert.equal(retention(500, 50, 100), null);
+});
+
+test('ACOS and ROAS: hand-calculated cases', () => {
+  close(acosToRoas(25), 4);
+  close(acosToRoas(10), 10);
+  close(roasToAcos(2), 50);
+});
+
+test('MRR and ARR: hand-calculated cases', () => {
+  const r = mrr(250, 40, 4);
+  close(r.mrr, 10000);
+  close(r.arr, 120000);
+  close(r.lostPerMonth!, 400);
+  close(r.lifetimeMonths!, 25);
+  close(r.lifetimeRevenue!, 1000);
+  assert.equal(mrr(10, 5).lifetimeMonths, null);
+});
+
+test('Break-even point: hand-calculated cases', () => {
+  const r = breakEvenPoint(6000, 50, 25)!; // Patriot example: 240 units
+  close(r.units, 240);
+  assert.equal(r.unitsRounded, 240);
+  close(r.revenue, 12000);
+  close(r.marginPct, 50);
+  assert.equal(breakEvenPoint(6000, 50, 25, 2000)!.unitsRounded, 320);
+  assert.equal(breakEvenPoint(1000, 10, 4)!.unitsRounded, 167); // 166.67 rounds up
+  assert.equal(breakEvenPoint(1000, 10, 10), null);
+});
+
+test('ARPU: hand-calculated cases', () => {
+  const r = arpu(48000, 12000, 3000);
+  close(r.arpu, 4);
+  close(r.arppu!, 16);
+  close(r.payingSharePct!, 25);
+  assert.equal(arpu(100, 10).arppu, null);
 });
