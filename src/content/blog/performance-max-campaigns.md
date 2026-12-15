@@ -84,19 +84,39 @@ Google's automation page lists features that are on by default in many accounts:
 - **Final URL expansion:** Google AI can replace your final URL with a more relevant landing page based on the search query.
 - **Account-level assets:** such as dynamic sitelinks, callouts and business information.
 
+![Diagram of what happens when final URL expansion is on versus off](/images/guides/performance-max-final-url-expansion.svg)
+*Final URL expansion lets Google choose the landing page. Turn it off to keep to your pages.*
+
 Availability changes, so check what is switched on in your account before you launch. Final URL expansion and text customization send people to pages and use wording you did not write, so review them against your brand and your claims.
 
 ## How does it cost and bid?
 
-[Google's cost page](https://support.google.com/google-ads/answer/15899323) says the billing model is independent of the bidding strategy. Search and shopping ads are billed on clicks, and YouTube instream ads on CPM. Video can also bill on engaged views, which means spend can show up when clicks read zero. Google's AI adjusts bids in each auction based on expected conversion probability and value, and the system spreads budget across channels toward where it predicts the best return.
+[Google's cost page](https://support.google.com/google-ads/answer/15899323) says the billing model is independent of the bidding strategy.
 
-Bid strategies you can choose from include Maximize conversions, Maximize conversion value, target CPA and target ROAS. Pick the one that matches your goal, and make sure conversion tracking is working first, because the AI optimises for what you tell it counts.
+- **Search and Shopping ads:** billed on clicks.
+- **YouTube instream ads:** billed on CPM.
+- **Video:** can also bill on engaged views, so spend can show up when clicks read zero.
+- **Bidding:** Google's AI adjusts bids in each auction based on expected conversion probability and value.
+- **Budget:** the system spreads it across channels toward where it predicts the best return.
+
+Choose one bid strategy that matches your goal:
+
+- Maximize conversions
+- Maximize conversion value
+- Target CPA
+- Target ROAS
+
+Make sure conversion tracking works first, because the AI optimises for what you tell it counts.
 
 ## How should you judge results?
 
-Judge the campaign as a whole. Google says to use placement reports for brand safety, not performance evaluation. Then compare cost per conversion and return on ad spend against your own margin.
+Follow these steps:
 
-Check ROAS against the actual sales you see in your own records, not only the conversion value in Google Ads. Trust the Google Ads figure once the conversion data and values have been tested and proven right. Use the [ROAS calculator](/tools/roas-calculator/) to compare against your break-even point.
+1. **Judge the campaign as a whole.** Google says to use placement reports for brand safety, not performance evaluation.
+2. **Compare against your margin.** Look at cost per conversion and return on ad spend.
+3. **Check ROAS against actual sales.** Use your own records, not only the conversion value in Google Ads.
+4. **Trust the dashboard only after testing.** Do it once the conversion data and values are proven right.
+5. **Find your break-even point.** Use the [ROAS calculator](/tools/roas-calculator/).
 
 <div class="callout callout-warn"><span class="callout-label">Watch out</span><p>Do not trust the conversion value in Google Ads until you have tested it. Compare ROAS with the actual sales in your own records first.</p></div>
 
@@ -104,7 +124,14 @@ Check ROAS against the actual sales you see in your own records, not only the co
 
 *Illustrative numbers, not a real account.*
 
-A store spends 1,500 in a month on Performance Max. Google Ads reports conversion value of 6,000, a ROAS of 4.0. Your order system shows 4,200 in real sales from the same period, so the actual ROAS is 4,200 ÷ 1,500 = 2.8. If your gross margin is 40%, break-even ROAS is 1 ÷ 0.4 = 2.5. The campaign is only slightly profitable, not the comfortable winner the dashboard suggested.
+- **Spend:** 1,500 in a month on Performance Max.
+- **Google Ads says:** conversion value of 6,000, a ROAS of 4.0.
+- **Your order system says:** 4,200 in real sales, so actual ROAS is 4,200 ÷ 1,500 = 2.8.
+- **Break-even:** with a 40% gross margin, 1 ÷ 0.4 = 2.5.
+- **Verdict:** only slightly profitable, not the comfortable winner the dashboard suggested.
+
+![Bar chart comparing Google Ads reported ROAS of 4.0, actual ROAS of 2.8 and break-even ROAS of 2.5](/images/guides/performance-max-roas-check.svg)
+*Reported ROAS versus actual ROAS versus break-even.*
 
 ## How do I use it?
 
@@ -112,12 +139,18 @@ I use Performance Max to reach the audience across Google's platforms and format
 
 In my experience it generally needs a large budget. It works best when you want to stay in front of your customers on every platform. Here is what I have learned:
 
+![Diagram of four Performance Max habits: mix audiences, fill every asset slot, turn off final URL expansion for specific pages, use a page feed for several pages](/images/guides/performance-max-four-habits.svg)
+*My four Performance Max habits.*
+
 1. **Give it a mix of audiences.** Use retargeting and third-party segments, so it has a variety of audiences to judge and build from.
 2. **Fill every asset slot it offers.** I add the 50 search themes, all the audience signals, the images, 15 headlines, 5 long headlines and 5 descriptions. [Google's asset group specs](https://support.google.com/google-ads/answer/17091269) allow up to 20 images per format, 15 headlines, 5 long headlines and 5 descriptions, and its [best practices page](https://support.google.com/google-ads/answer/14528220) says to add as many assets as possible. A complete set gives it variations to test.
 3. **Turn off final URL expansion if you want specific pages only.** [Google says](https://support.google.com/google-ads/answer/14337539) that with it off, the campaign sends people only to the URLs in your page feed and asset groups.
 4. **Use a page feed for several pages.** If the campaign has multiple landing pages, create a page feed of the URLs and attach it to the campaign. See [Google's page feed guide](https://support.google.com/google-ads/answer/13568488).
 
 The mistakes I watch for are the same as in any account: read the search terms report, build negative keywords, and calculate ROAS from real sales.
+
+![Diagram of Performance Max asset group limits for search themes, images, headlines, long headlines and descriptions](/images/guides/performance-max-asset-limits.svg)
+*Asset group limits from Google's specs. Check your own account for current numbers.*
 
 <div class="callout"><span class="callout-label">Google's limits</span><p>Google lets you add <a href="https://support.google.com/google-ads/answer/14767319">up to 50 search themes</a> per asset group. Its asset specs list a minimum of 4 horizontal and 4 square images and 2 vertical, and up to 20 of each, so check the current limits in your own account.</p></div>
 

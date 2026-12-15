@@ -46,19 +46,32 @@ SEO, AEO and GEO are three names for related work: making your content easy to f
 - **AEO (answer engine optimization):** shaping a page so a clear passage can be used as the direct answer to a question.
 - **GEO (generative engine optimization):** improving the chance that generative AI tools cite or include your content in their answers.
 
+![One page serving SEO, AEO and GEO with the habits behind each](/images/guides/seo-aeo-geo-one-page.svg)
+*One page can serve all three goals with the same habits.*
+
 ## What is SEO?
 
-Search engine optimization is the practice of helping search engines understand your content and helping people find your site. Google's own SEO Starter Guide describes it in those terms, and says plainly that there is no guarantee any particular site will be indexed and no secret that ranks a site first. The levers it names are practical: clear unique titles, accurate descriptions, helpful content, links so pages can be found, and sharp images near relevant text.
+Search engine optimization is the practice of helping search engines understand your content and helping people find your site. Google's own SEO Starter Guide describes it in those terms.
+
+- **No guarantees:** it says plainly that no particular site is guaranteed to be indexed, and there is no secret that ranks a site first.
+- **Practical levers:** clear unique titles, accurate descriptions, helpful content, links so pages can be found, and sharp images near relevant text.
 
 ## What is AEO?
 
-Answer engine optimization means shaping content so that it can be used as the direct answer to a question: a featured snippet, a "People also ask" box, a voice assistant reply or an AI answer. "AEO" is an industry term, not a Google product. [Google's featured snippets page](https://developers.google.com/search/docs/appearance/featured-snippets) is a useful fact check here: you cannot opt in or mark a page as a featured snippet. Google's systems decide whether a page is a good fit, and you can only opt out with `nosnippet`.
+Answer engine optimization means shaping content so that it can be used as the direct answer to a question.
 
-In practice, AEO means writing a short, stand-alone answer to a real question near the top of the page, then supporting it below.
+- **Where answers show:** a featured snippet, a "People also ask" box, a voice assistant reply or an AI answer.
+- **Who uses the term:** "AEO" is an industry term, not a Google product.
+- **Fact check:** per [Google's featured snippets page](https://developers.google.com/search/docs/appearance/featured-snippets), you cannot opt in or mark a page as a featured snippet. Google's systems decide, and you can only opt out with `nosnippet`.
+- **In practice:** write a short, stand-alone answer to a real question near the top of the page, then support it below.
 
 ## What is GEO?
 
-Generative engine optimization means improving the chance that generative AI tools cite or include your content in their answers. The term comes from a 2024 research paper by Aggarwal and colleagues, accepted at KDD 2024, which reported that its methods could raise visibility in generative engine responses by up to 40%, with results that varied by domain. Treat that as a research result about a test setup, not a promise for your site.
+Generative engine optimization means improving the chance that generative AI tools cite or include your content in their answers.
+
+- **Origin:** a 2024 research paper by Aggarwal and colleagues, accepted at KDD 2024.
+- **Claim:** its methods could raise visibility in generative engine responses by up to 40%, with results that varied by domain.
+- **How to read it:** a research result about a test setup, not a promise for your site.
 
 ## How do SEO, AEO and GEO differ?
 
@@ -84,11 +97,17 @@ Google's documentation on AI features makes four points that cut through a lot o
 3. A page must be indexed and eligible to be shown in Search with a snippet, and indexing and serving are never guaranteed.
 4. You do not need new machine-readable files, AI text files, markup or Markdown, and structured data is not required for generative AI search. [Google says](https://developers.google.com/search/docs/appearance/ai-features) llms.txt files are ignored by Google Search.
 
+![Diagram of what Google says about AI Overviews and AI Mode: same ranking systems, still SEO, indexed and eligible, no special files needed](/images/guides/seo-aeo-geo-google-says.svg)
+*The four points from Google's AI features documentation.*
+
 <div class="callout"><span class="callout-label">Google says</span><p>Optimizing for generative AI search is "optimizing for the search experience, and thus still SEO." No special markup, AI text file or schema is required.</p></div>
 
 So if someone sells a secret GEO tactic for Google, ask which of these four points it contradicts.
 
 ## A practical checklist that serves all three
+
+![Anatomy of an answer-first page from title to sources and FAQ](/images/guides/seo-aeo-geo-answer-first-page.svg)
+*The shape of a page that works for search engines, snippets and AI tools.*
 
 <div class="widget" data-widget="checklist"><h3>Try it: tick off your page</h3><p class="widget-sub">Use this on any page you publish. Your ticks are not saved.</p><ul class="checklist"><li><label><input type="checkbox"><span><strong>Make the page eligible.</strong> Let it be crawled and indexed, and do not block snippets you want.</span></label></li><li><label><input type="checkbox"><span><strong>Answer first.</strong> Put a clear two or three sentence answer under the heading, with the key number or formula.</span></label></li><li><label><input type="checkbox"><span><strong>Write for people.</strong> Google's guidance says trust is the most important part of E-E-A-T, and it asks the "why" question: was this content made to help people or to manipulate rankings?</span></label></li><li><label><input type="checkbox"><span><strong>Add original value.</strong> Google advises non-commodity content with a unique viewpoint. A worked example or your own data does this better than rewording what is already online.</span></label></li><li><label><input type="checkbox"><span><strong>Cite sources and keep it current.</strong> Accurate, dated information is easier to trust and quote.</span></label></li><li><label><input type="checkbox"><span><strong>Structure it.</strong> Use clear headings, tables for comparisons and numbered steps for processes.</span></label></li><li><label><input type="checkbox"><span><strong>Measure.</strong> Track impressions and clicks in Search Console, and note whether your pages are cited in AI tools you test by hand.</span></label></li></ul><div class="progress" aria-hidden="true"><i></i></div><p class="progress-text" aria-live="polite">0 of 7 done</p></div>
 
@@ -96,7 +115,13 @@ So if someone sells a secret GEO tactic for Google, ask which of these four poin
 
 *Illustrative, not a real page.*
 
-Take a page on "what is ROAS". For SEO, the title says "What is ROAS?" and the page is indexed and linked from related guides. For AEO, the first two sentences define it and give the formula, revenue ÷ ad spend, so a snippet can lift them. For GEO, the page adds a dated worked example and cites its source, so an AI tool that quotes it can point to a clear fact. One page, one set of habits, three payoffs.
+Take a page on "what is ROAS":
+
+- **SEO:** the title says "What is ROAS?" and the page is indexed and linked from related guides.
+- **AEO:** the first two sentences define it and give the formula, revenue ÷ ad spend, so a snippet can lift them.
+- **GEO:** the page adds a dated worked example and cites its source, so an AI tool that quotes it can point to a clear fact.
+
+One page, one set of habits, three payoffs.
 
 <!-- [OWNER] Add 4 to 6 sentences on how you apply SEO, AEO and GEO on kpimath.com or on a client site: what you changed, what you measured, and what you saw (even if the result was nothing). Do not claim results you did not see. Delete this comment when filled. -->
 

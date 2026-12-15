@@ -87,13 +87,25 @@ Pay per click (CPC) is the most common model, especially on Search and Shopping 
 
 Some formats bill differently inside one campaign. [Google's Performance Max cost page](https://support.google.com/google-ads/answer/15899323) says search and shopping ads are billed on clicks, YouTube instream ads on CPM, and video can also bill on engaged views, so spend can appear even when clicks read zero. It also says the billing model is independent of the bidding strategy.
 
-That last point matters. Your **bidding strategy** is how Google decides how much to bid in each auction. Your **billing model** is what you are charged for once your ad wins. Smart Bidding, for example, uses Google AI to optimise for conversions and adjusts bids in each auction. Strategies include Target CPA, Target ROAS, Maximize conversions and Maximize conversion value. They need conversion tracking, with the actions you want marked as primary. They change how bids are set, and they do not automatically change what you are billed for.
+That last point matters:
+
+- **Bidding strategy:** how Google decides how much to bid in each auction.
+- **Billing model:** what you are charged for once your ad wins.
+- **Smart Bidding:** uses Google AI to optimise for conversions and adjusts bids in each auction. Strategies include Target CPA, Target ROAS, Maximize conversions and Maximize conversion value.
+- **Requirement:** conversion tracking, with the actions you want marked as primary.
+- **Effect:** it changes how bids are set, and it does not automatically change what you are billed for.
+
+![Diagram contrasting bidding strategy, which sets how much to bid, with billing model, which sets what you are charged for](/images/guides/google-ads-bidding-vs-billing.svg)
+*Bidding and billing answer two different questions.*
 
 ### How does the budget work?
 
 You set an average daily budget per campaign. [Google's average daily budget page](https://support.google.com/google-ads/answer/6385083) says some days you will spend less and some more. For most campaigns the daily limit is two times the average daily budget and the monthly limit is 30.4 times the daily budget. To turn a monthly amount into a daily one, divide by 30.4. So a monthly amount of 304 gives a 10 daily budget.
 
 <p class="formula">Average daily budget = monthly budget ÷ 30.4</p>
+
+![Diagram of an average daily budget of 10, a single day limit of up to 20 and a monthly limit of up to 304](/images/guides/google-ads-budget-limits.svg)
+*One daily budget, three limits, using Google's rules.*
 
 <div class="widget" data-widget="budget"><h3>Try it: budget converter</h3><p class="widget-sub">Type a monthly amount or a daily budget. Uses Google's 30.4 days a month.</p><div class="widget-row"><div><label for="bm">Monthly budget</label><input id="bm" name="monthly" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 304"></div><div><label for="bd">Average daily budget</label><input id="bd" name="daily" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"></div></div><p class="widget-out" aria-live="polite">Enter an amount to see the limits.</p></div>
 
