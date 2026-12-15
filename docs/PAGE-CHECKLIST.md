@@ -22,6 +22,10 @@ Errors must be fixed; warnings are advice.
 - [ ] **No ads** until the page has passed review.
 - [ ] `npm run verify` shows 0 errors.
 
+## Keyword tracker (standing rule)
+- [ ] **Record the keywords.** In the same PR that makes a tool or guide live, add its row to `docs/keywords-used.csv`: type, page, URL, primary keyword, secondary keywords, global volume band, notes, SEO title, meta description, live date, status. A page that is built but not merged is listed with status `Not live (held)`; change it to `Live` when it merges.
+- [ ] **Rebuild the spreadsheet.** Run `python3 scripts/keywords-xlsx.py /mnt/project-files/keyword-map/kpimath-keywords-used.xlsx` (needs openpyxl) so the file the owner opens matches the CSV. The CSV is the source of truth.
+
 ## Tool pages (built into `ToolLayout`)
 - [ ] Schema: WebApplication, HowTo (the visible steps), FAQPage, BreadcrumbList, plus site-wide Organization and WebSite. No fake ratings.
 - [ ] 3 to 5 how-to steps, a formula block, a worked example, interpretation of the result in plain English.

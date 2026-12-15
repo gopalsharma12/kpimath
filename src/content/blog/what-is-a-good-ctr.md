@@ -39,7 +39,7 @@ Click-through rate (CTR) is the share of people who see your ad and click it. It
 
 Google's help page defines it as how often people who see your ad end up clicking it, and gives the example of 5 clicks on 100 impressions, a 5% CTR.
 
-## What is a good CTR in Google Ads?
+## What is a good click-through rate (CTR) in Google Ads?
 
 Google does not publish a target. Its help page says a good CTR is relative to what you are advertising and on which networks. The best public numbers come from third parties. WordStream and LocaliQ's 2026 report looked at 13,474 US search campaigns between April 2025 and March 2026 and reported median figures:
 

@@ -2,7 +2,7 @@
 title: "What is Google Ads and how does it work? A complete guide"
 seoTitle: "What is Google Ads and how does it work?"
 answer: "Google Ads is Google's advertising platform. You create campaigns, set a budget and a bid, and Google runs an auction each time ads can show, ranking ads on your bid, ad and landing page quality, and context. Depending on the campaign type, ads appear on Google Search, YouTube, Gmail, Maps, Discover and partner sites."
-description: "What Google Ads is, how the auction, bids and budgets work, the campaign types, and how to judge results with CTR, CPC, conversions and ROAS."
+description: "What is Google Ads? How the auction, bids and budgets work, the campaign types, and how to judge results with CTR, CPC, conversions and ROAS."
 date: 2027-01-04
 category: google-ads
 tool: cpc-calculator
@@ -47,7 +47,7 @@ draft: false
 
 Google Ads is the platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. That makes it a way to capture high-intent traffic: anyone researching a product is someone you can reach by targeting those keywords. Google also runs ads on YouTube, Gmail, Maps, Discover and partner sites, depending on the campaign type, and you pay according to the bid strategy you choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.
 
-## Google Ads at a glance
+## What is Google Ads?
 
 | Question | Short answer |
 | --- | --- |
@@ -56,6 +56,10 @@ Google Ads is the platform for running campaigns for your brand or product direc
 | What do you pay for? | Most often clicks (CPC), mainly on Search and Shopping. Depending on the campaign type and bidding, you can also pay per thousand viewable impressions (vCPM) or per video view (CPV) |
 | How is budget set? | An average daily budget; Google may spend up to 2 times it on a day, and up to 30.4 times it in a month |
 | How do you judge it? | Cost per conversion and return on ad spend against your own margin |
+
+## What is Google Ads in digital marketing?
+
+In digital marketing, Google Ads is the paid search and display channel: advertisers pay to show ads on Google Search and across Google's other properties and partner sites. It is for advertisers who want to reach people at the moment they search. It is not the same as Google AdSense, which is the program publishers use to show other people's ads on their own sites.
 
 ## How does Google Ads work?
 

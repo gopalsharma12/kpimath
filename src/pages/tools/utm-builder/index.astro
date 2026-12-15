@@ -21,14 +21,15 @@ const faq = [
   { q: 'Should I use UTMs on internal links?', a: 'Avoid it. A UTM link starts a new campaign session in analytics, so tagging links within your own site can overwrite where the visitor really came from. Use UTMs only on links from outside sources that point to your site.' },
   { q: 'What naming convention should I use?', a: 'Pick lowercase words separated by hyphens, agree the allowed source and medium values in a short list, and stick to them. For example source newsletter, medium email, campaign spring-sale. Consistency matters more than the exact style.' },
   { q: 'Does this tool store my links?', a: 'No. The link is built in your browser and nothing is sent or stored on a server.' },
+  { q: 'How do I build a campaign URL for Google Analytics?', a: 'Enter your page URL, then fill in the three main fields: source (where the traffic comes from), medium (the channel type) and campaign (its name). The tool adds them to the link as utm_source, utm_medium and utm_campaign.' },
 ];
 ---
 <ToolLayout
   slug="utm-builder"
   title="UTM Builder: Campaign URL Generator"
-  description="Free UTM builder: add utm_source, medium and campaign to any URL, tidy the naming and tag many links at once. Runs in your browser; nothing is stored."
+  description="Free UTM builder for Google Analytics campaign URLs: add source, medium and campaign, check naming and tag many links at once. Runs in your browser."
   intro="A UTM builder adds tracking parameters to a link so Google Analytics can tell which campaign sent each visit. Enter a page URL plus a source, medium and campaign, and you get a link like example.com/shoes?utm_source=newsletter&utm_medium=email&utm_campaign=summer-sale."
-  updated="2026-12-14"
+  updated="2026-12-15"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
@@ -99,7 +100,7 @@ const faq = [
   </section>
 
   <div slot="explainer">
-    <h2>What the parameters do</h2>
+    <h2>UTM parameters: what each one does</h2>
     <p><span class="formula">page URL + ?utm_source=…&amp;utm_medium=…&amp;utm_campaign=…</span></p>
     <ul>
       <li><strong>utm_source</strong>: where the visit comes from, such as <code>newsletter</code> or <code>linkedin</code>.</li>

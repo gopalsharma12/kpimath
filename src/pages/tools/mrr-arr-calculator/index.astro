@@ -21,12 +21,13 @@ const faq = [
   { q: 'What should I leave out of MRR?', a: 'Leave out one-time fees, setup charges and usage that is not predictable. MRR is meant to show only revenue you can expect to repeat.' },
   { q: 'How does churn affect MRR?', a: 'Churn removes subscribers, so each month you lose MRR equal to your MRR times the monthly churn rate. At 10,000 MRR and 4% churn, 400 of MRR walks out each month before new sales.' },
   { q: 'What does 1 ÷ churn mean here?', a: 'It is a simple estimate of the average customer lifetime in months. At 4% monthly churn, 1 ÷ 0.04 is 25 months. It assumes churn stays constant, so treat it as a rough guide.' },
+  { q: 'How do I calculate MRR?', a: 'Multiply the number of paying accounts by the average monthly revenue per account. 250 accounts paying 40 a month is 10,000 MRR. Multiply by 12 for ARR.' },
 ];
 ---
 <ToolLayout
   slug="mrr-arr-calculator"
   title="MRR and ARR Calculator for Subscriptions"
-  description="Free MRR and ARR calculator: enter accounts and average revenue per account to get monthly and annual recurring revenue, plus the effect of monthly churn."
+  description="Free MRR and ARR calculator: enter accounts and revenue per account to get monthly recurring revenue, annual recurring revenue and the effect of churn."
   intro="MRR is monthly recurring revenue: accounts × average monthly revenue per account. ARR is MRR × 12. 250 accounts at 40 a month is 10,000 MRR and 120,000 ARR. Enter your own numbers below."
   updated="2026-12-15"
   steps={steps}

@@ -45,6 +45,10 @@ CPM, CPC and CPA are three ways to count what advertising costs. CPM measures th
 
 Google Ads uses the same ideas as pricing and bidding models. Its help describes CPC bidding as paying only when someone clicks your ad, CPM as paying based on the number of impressions, and vCPM as the most you will pay for each 1,000 viewable impressions.
 
+## What is the difference between CPC and CPM?
+
+CPC (cost per click) charges you each time someone clicks, so you pay for visits. CPM (cost per 1,000 impressions) charges for exposure whether or not anyone clicks, so you pay for reach. Use the [CPC calculator](/tools/cpc-calculator/) and the [CPM calculator](/tools/cpm-calculator/) to work out each one from your own numbers.
+
 ## How do the three connect?
 
 <p class="formula">CPC = CPM ÷ (1,000 × CTR)</p>
