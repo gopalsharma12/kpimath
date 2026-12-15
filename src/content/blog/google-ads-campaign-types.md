@@ -203,8 +203,6 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 - Mixing goals in one campaign, so budget cannot be compared.
 - Comparing types by cost per click instead of cost per conversion and return on ad spend.
 
-<!-- [OWNER] Add one real mistake you have seen with a campaign type (anonymised) and what you changed. Delete this comment when filled. -->
-
 ## Where does this fit with the rest of Google Ads?
 
 Campaign type is one of the first choices in an account. Read [what Google Ads is and how it works](/blog/what-is-google-ads/) for the auction, bids and budget, and use the [ROAS calculator](/tools/roas-calculator/) to set the target a campaign must meet.
