@@ -1,6 +1,6 @@
 ---
 title: "LTV to CAC ratio benchmarks: what's good and when 3:1 is wrong"
-seoTitle: "LTV to CAC ratio benchmark: what is good?"
+seoTitle: "LTV to CAC ratio benchmark: what is a good ratio?"
 answer: "A common guideline is an LTV to CAC ratio above 3:1, and David Skok writes that the best SaaS businesses sometimes reach 7 or 8. Treat it as a guideline only: the ratio ignores how fast you earn the money back, so check payback time too."
 description: "What is a good LTV to CAC ratio? See the 3:1 guideline, how to calculate it with gross profit, and why two businesses at 3:1 can differ hugely."
 date: 2026-12-13

@@ -1,6 +1,6 @@
 ---
 title: "What is a good ROAS for Meta ads? Benchmarks and break-even"
-seoTitle: "What is a good ROAS for Meta ads?"
+seoTitle: "What is a good ROAS for Meta ads? (2026)"
 answer: "A good ROAS for Meta ads is any number above your break-even ROAS, which is 1 divided by your margin per sale. At a 50% margin that is 2× (a 200% target in Google Ads). One independent panel found a median of 1.02× last-touch, so a platform-reported 3× is not profit."
 description: "A good ROAS for Meta ads depends on your margin, not a fixed number. See the break-even formula, a margin table, target ROAS for Google Ads and real data."
 date: 2026-12-13
