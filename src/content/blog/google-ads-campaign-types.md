@@ -147,6 +147,9 @@ Uses video and image assets to reach people across YouTube including Shorts, Dis
 
 ## How do you choose a campaign type?
 
+![Diagram matching six goals to Search, Shopping, Performance Max, Demand Gen, Video and App campaigns](/images/guides/google-ads-choose-campaign-type.svg)
+*Start from the goal, then pick the type.*
+
 <div class="widget" data-widget="picker"><h3>Try it: which type fits my goal?</h3><p class="widget-sub">Pick what you want to achieve. This follows Google's own descriptions, so treat it as a starting point.</p><label for="pk">My main goal</label><select id="pk"><option value="">Choose a goal...</option><option value="intent">Get sales or leads from people already searching</option><option value="products">Sell products from a catalogue</option><option value="reach">Build reach or follow up past visitors</option><option value="video">Get attention with video</option><option value="demand">Create interest before people search</option><option value="app">Get app installs</option><option value="goal">Hit conversion goals across all Google channels</option></select><p class="widget-out" aria-live="polite">Pick a goal to see the type that fits.</p></div>
 
 1. **Write the goal as a number.** For example: 50 leads a month at a cost per lead of 20.
