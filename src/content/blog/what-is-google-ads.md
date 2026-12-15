@@ -42,7 +42,7 @@ faq:
     a: "Match the type to the goal. Google lists Search for sales, leads or website traffic, and Performance Max for goals across all Google inventory. Most beginners with a clear keyword-based offer start with Search because it shows exactly what people typed."
   - q: "What is a good result in Google Ads?"
     a: "A good result is one that makes a profit after the cost of the ads. Click-through rate and cost per click are diagnostics. Judge the account by cost per conversion and return on ad spend against your own margin, not against a generic benchmark."
-draft: true
+draft: false
 ---
 
 Google Ads is the platform for running campaigns for your brand or product directly on the search results page, based on the keywords or search terms people are searching for. That makes it a way to capture high-intent traffic: anyone researching a product is someone you can reach by targeting those keywords. Google also runs ads on YouTube, Gmail, Maps, Discover and partner sites, depending on the campaign type, and you pay according to the bid strategy you choose, most often per click. This guide explains how it works from first principles, so you can read any account or start one without guessing.

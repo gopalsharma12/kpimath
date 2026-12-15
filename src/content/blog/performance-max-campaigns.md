@@ -43,7 +43,7 @@ faq:
     a: "At the campaign level. Google says placement reports are for brand safety, not for performance evaluation. Compare cost per conversion and return on ad spend against your actual sales, not only the conversion value shown in Google Ads."
   - q: "What do I need before starting Performance Max?"
     a: "Working conversion tracking, clear goals and good assets. Google recommends it when you have specific conversion goals, such as online sales or leads, and want to maximise performance without restricting where ads appear."
-draft: true
+draft: false
 ---
 
 Performance Max, often called PMax, is a Google Ads campaign type built around a goal instead of a placement. You tell it what a conversion is and give it creative, and it looks for those conversions across Google's channels. This guide explains how it works, what you can and cannot control, and how to judge it.

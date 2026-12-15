@@ -35,7 +35,7 @@ faq:
     a: "One 2024 research paper reported that its GEO methods could raise visibility in generative engine responses by up to 40%, and that results varied by domain. That was a research setting, not a guarantee for a live site or for Google's own systems."
   - q: "Should I stop doing SEO and focus on AEO and GEO?"
     a: "No. Google says its generative AI features are rooted in its core ranking and quality systems, and a page must be indexed and eligible to show with a snippet. Good SEO is the base. AEO and GEO are habits layered on it."
-draft: true
+draft: false
 ---
 
 SEO, AEO and GEO are three names for related work: making your content easy to find, understand and trust. SEO is the established one. AEO and GEO are newer labels that grew out of search engines answering questions directly and AI tools writing answers from web pages. Before you spend money on any of them, it helps to know what each term means and what Google itself says about them.
