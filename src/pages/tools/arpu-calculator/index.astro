@@ -1,0 +1,86 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter the total revenue for the period.',
+  'Enter the total number of users or accounts in the same period.',
+  'Optionally enter how many of them pay, to see revenue per paying user (ARPPU) and the share who pay.',
+];
+const sources = [
+  { title: 'Recurly: Average revenue per user (ARPU)', url: 'https://recurly.com/glossary/average-revenue-per-user-arpu/' },
+];
+const sourcesNote = 'Recurly gives ARPU as total revenue in the period divided by the total number of users in the period, and notes that subscription businesses often use a monthly version with MRR. Revenue per paying user (ARPPU) uses the same arithmetic with only paying users as the divisor.';
+const faq = [
+  { q: 'What is ARPU?', a: 'ARPU, average revenue per user, is the revenue earned per user over a period. It equals total revenue divided by total users. 48,000 across 12,000 users is an ARPU of 4.' },
+  { q: 'How do I calculate ARPU?', a: 'Divide total revenue for the period by the number of users in the same period. Keep the period the same for both numbers, such as one month or one year.' },
+  { q: 'What is the difference between ARPU and ARPPU?', a: 'ARPU divides revenue by all users, including those who pay nothing. ARPPU divides it by paying users only, so it is higher and shows what a paying customer is worth.' },
+  { q: 'Should free users be counted?', a: 'For ARPU, yes: it shows revenue across the whole user base. If you want to know what customers pay, use ARPPU, which counts only the paying ones.' },
+  { q: 'Can I use ARPU for a subscription business?', a: 'Yes. Many subscription businesses use monthly ARPU: monthly recurring revenue divided by active users or accounts that month.' },
+  { q: 'How is ARPU used?', a: 'To track growth in revenue per user, compare segments or plans, and estimate lifetime value. Use it with churn and acquisition cost, because a rising ARPU does not help if users leave quickly.' },
+];
+---
+<ToolLayout
+  slug="arpu-calculator"
+  title="ARPU Calculator: Average Revenue per User"
+  description="Free ARPU calculator: divide revenue by users for average revenue per user, and add paying users to get ARPPU and the share of users who pay."
+  intro="ARPU is average revenue per user: total revenue ÷ total users. If 12,000 users bring 48,000 in a month, ARPU is 4. Add your paying users to see what a paying customer is worth. Enter your own numbers below."
+  updated="2026-12-15"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['mrr-arr-calculator', 'customer-lifetime-value-calculator', 'churn-rate-calculator', 'cac-calculator']}
+>
+  <Calculator>
+    <NumberField id="revenue" label="Total revenue" affix="money" placeholder="48,000" example="48000" hint="For the period you are measuring." />
+    <NumberField id="users" label="Total users" placeholder="12,000" example="12000" hint="All users or accounts in that period." />
+    <NumberField id="paying" label="Paying users" optional placeholder="3,000" example="3000" hint="Optional. Users who paid in the period." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The ARPU formulas</h2>
+    <p><span class="formula">ARPU = total revenue ÷ total users</span></p>
+    <p><span class="formula">ARPPU = total revenue ÷ paying users</span></p>
+
+    <h2>Worked example</h2>
+    <p>An app earns 48,000 in a month from 12,000 users, so ARPU is 48,000 ÷ 12,000 = <strong>4</strong>. If 3,000 of them pay, ARPPU is 48,000 ÷ 3,000 = <strong>16</strong> and 25% of users pay.</p>
+
+    <h2>Choosing the period</h2>
+    <p>Pick one period, such as a month, and use it for both revenue and users. Comparing a yearly revenue figure with a monthly user count gives a meaningless number.</p>
+
+    <h2>Reading the result</h2>
+    <p>ARPU is the revenue side of unit economics. Pair it with <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value" /> and the <ToolRef slug="churn-rate-calculator" text="churn rate" />, and for subscriptions see the <ToolRef slug="mrr-arr-calculator" text="MRR and ARR calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { arpu } from '../../../lib/calc/arpu';
+
+  mountCalculator({
+    fields: [
+      { id: 'revenue', label: 'Total revenue', min: 0 },
+      { id: 'users', label: 'Total users', minExclusive: 0 },
+      { id: 'paying', label: 'Paying users', optional: true, min: 0 },
+    ],
+    compute(v, f) {
+      if (v.paying != null && v.paying > v.users!) return { message: 'Paying users cannot be more than total users. Check both numbers.' };
+      const r = arpu(v.revenue!, v.users!, v.paying);
+      const rows: { label: string; value: string }[] = [];
+      if (v.paying != null) {
+        rows.push({ label: 'Revenue per paying user (ARPPU)', value: r.arppu != null ? f.money(r.arppu) : 'No paying users' }, { label: 'Share of users who pay', value: `${f.num(r.payingSharePct!)}%` });
+      }
+      return {
+        label: 'Average revenue per user (ARPU)',
+        headline: f.money(r.arpu),
+        rows,
+        note: `${f.money(v.revenue!)} across ${f.num(v.users!, 0)} users is ${f.money(r.arpu)} per user.`,
+        copy: `ARPU ${f.money(r.arpu)} (${f.money(v.revenue!)} ÷ ${f.num(v.users!, 0)} users)${r.arppu != null ? `, ARPPU ${f.money(r.arppu)}` : ''}. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

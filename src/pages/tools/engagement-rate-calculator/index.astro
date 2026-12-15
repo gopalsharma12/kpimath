@@ -1,0 +1,87 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Add up the engagements on a post or over a period: likes, comments, shares and saves.',
+  'Enter your follower count at the time of the post.',
+  'Optionally enter reach and impressions from your platform analytics to get those versions of the rate too.',
+  'Compare the rate with your own past posts rather than with other accounts.',
+];
+const sources = [
+  { title: 'Hootsuite: How to calculate engagement rate', url: 'https://blog.hootsuite.com/calculate-engagement-rate/' },
+];
+const sourcesNote = 'Hootsuite gives three engagement rate formulas: engagements ÷ reach, engagements ÷ followers, and engagements ÷ impressions, each × 100. This calculator uses those three. Which engagements count (likes, comments, shares, saves, clicks) differs by platform, so check your own analytics.';
+const faq = [
+  { q: 'What is engagement rate?', a: 'Engagement rate is the share of an audience that interacts with your content. The most common version is total engagements divided by followers, times 100. 450 engagements on 12,000 followers is a 3.75% rate.' },
+  { q: 'How do I calculate engagement rate?', a: 'Add the engagements on a post, divide by your followers (or reach, or impressions), and multiply by 100. Use the same base every time so your numbers can be compared.' },
+  { q: 'What is the difference between engagement rate by followers, reach and impressions?', a: 'Followers shows how much of your audience engaged, reach shows how many of the people who saw it engaged, and impressions counts every view, including repeats. Reach-based rates are usually higher because fewer people see a post than follow you.' },
+  { q: 'What counts as an engagement?', a: 'Usually likes, comments, shares and saves. Some platforms also count clicks or video views. Count the same actions each time, and note which ones you used when you report the rate.' },
+  { q: 'What is a good engagement rate?', a: 'It varies by platform, industry and account size, and large accounts usually have lower rates. Compare your rate with your own recent posts and with a few similar accounts instead of one universal number.' },
+  { q: 'Why does a large following lower the rate?', a: 'Not all followers see each post, so as the follower count grows, the same number of engagements spreads over a bigger base. This is why many people prefer the reach-based rate.' },
+];
+---
+<ToolLayout
+  slug="engagement-rate-calculator"
+  title="Engagement Rate Calculator: Followers, Reach"
+  description="Free engagement rate calculator: divide engagements by followers, and optionally by reach and impressions, to see your social media engagement rate."
+  intro="Engagement rate is engagements ÷ followers × 100. If a post gets 450 likes, comments, shares and saves with 12,000 followers, the rate is 3.75%. Add reach or impressions to see the other versions. Enter your numbers below."
+  updated="2026-12-15"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['ctr-calculator', 'conversion-rate-calculator', 'cpm-calculator', 'marketing-roi-calculator']}
+>
+  <Calculator>
+    <NumberField id="eng" label="Total engagements" placeholder="450" example="450" hint="Likes, comments, shares and saves." />
+    <NumberField id="followers" label="Followers" placeholder="12,000" example="12000" hint="Your follower count at the time." />
+    <NumberField id="reach" label="Reach" optional placeholder="9,000" example="9000" hint="Optional. Unique people who saw it." />
+    <NumberField id="imp" label="Impressions" optional placeholder="15,000" example="15000" hint="Optional. Total views, including repeats." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The engagement rate formulas</h2>
+    <p><span class="formula">by followers = engagements ÷ followers × 100</span></p>
+    <p><span class="formula">by reach = engagements ÷ reach × 100</span></p>
+    <p><span class="formula">by impressions = engagements ÷ impressions × 100</span></p>
+
+    <h2>Worked example</h2>
+    <p>A post gets 450 engagements. With 12,000 followers the rate is 450 ÷ 12,000 = <strong>3.75%</strong>. If it reached 9,000 people, the reach-based rate is 450 ÷ 9,000 = <strong>5%</strong>, and with 15,000 impressions the impression-based rate is <strong>3%</strong>. The same post gives three different numbers, so always say which base you used.</p>
+
+    <h2>Which rate to use</h2>
+    <p>Use engagement by followers for a quick, comparable number. Use engagement by reach to judge a single post, since it ignores followers who never saw it. Track one rate over time instead of switching between them.</p>
+
+    <h2>Reading the result</h2>
+    <p>Engagement is about attention, not results. To connect it to clicks, use the <ToolRef slug="ctr-calculator" text="CTR calculator" />, and to price attention, the <ToolRef slug="cpm-calculator" text="CPM calculator" />. For the step to sales, see the <ToolRef slug="conversion-rate-calculator" text="conversion rate calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { engagement } from '../../../lib/calc/engagement';
+
+  mountCalculator({
+    fields: [
+      { id: 'eng', label: 'Total engagements', min: 0 },
+      { id: 'followers', label: 'Followers', minExclusive: 0 },
+      { id: 'reach', label: 'Reach', optional: true, minExclusive: 0 },
+      { id: 'imp', label: 'Impressions', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const r = engagement(v.eng!, v.followers!, v.reach, v.imp);
+      const rows: { label: string; value: string }[] = [];
+      if (r.byReachPct != null) rows.push({ label: 'Engagement rate by reach', value: `${f.num(r.byReachPct)}%` });
+      if (r.byImpressionsPct != null) rows.push({ label: 'Engagement rate by impressions', value: `${f.num(r.byImpressionsPct)}%` });
+      return {
+        label: 'Engagement rate by followers',
+        headline: `${f.num(r.byFollowersPct)}%`,
+        rows,
+        note: `${f.num(v.eng!, 0)} engagements on ${f.num(v.followers!, 0)} followers. Add reach or impressions to see the other versions of the rate.`,
+        copy: `Engagement rate ${f.num(r.byFollowersPct)}% (${f.num(v.eng!, 0)} engagements ÷ ${f.num(v.followers!, 0)} followers). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
