@@ -196,8 +196,6 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 
 - **What I can say:** I used it some time ago, so I keep my description of it generic and rely on Google's documentation above.
 
-<!-- [OWNER] Still needed (optional): which type you start with, and when you add Performance Max. -->
-
 ## What mistakes should you avoid?
 
 - Choosing the newest type because it is promoted, rather than the one that fits the goal.
