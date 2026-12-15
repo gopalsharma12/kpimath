@@ -14,6 +14,16 @@ sources:
     url: "https://support.google.com/google-ads/answer/15899323"
   - title: "Google Ads Help: Performance Max automation feature availability"
     url: "https://support.google.com/google-ads/answer/16048022"
+  - title: "Google Ads Help: Performance Max campaigns specs and format requirements"
+    url: "https://support.google.com/google-ads/answer/17091269"
+  - title: "Google Ads Help: Best practices for asset groups in Performance Max campaigns"
+    url: "https://support.google.com/google-ads/answer/14528220"
+  - title: "Google Ads Help: About Final URL expansion in Performance Max"
+    url: "https://support.google.com/google-ads/answer/14337539"
+  - title: "Google Ads Help: How to use page feeds in Performance Max"
+    url: "https://support.google.com/google-ads/answer/13568488"
+  - title: "Google Ads Help: Use search themes with your Performance Max campaign"
+    url: "https://support.google.com/google-ads/answer/14767319"
   - title: "Google Ads Help: Choose the right campaign type"
     url: "https://support.google.com/google-ads/answer/2567043"
   - title: "Google Ads Help: About bidding"
@@ -98,9 +108,18 @@ A store spends 1,500 in a month on Performance Max. Google Ads reports conversio
 
 ## How do I use it?
 
-I use Performance Max to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email. The mistakes I watch for are the same as in any account: read the search terms report, build negative keywords, and calculate ROAS from real sales.
+I use Performance Max to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email. I started using it as a test campaign in my account.
 
-<!-- [OWNER] Add 3 to 5 sentences from your own Performance Max work: the account type (anonymised), what you gave it (assets, signals, goal), what happened to cost per conversion, and one thing you would do differently. Include real numbers only if you can share them. Delete this comment when filled. -->
+In my experience it generally needs a large budget. It works best when you want to stay in front of your customers on every platform. Here is what I have learned:
+
+1. **Give it a mix of audiences.** Use retargeting and third-party segments, so it has a variety of audiences to judge and build from.
+2. **Fill every asset slot it offers.** I add the 50 search themes, all the audience signals, the images, 15 headlines, 5 long headlines and 5 descriptions. [Google's asset group specs](https://support.google.com/google-ads/answer/17091269) allow up to 20 images per format, 15 headlines, 5 long headlines and 5 descriptions, and its [best practices page](https://support.google.com/google-ads/answer/14528220) says to add as many assets as possible. A complete set gives it variations to test.
+3. **Turn off final URL expansion if you want specific pages only.** [Google says](https://support.google.com/google-ads/answer/14337539) that with it off, the campaign sends people only to the URLs in your page feed and asset groups.
+4. **Use a page feed for several pages.** If the campaign has multiple landing pages, create a page feed of the URLs and attach it to the campaign. See [Google's page feed guide](https://support.google.com/google-ads/answer/13568488).
+
+The mistakes I watch for are the same as in any account: read the search terms report, build negative keywords, and calculate ROAS from real sales.
+
+<div class="callout"><span class="callout-label">Google's limits</span><p>Google lets you add <a href="https://support.google.com/google-ads/answer/14767319">up to 50 search themes</a> per asset group. Its asset specs list a minimum of 4 horizontal and 4 square images and 2 vertical, and up to 20 of each, so check the current limits in your own account.</p></div>
 
 ## What mistakes should you avoid?
 
