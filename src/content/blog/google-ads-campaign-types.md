@@ -192,10 +192,6 @@ I have mainly used five: Shopping (previously called PLA, product listing ads), 
 - **Why I use it:** to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 - **More:** read the [Performance Max guide](/blog/performance-max-campaigns/).
 
-### Demand Gen
-
-- **What I can say:** I used it some time ago, so I keep my description of it generic and rely on Google's documentation above.
-
 ## What mistakes should you avoid?
 
 - Choosing the newest type because it is promoted, rather than the one that fits the goal.
