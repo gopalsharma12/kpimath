@@ -1,0 +1,95 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter the number of conversions (sales or leads) you want per month.',
+  'Enter your expected conversion rate and average cost per click (CPC) from past data or an estimate.',
+  'Optionally add the value of one conversion to see the revenue and return on ad spend the budget could produce.',
+];
+const sources = [
+  { title: 'Google Ads Help: About average daily budgets', url: 'https://support.google.com/google-ads/answer/6385083' },
+  { title: 'Google Ads Help: Bidding', url: 'https://support.google.com/google-ads/faq/10286469' },
+];
+const sourcesNote = "Google's help page says that for most campaigns the most you pay in a month is 30.4 times your average daily budget, and that 30.4 is the average number of days in a month. The steps that turn a conversion goal into clicks and spend (conversions ÷ conversion rate × CPC) are standard arithmetic, and the result is an estimate, not a forecast from Google.";
+const faq = [
+  { q: 'How much should I spend on Google Ads?', a: 'Work backwards from the results you need. Divide the conversions you want by your conversion rate to get the clicks required, then multiply by your CPC. This calculator does that and also shows the daily budget to enter in Google Ads.' },
+  { q: 'How do I turn a monthly budget into a daily budget?', a: 'Divide the monthly budget by 30.4. Google describes 30.4 as the average number of days in a month, and says the most you pay in a month is 30.4 times your average daily budget for most campaigns.' },
+  { q: 'Can Google Ads spend more than my daily budget?', a: 'Yes, on some days. Google says it can spend up to twice your average daily budget on a day, but it will not charge more than 30.4 times the daily budget in a month.' },
+  { q: 'What conversion rate and CPC should I use?', a: 'Use your own account data if you have it, such as the last 30 to 90 days. If you are new, use a cautious estimate, run a small test budget, and replace the guess with real numbers after the first conversions.' },
+  { q: 'Why does the budget change so much with conversion rate?', a: 'Clicks needed equal conversions divided by conversion rate, so halving the conversion rate doubles the clicks and the cost. Improving the landing page can cut the budget needed as much as lowering your CPC.' },
+  { q: 'Does this include Performance Max or Shopping campaigns?', a: 'The arithmetic is the same for any campaign type that charges per click. Use the conversion rate and CPC that campaign type actually delivers for you, since they differ between Search, Shopping and Performance Max.' },
+];
+---
+<ToolLayout
+  slug="google-ads-budget-calculator"
+  title="Google Ads Budget Calculator: Daily, Monthly"
+  description="Free Google Ads budget calculator: enter your conversion goal, conversion rate and CPC to get the clicks needed and your daily and monthly budget."
+  intro="A Google Ads budget is the clicks you need times what each click costs. To win 100 conversions at a 3% conversion rate you need 3,333 clicks; at a 1.50 CPC that is 5,000 a month, or about 164 a day. Enter your own numbers below."
+  updated="2026-12-15"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['cpc-calculator', 'roas-calculator', 'marketing-budget-calculator', 'conversion-rate-calculator']}
+>
+  <Calculator>
+    <NumberField id="conversions" label="Conversions wanted per month" placeholder="100" example="100" hint="Sales, leads or other actions you want." />
+    <NumberField id="cr" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that convert." />
+    <NumberField id="cpc" label="Average cost per click (CPC)" affix="money" placeholder="1.50" example="1.5" hint="What you expect to pay per click." />
+    <NumberField id="value" label="Value of one conversion" affix="money" optional placeholder="80" example="80" hint="Optional. Revenue per conversion, for ROAS." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The Google Ads budget formulas</h2>
+    <p><span class="formula">clicks needed = conversions ÷ conversion rate</span></p>
+    <p><span class="formula">monthly budget = clicks needed × CPC</span></p>
+    <p><span class="formula">daily budget = monthly budget ÷ 30.4</span></p>
+
+    <h2>Worked example</h2>
+    <p>You want 100 conversions a month. At a 3% conversion rate that takes 100 ÷ 0.03 = 3,333 clicks. At 1.50 a click the monthly budget is <strong>5,000</strong>, and the daily budget is 5,000 ÷ 30.4 = <strong>164.47</strong>. Your cost per conversion is 50. If each conversion is worth 80, revenue is 8,000 and ROAS is 1.6.</p>
+
+    <h2>Setting the budget in Google Ads</h2>
+    <p>Google Ads asks for an average daily budget. Google can spend up to twice that on a single day, but the monthly total stays within 30.4 times the daily budget for most campaigns. Treat this result as a starting point and check it against real data after a few weeks.</p>
+
+    <h2>Reading the result</h2>
+    <p>If ROAS is below your <ToolRef slug="break-even-roas-calculator" text="break-even ROAS" />, the goal is not affordable at these rates, so improve conversion rate or CPC first. Check CPC with the <ToolRef slug="cpc-calculator" text="CPC calculator" /> and compare with the <ToolRef slug="marketing-budget-calculator" text="marketing budget planner" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { adsBudget } from '../../../lib/calc/adsbudget';
+
+  mountCalculator({
+    fields: [
+      { id: 'conversions', label: 'Conversions wanted per month', minExclusive: 0 },
+      { id: 'cr', label: 'Conversion rate', minExclusive: 0, max: 100 },
+      { id: 'cpc', label: 'Average cost per click', minExclusive: 0 },
+      { id: 'value', label: 'Value of one conversion', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const r = adsBudget(v.conversions!, v.cr!, v.cpc!, v.value);
+      const rows = [
+        { label: 'Clicks needed per month', value: f.num(r.clicks, 0) },
+        { label: 'Monthly budget', value: f.money(r.monthly) },
+        { label: 'Cost per conversion', value: f.money(r.cpa) },
+      ];
+      let note = `To get ${f.num(v.conversions!, 0)} conversions you need about ${f.num(r.clicks, 0)} clicks. Enter ${f.money(r.daily)} as the average daily budget in Google Ads.`;
+      if (r.revenue != null && r.roas != null) {
+        rows.push({ label: 'Revenue', value: f.money(r.revenue) }, { label: 'ROAS', value: `${f.num(r.roas)}×` });
+        note += ` At that value per conversion, ROAS would be ${f.num(r.roas)}×.`;
+      }
+      return {
+        label: 'Daily budget',
+        headline: f.money(r.daily),
+        rows,
+        note,
+        copy: `Google Ads budget for ${f.num(v.conversions!, 0)} conversions at ${f.num(v.cr!)}% and ${f.money(v.cpc!)} CPC: ${f.money(r.monthly)} a month, ${f.money(r.daily)} a day. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
