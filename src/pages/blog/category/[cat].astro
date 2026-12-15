@@ -16,7 +16,7 @@ const { cat } = Astro.params as { cat: CategoryId };
 const { posts, all } = Astro.props;
 const c = CATEGORIES[cat];
 ---
-<BaseLayout title={`${c.name} guides`} description={`Guides on ${c.description.toLowerCase().replace(/\.$/, '')}: formulas, benchmarks and worked examples.`}>
+<BaseLayout title={`${c.name} guides`} description={`Guides on ${c.description.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()).replace(/\.$/, '')}: formulas, benchmarks and worked examples.`}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: 'Guides', href: '/blog/' }, { name: c.name, href: `/blog/category/${cat}/` }]} />
     <header class="page-head">
