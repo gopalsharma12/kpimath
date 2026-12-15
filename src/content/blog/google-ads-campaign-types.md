@@ -83,6 +83,17 @@ Text ads that appear on the Google results page when people search for related p
 
 Google reports 14% more conversions or conversion value at a similar CPA or ROAS. That is its own internal 2025 data, so test it against your current results before trusting it.
 
+### Dynamic Search Ads
+
+Search ads that work from your landing pages instead of a keyword list.
+
+- **Where the ad comes from:** the ad assets are fetched from the landing page.
+- **How it is set up:**
+  1. Set page rules, for example if the URL contains a term or condition you provide.
+  2. Google crawls the domain.
+  3. Any matching URL becomes part of the campaign.
+- **Heads up:** [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so do not build anything new on them.
+
 ### Performance Max
 
 A goal-based, AI-driven campaign that runs across YouTube, Display, Search, Discover, Gmail and Maps from one campaign. Read the full [Performance Max guide](/blog/performance-max-campaigns/).
@@ -159,38 +170,12 @@ Display has a lower cost per click, but its cost per sale is twice as high. It m
 
 ## Which campaign types have I used?
 
-I have mainly used five: Shopping (previously called PLA, product listing ads), Search with responsive ads, Dynamic Search Ads, Performance Max and Demand Gen. Each one works differently, so here is how I use them.
+I have mainly used five: Shopping (previously called PLA, product listing ads), Search with responsive ads, Dynamic Search Ads, Performance Max and Demand Gen. Each is explained above. This is how I use them:
 
-### Shopping
-
-- **What it does:** lists your products on the search results page.
-- **Where the ad comes from:** the product feed in your Merchant Center account. The details and the image are taken from the feed, so I do not write ad copy for it.
-- **What I focus on:** the quality of the feed.
-
-### Search with responsive ads
-
-- **What it does:** shows text ads on the results page when people search for your keywords.
-- **How I build it:**
-  1. Do keyword research.
-  2. Choose the audience to target.
-  3. Write headlines and descriptions around the researched keywords.
-  4. The ads are listed on the results page.
-- **What I focus on:** the search terms report, to see what people actually typed.
-
-### Dynamic Search Ads
-
-- **What it does:** works from your landing pages instead of a keyword list. The ad assets are fetched from the landing page.
-- **How it is set up:**
-  1. Set page rules, for example if the URL contains a term or condition you provide.
-  2. Google crawls the domain.
-  3. Any matching URL becomes part of the campaign.
-- **Why I stopped using it:** Google is sunsetting the type. [Google says](https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/) automatic upgrades of Dynamic Search Ads to AI Max will begin in February 2027, so I would not build anything new on them.
-
-### Performance Max
-
-- **What it does:** an AI-driven campaign. You give it as much detail and as many assets as you have. It targets based on that and builds its own variations from what you provided.
-- **Why I use it:** to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
-- **More:** read the [Performance Max guide](/blog/performance-max-campaigns/).
+- **Shopping:** I focus on the quality of the product feed, because the ad comes from it.
+- **Search with responsive ads:** I write headlines and descriptions around the researched keywords, and I check the search terms report to see what people actually typed.
+- **Dynamic Search Ads:** I have stopped using them, because Google is sunsetting the type.
+- **Performance Max:** I use it to reach the audience across Google's platforms and formats at once: the search results page, blogs and other websites, video and email.
 
 ## What mistakes should you avoid?
 
