@@ -2,7 +2,7 @@
 title: "Google Ads campaign types: every type explained and when to use it"
 seoTitle: "Google Ads campaign types explained"
 answer: "Google Ads has several campaign types, and each fits a goal: Search for people actively looking, Shopping for products, Display and Video for reach, Demand Gen for visual discovery surfaces, App for installs, and Performance Max for goals across all Google inventory. Choose the type from your goal, not from what is new."
-description: "Compare Google Ads campaign types: Search, Display, Video, Shopping, App, Demand Gen and Performance Max, with where ads show, goals and when to pick each."
+description: "Compare the types of Google Ads campaigns: Search, Display, Video, Shopping, App, Demand Gen and Performance Max, with goals and when to pick each."
 date: 2027-01-04
 category: google-ads
 tool: cpm-calculator
@@ -41,9 +41,9 @@ draft: false
 
 A Google Ads campaign type decides where your ads can show, which formats you can use and what the system optimises for. Pick the wrong one and good ads still go nowhere. Pick by goal first, then by how much control you want.
 
-Google names the main types on its "Choose the right campaign type" page. Names and options change often, so this guide follows Google's own pages, such as [Choose the right campaign type](https://support.google.com/google-ads/answer/2567043), and tells you what to verify in your account.
+Google names the main campaign types, which are the types of ads on Google, on its "Choose the right campaign type" page. Names and options change often, so this guide follows Google's own pages, such as [Choose the right campaign type](https://support.google.com/google-ads/answer/2567043), and tells you what to verify in your account.
 
-## What are the Google Ads campaign types?
+## What are the types of Google Ads campaigns?
 
 | Type | Where ads show | Goals Google lists | Best when |
 | --- | --- | --- | --- |

@@ -23,14 +23,16 @@ const faq = [
   { q: 'How do CPM and CPC relate?', a: 'CPC equals CPM divided by 1,000 times CTR. At a CPM of 12 and a 2% CTR, each click costs 12 ÷ (1,000 × 0.02) = 0.60. This is why a cheap CPM with a very low CTR can still be an expensive way to get clicks.' },
   { q: 'When should I pay by CPM?', a: 'CPM suits campaigns where being seen is the goal, such as awareness, because you pay for exposure. If you want visits, CPC lets you pay only when someone clicks. If you can track conversions reliably, CPA-based bidding manages to the cost of the result.' },
   { q: 'Why is the CPM I calculate different from my platform’s?', a: 'Platforms may count impressions differently, for example all served impressions or only viewable ones, and may report cost with or without fees and tax. Use the same source for cost and impressions, and compare like with like.' },
+  { q: 'What is cost per impression?', a: 'Cost per impression is the price of a single ad view: CPM divided by 1,000. At a CPM of 12, each impression costs 0.012.' },
+  { q: 'What is eCPM?', a: 'eCPM is the estimated earnings or cost for every 1,000 impressions, worked out as total revenue (or cost) divided by impressions, times 1,000. It lets you compare campaigns that are priced by click or conversion with ones priced by impression.' },
 ];
 ---
 <ToolLayout
   slug="cpm-calculator"
   title="CPM Calculator: Cost per 1,000 Impressions"
-  description="Free CPM calculator: divide ad cost by impressions and multiply by 1,000, then see the cost per click at your CTR and the impressions a budget buys."
+  description="Free CPM calculator and formula: divide ad cost by impressions and multiply by 1,000, then see cost per click at your CTR and what a budget buys."
   intro="CPM (cost per mille) is what you pay for every 1,000 impressions of an ad: cost divided by impressions, times 1,000. Spending 1,200 for 100,000 impressions is a CPM of 12. Enter your own numbers below."
-  updated="2026-12-14"
+  updated="2026-12-15"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
@@ -45,7 +47,7 @@ const faq = [
   </Calculator>
 
   <div slot="explainer">
-    <h2>The CPM formula</h2>
+    <h2>The CPM formula (cost per mille)</h2>
     <p><span class="formula">CPM = ad cost ÷ impressions × 1,000</span></p>
     <p>To go further down the funnel: <span class="formula">CPC = CPM ÷ (1,000 × CTR)</span></p>
 
