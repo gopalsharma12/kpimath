@@ -23,6 +23,7 @@ import { retention } from '../src/lib/calc/retention.ts';
 import { acosToRoas, roasToAcos } from '../src/lib/calc/acos.ts';
 import { mrr } from '../src/lib/calc/mrr.ts';
 import { breakEvenPoint } from '../src/lib/calc/breakeven-units.ts';
+import { nrr } from '../src/lib/calc/nrr.ts';
 import { arpu } from '../src/lib/calc/arpu.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
@@ -352,4 +353,19 @@ test('ARPU: hand-calculated cases', () => {
   close(r.arppu!, 16);
   close(r.payingSharePct!, 25);
   assert.equal(arpu(100, 10).arppu, null);
+});
+
+test('Net revenue retention: Gainsight worked example', () => {
+  const r = nrr(500000, 75000, 20000, 30000);
+  close(r.nrrPct, 105);
+  close(r.grrPct, 90);
+  assert.equal(r.endMrr, 525000);
+  assert.equal(r.net, 25000);
+  close(nrr(1000, 0, 0, 0).nrrPct, 100);
+  close(nrr(1000, 0, 100, 150).nrrPct, 75);
+});
+
+test('Engagement by views: TikTok and YouTube worked examples', () => {
+  close(engagement(800, 1, null, 20000).byImpressionsPct!, 4); // 800 / 20,000
+  close(engagement(450, 12000, 9000, 15000).byFollowersPct, 3.75);
 });

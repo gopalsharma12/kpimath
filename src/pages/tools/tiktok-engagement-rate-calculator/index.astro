@@ -1,0 +1,92 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Open the video analytics in TikTok and note the likes, comments, shares and saves.',
+  'Enter each one in its own box, plus the number of views.',
+  'Optionally enter your follower count to see the follower-based rate as well.',
+  'Read the engagement rate by views, which is the main number for a single video.',
+];
+const sources = [
+  { title: 'Quso: TikTok engagement rate', url: 'https://quso.ai/blog/tiktok-engagement-rate' },
+  { title: 'Hootsuite: How to calculate engagement rate', url: 'https://blog.hootsuite.com/calculate-engagement-rate/' },
+];
+const sourcesNote = 'Quso gives the TikTok formula as (likes + comments + shares + saves) ÷ views × 100, and notes that saves are not counted in every calculation. Hootsuite gives the follower-based version, engagements ÷ followers × 100. Both are shown here; the views-based rate is the headline because each video is shown to a different audience.';
+const faq = [
+  { q: 'How do I calculate TikTok engagement rate?', a: 'Add likes, comments, shares and saves, divide by the video\'s views, and multiply by 100. 800 engagements on 20,000 views is a 4% engagement rate.' },
+  { q: 'Should I divide by views or followers?', a: 'For a single video, views is the more useful base, because TikTok shows videos to people who do not follow you. The follower-based rate is shown as well for comparison with other platforms.' },
+  { q: 'Are saves part of TikTok engagement?', a: 'Many calculations include them, but not all do. Count the same set every time. This calculator includes saves; enter 0 if you leave them out.' },
+  { q: 'Where do I find the numbers?', a: 'Open the video analytics in TikTok (a Business or Creator account shows more). Views, likes, comments, shares and saves are listed per video.' },
+  { q: 'What is a good TikTok engagement rate?', a: 'It varies by niche, video length and account size, so compare with your own recent videos and similar creators, not one universal figure. Rates on videos with few views can swing a lot.' },
+  { q: 'Is the engagement rate the same as the completion rate?', a: 'No. Engagement counts actions such as likes and comments. Completion or watch-time measures how much of the video people watched, and is a separate analytics number.' },
+];
+---
+<ToolLayout
+  slug="tiktok-engagement-rate-calculator"
+  title="TikTok Engagement Rate Calculator"
+  description="Free TikTok engagement rate calculator: enter likes, comments, shares, saves and views to get your rate per video, plus the rate by followers."
+  intro="TikTok engagement rate is (likes + comments + shares + saves) ÷ views × 100. 600 likes, 80 comments, 70 shares and 50 saves on 20,000 views is 800 engagements, a 4% rate. Enter your own numbers below."
+  updated="2026-12-16"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['engagement-rate-calculator', 'instagram-engagement-rate-calculator', 'youtube-engagement-rate-calculator', 'cpm-calculator']}
+>
+  <Calculator>
+    <NumberField id="likes" label="Likes" placeholder="600" example="600" hint="Likes on the video." />
+    <NumberField id="comments" label="Comments" placeholder="80" example="80" hint="Enter 0 if none." />
+    <NumberField id="shares" label="Shares" placeholder="70" example="70" hint="Enter 0 if none." />
+    <NumberField id="saves" label="Saves" placeholder="50" example="50" hint="Enter 0 if you do not count saves." />
+    <NumberField id="views" label="Views" placeholder="20,000" example="20000" hint="Video views." />
+    <NumberField id="followers" label="Followers" optional placeholder="15,000" example="15000" hint="Optional. For the follower-based rate." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The TikTok engagement rate formulas</h2>
+    <p><span class="formula">engagements = likes + comments + shares + saves</span></p>
+    <p><span class="formula">engagement rate = engagements ÷ views × 100</span></p>
+
+    <h2>Worked example</h2>
+    <p>A video has 600 likes, 80 comments, 70 shares and 50 saves: <strong>800 engagements</strong>. On 20,000 views the rate is 800 ÷ 20,000 = <strong>4%</strong>. With 15,000 followers, the follower-based rate is 800 ÷ 15,000 = <strong>5.33%</strong>.</p>
+
+    <h2>Why views are the usual base</h2>
+    <p>TikTok shows videos to people beyond your followers, so a video can have far more views than followers. Dividing by views tells you how well the video held the people who saw it. Dividing by followers is borrowed from other platforms. See the <ToolRef slug="instagram-engagement-rate-calculator" text="Instagram engagement rate calculator" /> for the follower-based method.</p>
+
+    <h2>Reading the result</h2>
+    <p>Compare videos against your own earlier ones. For one number across platforms, use the general <ToolRef slug="engagement-rate-calculator" text="engagement rate calculator" />, and for views on YouTube see the <ToolRef slug="youtube-engagement-rate-calculator" text="YouTube engagement rate calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { engagement } from '../../../lib/calc/engagement';
+
+  mountCalculator({
+    fields: [
+      { id: 'likes', label: 'Likes', min: 0 },
+      { id: 'comments', label: 'Comments', min: 0 },
+      { id: 'shares', label: 'Shares', min: 0 },
+      { id: 'saves', label: 'Saves', min: 0 },
+      { id: 'views', label: 'Views', minExclusive: 0 },
+      { id: 'followers', label: 'Followers', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const total = v.likes! + v.comments! + v.shares! + v.saves!;
+      // The calculation is the same: engagements divided by the chosen base.
+      const r = engagement(total, v.followers ?? 1, null, v.views);
+      const rows = [{ label: 'Total engagements', value: f.num(total, 0) }];
+      if (v.followers != null) rows.push({ label: 'Engagement rate by followers', value: `${f.num(r.byFollowersPct)}%` });
+      return {
+        label: 'TikTok engagement rate by views',
+        headline: `${f.num(r.byImpressionsPct!)}%`,
+        rows,
+        note: `${f.num(total, 0)} engagements on ${f.num(v.views!, 0)} views.`,
+        copy: `TikTok engagement rate ${f.num(r.byImpressionsPct!)}% (${f.num(total, 0)} engagements ÷ ${f.num(v.views!, 0)} views). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
