@@ -1,0 +1,88 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Choose your currency. It only changes how numbers are shown; nothing is converted.',
+  'Enter the recurring revenue (MRR) from existing customers at the start of the period.',
+  'Enter the MRR added by upgrades, cross-sells and extra seats (expansion), lost to downgrades (contraction) and lost to cancellations (churn).',
+  'Read net revenue retention (NRR) and gross revenue retention (GRR).',
+];
+const sources = [
+  { title: 'Gainsight: Net revenue retention', url: 'https://www.gainsight.com/blog/net-revenue-retention/' },
+];
+const sourcesNote = 'Gainsight gives NRR as (starting MRR + expansion MRR − contraction MRR − churned MRR) ÷ starting MRR × 100, and GRR as the same without expansion. Its worked example (500,000 starting MRR, 75,000 expansion, 20,000 contraction, 30,000 churn) gives an NRR of 105% and a GRR of 90%, and is used here.';
+const faq = [
+  { q: 'What is net revenue retention (NRR)?', a: 'NRR measures how much recurring revenue you keep from existing customers over a period, counting upgrades and losses. Above 100% means existing customers grew your revenue even before any new customers.' },
+  { q: 'How do I calculate NRR?', a: 'Add expansion to starting MRR, subtract contraction and churn, divide by starting MRR, and multiply by 100. With 500,000 starting, 75,000 expansion, 20,000 contraction and 30,000 churn, NRR is 105%.' },
+  { q: 'What is the difference between NRR and GRR?', a: 'GRR leaves out expansion, so it only shows what you lost and can never go above 100%. NRR includes expansion and can. The gap between the two is the revenue growth from existing customers.' },
+  { q: 'What is net dollar retention (NDR)?', a: 'It is another name for net revenue retention. Both use the same formula, so use whichever your team or investors prefer.' },
+  { q: 'Which customers should be counted?', a: 'Only customers who were already paying at the start of the period. New customers who joined during the period are left out of both the numerator and the starting MRR.' },
+  { q: 'What is a good NRR?', a: 'Above 100% is the usual goal, since it means the base grows on its own. How high you need to be depends on your market and stage, so track your own trend and compare with similar companies.' },
+];
+---
+<ToolLayout
+  slug="net-revenue-retention-calculator"
+  title="Net Revenue Retention (NRR) Calculator"
+  description="Free net revenue retention calculator: enter starting MRR, expansion, contraction and churn to get NRR and gross revenue retention (GRR)."
+  intro="Net revenue retention (NRR) is (starting MRR + expansion − contraction − churn) ÷ starting MRR × 100. Starting at 500,000 with 75,000 expansion, 20,000 contraction and 30,000 churn gives 105%. Enter your own numbers below."
+  updated="2026-12-16"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['churn-rate-calculator', 'retention-rate-calculator', 'mrr-arr-calculator', 'customer-lifetime-value-calculator']}
+>
+  <Calculator>
+    <NumberField id="start" label="Starting MRR" affix="money" placeholder="500,000" example="500000" hint="From customers you already had at the start." />
+    <NumberField id="exp" label="Expansion MRR" affix="money" placeholder="75,000" example="75000" hint="Upgrades, cross-sells, extra seats. Enter 0 if none." />
+    <NumberField id="con" label="Contraction MRR" affix="money" placeholder="20,000" example="20000" hint="Lost to downgrades. Enter 0 if none." />
+    <NumberField id="churn" label="Churned MRR" affix="money" placeholder="30,000" example="30000" hint="Lost to cancellations. Enter 0 if none." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The NRR and GRR formulas</h2>
+    <p><span class="formula">NRR = (starting MRR + expansion − contraction − churn) ÷ starting MRR × 100</span></p>
+    <p><span class="formula">GRR = (starting MRR − contraction − churn) ÷ starting MRR × 100</span></p>
+
+    <h2>Worked example</h2>
+    <p>Starting MRR is 500,000. Expansion adds 75,000, contraction removes 20,000 and churn removes 30,000. NRR is (500,000 + 75,000 − 20,000 − 30,000) ÷ 500,000 = <strong>105%</strong>. GRR is (500,000 − 20,000 − 30,000) ÷ 500,000 = <strong>90%</strong>. The 15-point gap is the expansion.</p>
+
+    <h2>Existing customers only</h2>
+    <p>Both measures use only customers who were already paying at the start. Revenue from new customers is left out, so NRR shows how well you grow and keep the base you have.</p>
+
+    <h2>Reading the result</h2>
+    <p>For the customer-count view, use the <ToolRef slug="retention-rate-calculator" text="retention rate calculator" /> and the <ToolRef slug="churn-rate-calculator" text="churn rate calculator" />. To value each customer, see the <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value calculator" />, and for the revenue base itself the <ToolRef slug="mrr-arr-calculator" text="MRR and ARR calculator" />.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { nrr } from '../../../lib/calc/nrr';
+
+  mountCalculator({
+    fields: [
+      { id: 'start', label: 'Starting MRR', minExclusive: 0 },
+      { id: 'exp', label: 'Expansion MRR', min: 0 },
+      { id: 'con', label: 'Contraction MRR', min: 0 },
+      { id: 'churn', label: 'Churned MRR', min: 0 },
+    ],
+    compute(v, f) {
+      if (v.con! + v.churn! > v.start!) return { message: 'Contraction plus churn cannot be more than starting MRR. Check that all four numbers cover the same customers and period.' };
+      const r = nrr(v.start!, v.exp!, v.con!, v.churn!);
+      return {
+        label: 'Net revenue retention (NRR)',
+        headline: `${f.num(r.nrrPct)}%`,
+        rows: [
+          { label: 'Gross revenue retention (GRR)', value: `${f.num(r.grrPct)}%` },
+          { label: 'MRR from the same customers at the end', value: f.money(r.endMrr) },
+          { label: r.net >= 0 ? 'Net MRR gained' : 'Net MRR lost', value: f.money(Math.abs(r.net)) },
+        ],
+        note: r.nrrPct >= 100 ? `Existing customers grew recurring revenue by ${f.money(r.net)} even before new customers.` : `Existing customers shrank recurring revenue by ${f.money(-r.net)}, so new sales must cover the gap just to stay level.`,
+        copy: `NRR ${f.num(r.nrrPct)}%, GRR ${f.num(r.grrPct)}%. Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>

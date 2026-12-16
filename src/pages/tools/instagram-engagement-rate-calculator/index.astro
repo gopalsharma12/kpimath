@@ -1,0 +1,95 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import Calculator from '../../../components/tools/Calculator.astro';
+import NumberField from '../../../components/tools/NumberField.astro';
+import ToolRef from '../../../components/tools/ToolRef.astro';
+
+const steps = [
+  'Open Instagram Insights for the post, reel or period and note the likes, comments, saves and shares.',
+  'Enter each one in its own box. The calculator adds them up for you.',
+  'Enter your follower count at the time, and optionally the reach and impressions shown in Insights.',
+  'Read the engagement rate by followers, and by reach or impressions if you added them.',
+];
+const sources = [
+  { title: 'Sprout Social: Instagram engagement rate', url: 'https://sproutsocial.com/insights/instagram-engagement-rate/' },
+  { title: 'Hootsuite: How to calculate engagement rate', url: 'https://blog.hootsuite.com/calculate-engagement-rate/' },
+];
+const sourcesNote = 'Sprout Social and Hootsuite both give three formulas: total engagements divided by followers, by reach, or by impressions, each times 100. Sprout Social counts likes, comments, saves and shares as engagements. Adding the four numbers in separate boxes is this site\'s convenience, not a different method.';
+const faq = [
+  { q: 'How do I calculate Instagram engagement rate?', a: 'Add up likes, comments, saves and shares, divide by your followers, and multiply by 100. 450 engagements on 12,000 followers is a 3.75% engagement rate. You can also divide by reach or impressions.' },
+  { q: 'What counts as engagement on Instagram?', a: 'Sprout Social lists likes, comments, saves and shares. Pick the set you will use and count the same actions every time, so your rates can be compared from one post to the next.' },
+  { q: 'Should I divide by followers or by reach?', a: 'Followers gives a stable number you can compare over time. Reach shows what share of the people who actually saw a post engaged, so it is better for judging a single post. State which one you used whenever you report a rate.' },
+  { q: 'Where do I find my numbers?', a: 'Open Instagram Insights for a post, reel or time period. It shows likes, comments, shares, saves, reach and impressions for professional accounts. Follower count is on your profile.' },
+  { q: 'What is a good Instagram engagement rate?', a: 'There is no single answer, because it varies by industry, account size and format. Compare your rate with your own recent posts and with a few similar accounts, rather than with one universal number.' },
+  { q: 'Do Stories count?', a: 'Sprout Social suggests including Stories interactions when you total a period in Insights. For a single feed post, use only that post\'s numbers.' },
+];
+---
+<ToolLayout
+  slug="instagram-engagement-rate-calculator"
+  title="Instagram Engagement Rate Calculator"
+  description="Free Instagram engagement rate calculator: enter likes, comments, saves, shares and followers to get your rate, plus the rate by reach and impressions."
+  intro="Instagram engagement rate is total engagements ÷ followers × 100. 300 likes, 60 comments, 50 saves and 40 shares on 12,000 followers is 450 engagements, a 3.75% rate. Enter your own numbers below."
+  updated="2026-12-16"
+  steps={steps}
+  sources={sources}
+  sourcesNote={sourcesNote}
+  faq={faq}
+  relatedTools={['engagement-rate-calculator', 'tiktok-engagement-rate-calculator', 'ctr-calculator', 'cpm-calculator']}
+>
+  <Calculator>
+    <NumberField id="likes" label="Likes" placeholder="300" example="300" hint="Likes on the post, reel or period." />
+    <NumberField id="comments" label="Comments" placeholder="60" example="60" hint="Enter 0 if none." />
+    <NumberField id="saves" label="Saves" placeholder="50" example="50" hint="Enter 0 if none." />
+    <NumberField id="shares" label="Shares" placeholder="40" example="40" hint="Enter 0 if none." />
+    <NumberField id="followers" label="Followers" placeholder="12,000" example="12000" hint="Your follower count at the time." />
+    <NumberField id="reach" label="Reach" optional placeholder="9,000" example="9000" hint="Optional. Accounts that saw it." />
+    <NumberField id="imp" label="Impressions" optional placeholder="15,000" example="15000" hint="Optional. Total views." />
+  </Calculator>
+
+  <div slot="explainer">
+    <h2>The Instagram engagement rate formulas</h2>
+    <p><span class="formula">engagements = likes + comments + saves + shares</span></p>
+    <p><span class="formula">engagement rate = engagements ÷ followers × 100</span></p>
+    <p>Swap followers for reach or impressions to get the other two versions.</p>
+
+    <h2>Worked example</h2>
+    <p>A post has 300 likes, 60 comments, 50 saves and 40 shares: <strong>450 engagements</strong>. With 12,000 followers the rate is 450 ÷ 12,000 = <strong>3.75%</strong>. If it reached 9,000 accounts the reach-based rate is <strong>5%</strong>, and with 15,000 impressions it is <strong>3%</strong>.</p>
+
+    <h2>Choosing the base</h2>
+    <p>Use followers for a steady number you can track month to month, and reach to judge one post. Do not mix them in one comparison. For other platforms, or one combined number, use the general <ToolRef slug="engagement-rate-calculator" text="engagement rate calculator" /> or the <ToolRef slug="tiktok-engagement-rate-calculator" text="TikTok engagement rate calculator" />.</p>
+
+    <h2>Reading the result</h2>
+    <p>Engagement shows attention, not sales. Connect it to clicks with the <ToolRef slug="ctr-calculator" text="CTR calculator" /> and to cost with the <ToolRef slug="cpm-calculator" text="CPM calculator" /> if you run paid posts.</p>
+  </div>
+</ToolLayout>
+
+<script>
+  import { mountCalculator } from '../../../lib/tool-ui';
+  import { engagement } from '../../../lib/calc/engagement';
+
+  mountCalculator({
+    fields: [
+      { id: 'likes', label: 'Likes', min: 0 },
+      { id: 'comments', label: 'Comments', min: 0 },
+      { id: 'saves', label: 'Saves', min: 0 },
+      { id: 'shares', label: 'Shares', min: 0 },
+      { id: 'followers', label: 'Followers', minExclusive: 0 },
+      { id: 'reach', label: 'Reach', optional: true, minExclusive: 0 },
+      { id: 'imp', label: 'Impressions', optional: true, minExclusive: 0 },
+    ],
+    compute(v, f) {
+      const total = v.likes! + v.comments! + v.saves! + v.shares!;
+      const r = engagement(total, v.followers!, v.reach, v.imp);
+      const rows = [{ label: 'Total engagements', value: f.num(total, 0) }];
+      if (r.byReachPct != null) rows.push({ label: 'Engagement rate by reach', value: `${f.num(r.byReachPct)}%` });
+      if (r.byImpressionsPct != null) rows.push({ label: 'Engagement rate by impressions', value: `${f.num(r.byImpressionsPct)}%` });
+      return {
+        label: 'Instagram engagement rate by followers',
+        headline: `${f.num(r.byFollowersPct)}%`,
+        rows,
+        note: `${f.num(total, 0)} engagements on ${f.num(v.followers!, 0)} followers. Add reach or impressions to see the other versions of the rate.`,
+        copy: `Instagram engagement rate ${f.num(r.byFollowersPct)}% (${f.num(total, 0)} engagements ÷ ${f.num(v.followers!, 0)} followers). Calculated at kpimath.com`,
+      };
+    },
+  });
+</script>
