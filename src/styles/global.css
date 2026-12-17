@@ -431,3 +431,10 @@ main{overflow-x:clip}
 .btn-consent-yes{background:#ffd23f;border-color:#ffd23f;color:var(--ink)}
 .btn-consent:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 .link-btn{font:inherit;background:none;border:0;padding:.45rem 0;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* Mobile polish: comfortable tap targets and readable hint text */
+.hint { font-size: 0.875rem; }
+.faq summary { display: flex; align-items: center; min-height: 2.75rem; }
+.chips a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.link-btn { min-height: 2.75rem; }
