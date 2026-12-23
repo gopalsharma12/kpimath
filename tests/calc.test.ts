@@ -8,7 +8,7 @@ import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
 import { normCdf, normInv } from '../src/lib/calc/stats.ts';
 import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
-import { breakEven } from '../src/lib/calc/breakeven.ts';
+import { breakEven, profitAtRoas } from '../src/lib/calc/breakeven.ts';
 import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
 import { planBudget } from '../src/lib/calc/budget.ts';
 import { emailRoi } from '../src/lib/calc/email.ts';
@@ -187,6 +187,21 @@ test('Break-even ROAS: hand-calculated cases', () => {
   assert.equal(t.targetReachable, false);
   assert.equal(breakEven({ aov: 50, cogs: 50 }), null);
   assert.equal(breakEven({ aov: 50, cogs: 40, other: 15 }), null);
+});
+
+test('Break-even ROAS: percentage fees, refunds and profit at a given ROAS', () => {
+  // 80 - 48 = 32; 3% fee = 2.40, 5% refunds = 4.00 -> 25.60, margin 32%, ROAS 3.125
+  const r = breakEven({ aov: 80, cogs: 40, other: 8, feePct: 3, refundPct: 5 })!;
+  close(r.feePerOrder, 2.4);
+  close(r.refundPerOrder, 4);
+  close(r.profitPerOrder, 25.6);
+  close(r.breakEvenRoas, 3.125);
+  // FAQ: 40% margin with 5% refunds -> 35% -> 2.857
+  close(breakEven({ aov: 80, cogs: 40, other: 8, refundPct: 5 })!.breakEvenRoas, 1 / 0.35);
+  assert.equal(breakEven({ aov: 80, cogs: 40, other: 8, feePct: 20, refundPct: 20 }), null);
+  close(profitAtRoas(80, 32, 2.5), 0);
+  close(profitAtRoas(80, 32, 2), -8);
+  close(profitAtRoas(80, 32, 4), 12);
 });
 
 test('UTM builder', () => {
