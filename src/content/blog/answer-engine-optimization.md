@@ -104,7 +104,7 @@ Popular AEO guides often tell you to add schema to everything and split text int
 | Rewrite in a special "AI style" | Not needed. Synonyms are understood |
 | Collect mentions wherever you can | Unhelpful if they are not genuine |
 
-These answers are about Google. Other assistants run their own systems, so ask for evidence from anyone who claims to know their exact rules.
+These answers are about Google. Other assistants run their own systems, with their own crawlers. Our guide to [generative engine optimization](/blog/generative-engine-optimization/) covers those.
 
 ## How do you measure AEO?
 
