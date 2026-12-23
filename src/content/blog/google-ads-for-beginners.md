@@ -108,7 +108,7 @@ Create a new campaign, choose **Sales**, **Leads** or **Website traffic**, then 
 | Bidding | Clicks, with a maximum bid | Move to conversions once you have some |
 | AI Max | Off | It is on by default, and it needs sales data to work well |
 
-These are my starting choices for a small local business, not Google's defaults. The [AI Max guide](/blog/google-ads-ai-max/) explains that last one. Google recommends the wider location option in many cases, and for a hotel or an event it makes sense, because the customers are somewhere else.
+These are my starting choices for a small local business, not Google's defaults. If you run a trade such as plumbing or cleaning, also look at [Local Services Ads](/blog/local-services-ads/), where you pay per lead. The [AI Max guide](/blog/google-ads-ai-max/) explains that last one. Google recommends the wider location option in many cases, and for a hotel or an event it makes sense, because the customers are somewhere else.
 
 For the budget, divide what you can spend in a month by 30.4. Google can spend up to twice your daily amount on a busy day, but not more than 30.4 times it in a month for most campaigns. So 10 a day can be 20 on a Tuesday, and still no more than 304 for the month.
 

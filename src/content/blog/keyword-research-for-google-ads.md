@@ -61,7 +61,7 @@ Then read your customer emails and reviews. If five people wrote "couch" and you
 
 Open Keyword Planner from the Tools menu and choose **Discover new keywords**. Enter a few of your phrases and add your website address, so that Google can leave out things you do not sell.
 
-You can also enter a competitor's page instead of your own words. It is a quick way to see how Google understands their offer.
+New to the tool? The [Keyword Planner guide](/blog/google-keyword-planner/) covers access, search ranges and forecasts. You can also enter a competitor's page instead of your own words. It is a quick way to see how Google understands their offer.
 
 Four columns matter, and two of them are often misread:
 

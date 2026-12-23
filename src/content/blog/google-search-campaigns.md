@@ -112,7 +112,7 @@ Do not change everything at once. Follow the person from the search to the sale 
 4. **Is there a reason to hesitate?** Hidden delivery costs, no reviews, a long form.
 5. **Is the sale being recorded?** Place a test order. It is worth checking this first if the drop was sudden.
 
-Quality Score can point to a weak step, because it rates expected click rate, ad relevance and landing page experience. Treat it as a hint. Google itself says it is a diagnostic tool, not a target, and that it is not used in the auction.
+[Quality Score](/blog/quality-score-google-ads/) can point to a weak step, because it rates expected click rate, ad relevance and landing page experience. Treat it as a hint. Google itself says it is a diagnostic tool, not a target, and that it is not used in the auction.
 
 ## Quick quiz: what would you do?
 
