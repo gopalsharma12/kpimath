@@ -48,6 +48,7 @@ export const NAV = [
 
 export const FOOTER_LINKS = [
   { href: '/about/', label: 'About' },
+  { href: '/editorial-policy/', label: 'Editorial policy' },
   { href: '/contact/', label: 'Contact' },
   { href: '/privacy-policy/', label: 'Privacy policy' },
   { href: '/terms/', label: 'Terms of use' },

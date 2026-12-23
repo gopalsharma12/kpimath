@@ -30,7 +30,7 @@ const menuGroups = Object.entries(CATEGORIES)
 const otherNav = NAV.filter((n) => n.href !== '/tools/');
 
 const siteLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, logo: `${SITE.url}/logo.png`, email: SITE.email },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, logo: `${SITE.url}/logo.png`, email: SITE.email, publishingPrinciples: `${SITE.url}/editorial-policy/` },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: SITE.locale },
 ];
 ---
