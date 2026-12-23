@@ -51,7 +51,7 @@ At 5% monthly churn, lifespan is 1 ÷ 0.05 = 20 months. This assumes churn stays
 
 ### How I find average order value
 
-To find the average order value, I divide total revenue by the number of orders. That gives the average amount a customer spends on one order. To look at one specific customer, I divide that customer's total purchase revenue by their number of purchases. I use these figures as the inputs to the LTV formula above.
+I find the average order value by dividing total revenue by the total number of orders. For a single customer, I divide that customer's total purchase revenue by their number of purchases. These figures feed into the LTV formula above.
 
 ## What to compare it with
 
