@@ -3,7 +3,7 @@ title: "CTR formula: how to calculate click-through rate"
 seoTitle: "CTR formula: how to calculate CTR"
 answer: "CTR, click-through rate, equals clicks divided by impressions, times 100. Google gives the example of 5 clicks on 100 impressions, which is a 5% CTR."
 description: "The CTR formula explained with a worked example: divide clicks by impressions, then see how to read the result and where CTR goes wrong."
-date: 2026-12-16
+date: 2026-12-23
 category: ad-metrics
 tool: ctr-calculator
 tags: [ctr, click-through rate, formula]
@@ -24,7 +24,7 @@ faq:
     a: "Both are columns in your ads platform's campaign report. Use the same date range and level, such as campaign or ad group, for both."
   - q: "How do I calculate CTR in a spreadsheet?"
     a: "Put clicks in one cell and impressions in another, and divide them. Format the result cell as a percentage so 0.05 shows as 5%."
-draft: true
+draft: false
 ---
 
 CTR, or click-through rate, is clicks divided by impressions. Google's help page defines it as how often people who see your ad or free product listing end up clicking it.
