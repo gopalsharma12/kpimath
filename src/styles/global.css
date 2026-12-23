@@ -189,7 +189,7 @@ body{overflow-x:hidden}
 
 /* Variant B: bold colour block */
 :root{--paper:#ffffff;--surface:#f2f4ff;--ink:#0d1330;--ink-2:#4a5174;--rule:#dfe3f5;--link:#2340ff;--marker:#ffd23f;--blue:#2340ff;
- --sans:'Schibsted Grotesk Variable',ui-sans-serif,system-ui,sans-serif;--serif:'Schibsted Grotesk Variable',ui-sans-serif,system-ui,sans-serif;--radius:14px}
+ --sans:'Schibsted Grotesk Variable','Schibsted Fallback',ui-sans-serif,system-ui,sans-serif;--serif:'Schibsted Grotesk Variable','Schibsted Fallback',ui-sans-serif,system-ui,sans-serif;--radius:14px}
 body{background:#fff}
 h1,h2,h3{font-weight:800}
 .site-header{background:#fff;border-bottom:0}
@@ -438,3 +438,20 @@ main{overflow-x:clip}
 .chips a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .link-btn { min-height: 2.75rem; }
+
+/* Arial resized to match Schibsted Grotesk, so text does not jump when the web font loads. */
+@font-face{font-family:'Schibsted Fallback';font-weight:400 600;src:local('Arial'), local('Liberation Sans');size-adjust:104.9%;ascent-override:93.1%;descent-override:24.6%;line-gap-override:0%}
+@font-face{font-family:'Schibsted Fallback';font-weight:700 900;src:local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');size-adjust:103.9%;ascent-override:94.0%;descent-override:24.8%;line-gap-override:0%}
+
+/* Phones: keep the intro short on screen so the calculator starts sooner. */
+@media (max-width: 40rem) {
+  /* One header row at every phone width, so the page does not shift when the font loads. */
+  .site-header > .wrap { flex-wrap: nowrap; gap: 0.5rem; }
+  .site-header .brand { font-size: 1.15rem; gap: 0.4rem; }
+  .site-nav ul { gap: 0.75rem; }
+  .site-nav .nav-link { font-size: 0.95rem; white-space: nowrap; }
+  .crumbs { margin: 0.75rem 0 0.5rem; }
+  .page-head { padding-block: 0.25rem 1rem; }
+  .page-head h1, .post-head h1 { font-size: 2rem; }
+  .page-head .lede { font-size: 1.05rem; margin-bottom: 0.5rem; }
+}

@@ -3,7 +3,7 @@ title: "What is Google Ads and how does it work? A complete guide"
 seoTitle: "What is Google Ads and how does it work?"
 answer: "Google Ads is Google's advertising platform. You create campaigns, set a budget and a bid, and Google runs an auction each time ads can show, ranking ads on your bid, ad and landing page quality, and context. Depending on the campaign type, ads appear on Google Search, YouTube, Gmail, Maps, Discover and partner sites."
 description: "What is Google Ads? How the auction, bids and budgets work, the campaign types, and how to judge results with CTR, CPC, conversions and ROAS."
-date: 2027-01-04
+date: 2026-12-15
 category: google-ads
 tool: cpc-calculator
 tags: [google ads, ppc, paid search, bidding, campaign types]

@@ -70,6 +70,9 @@ for (const file of htmlFiles) {
   }
   if (isTool) for (const t of ['WebApplication', 'HowTo', 'FAQPage']) if (!types.has(t)) err(page, `tool page missing ${t} schema`);
   if (isPost && !types.has('Article')) err(page, 'post missing Article schema');
+  const art = ld.find((n) => n['@type'] === 'Article');
+  for (const k of ['datePublished', 'dateModified']) if (art?.[k] && new Date(art[k]) > new Date()) err(page, `${k} is in the future: ${art[k].slice(0, 10)}`);
+  if (/<!--\s*\[OWNER\]/.test(html)) err(page, 'internal [OWNER] note is visible in the page source');
   if (isPost && !html.includes('class="answer-box"')) err(page, 'post missing the answer-first summary box');
   if (isTool && !/Last updated/.test(html)) err(page, 'tool page missing visible "Last updated" date');
   if (isTool && !/id="sources-title"/.test(html)) err(page, 'tool page missing Sources section');
