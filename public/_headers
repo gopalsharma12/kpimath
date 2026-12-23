@@ -11,3 +11,6 @@
 /embed/*
   ! X-Frame-Options
   X-Robots-Tag: noindex
+  # no-transform stops Cloudflare Web Analytics from adding its script, so embeds stay free of analytics.
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
