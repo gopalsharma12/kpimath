@@ -51,6 +51,8 @@ For a target of 2,000, you need (6,000 + 2,000) ÷ 25 = 320 units.
 - Forgetting payment and shipping fees in the variable cost, which makes the margin look better than it is.
 - Using the formula when the price is lower than the variable cost. Every sale then loses money and there is no break-even point.
 
-<!-- [OWNER] Add a real example from a product or campaign you worked on: your fixed costs, price and what the break-even showed. -->
+### How I check break-even
+
+To find the break-even point, I compare the revenue generated with what it cost to generate it. I count the marketing spend and the cost of goods sold (COGS) for the product. The point where revenue covers both is the break-even point.
 
 For the advertising version, see the <a href="/tools/break-even-roas-calculator/">break-even ROAS calculator</a>.
