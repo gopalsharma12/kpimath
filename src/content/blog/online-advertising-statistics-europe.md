@@ -32,7 +32,7 @@ faq:
     a: "Contextual targeting, which uses page content or search keywords. In 2024, 76.8% of EU businesses that paid for online ads used it, against 41.6% that used behavioural targeting."
   - q: "Can I use these statistics and charts?"
     a: "Yes. Credit Eurostat as the source of the data and link to this page if you use the charts, the size comparison or the 10-year changes."
-draft: true
+draft: false
 ---
 
 These figures come from Eurostat, the EU's statistics office, which surveys businesses with 10 or more people about how they use technology. The 2024 survey is the latest with answers on paid online ads. The 10-year changes and the size comparisons below are this site's own calculations from that data.
