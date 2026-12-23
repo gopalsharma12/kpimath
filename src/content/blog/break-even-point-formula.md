@@ -53,6 +53,4 @@ For a target of 2,000, you need (6,000 + 2,000) ÷ 25 = 320 units.
 
 ### How I check break-even
 
-To find the break-even point, I compare the revenue generated with what it cost to generate it. I count the marketing spend and the cost of goods sold (COGS) for the product. The point where revenue covers both is the break-even point.
-
-For the advertising version, see the <a href="/tools/break-even-roas-calculator/">break-even ROAS calculator</a>.
+I check break-even by comparing the revenue a product or campaign generates with its total costs, which are the marketing spend and the COGS (cost of goods sold). The point where revenue covers both costs is the break-even point.
