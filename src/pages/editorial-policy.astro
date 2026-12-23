@@ -1,0 +1,31 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE, AUTHORS } from '../config';
+const a = AUTHORS.gopal;
+---
+<PageLayout title="Editorial policy" description="How kpimath.com guides and calculators are made: how AI tools are used, how facts and formulas are checked, and how errors are corrected." updated="2026-12-23">
+  <p>This page explains how the guides and calculators on {SITE.domain} are made, checked and corrected. <a href="/about/">{a.name}</a> runs the site and is responsible for everything published on it.</p>
+
+  <h2>How AI is used</h2>
+  <p>AI tools help write the first drafts of guides and page text, and help write the code behind the calculators. They do not decide what gets published. {a.name} reviews and edits each guide before it goes live, and is named as its author.</p>
+  <p>AI tools can state wrong facts with confidence, so a draft is not treated as a source. Figures and definitions have to come from a source we can link to, or from arithmetic shown on the page.</p>
+
+  <h2>How facts are checked</h2>
+  <ul>
+    <li><strong>Definitions and platform rules</strong> come from the platform's own help pages where they exist, such as Google Ads Help.</li>
+    <li><strong>Statistics and benchmarks</strong> are checked against the study or dataset they came from, which is linked on the page. We aim to say who was measured, where and when, because a benchmark for one market can mislead in another.</li>
+    <li><strong>Rules of thumb</strong> that are our own view, not a published standard, are described that way.</li>
+  </ul>
+
+  <h2>How calculators are checked</h2>
+  <p>Each calculator page shows its formula and a worked example, so you can repeat the sum by hand. The calculations are also run through automatic tests with known answers before a new version of the site goes live.</p>
+
+  <h2>Examples and experience</h2>
+  <p>Examples from real campaign work come from {a.name}'s own experience. Other worked examples use made-up numbers to show the maths. We do not invent clients, case studies, reviews or quotes.</p>
+
+  <h2>Independence</h2>
+  <p>We do not accept payment for reviews, rankings, guest posts or links. Advertisers have no say in what a guide recommends or what a calculator shows.</p>
+
+  <h2>Updates and corrections</h2>
+  <p>When a source, benchmark or platform rule changes, we update the page and show the new date. If you find a mistake, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page link and what looks wrong. We correct confirmed errors on the page itself.</p>
+</PageLayout>

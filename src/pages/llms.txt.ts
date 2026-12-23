@@ -30,6 +30,7 @@ export const GET: APIRoute = async () => {
     '',
     '## About and policies',
     `- [About](${abs('/about/')}): who runs the site and how guides are written and checked`,
+    `- [Editorial policy](${abs('/editorial-policy/')}): how AI is used, how facts are checked and how errors are corrected`,
     `- [Contact](${abs('/contact/')}): how to report an error or suggest a calculator`,
     `- [Privacy policy](${abs('/privacy-policy/')}): what data is and is not collected`,
     `- [Disclaimer](${abs('/disclaimer/')}): results are estimates, not financial advice`,

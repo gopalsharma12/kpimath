@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { SITE, AUTHORS } from '../config';
+import { ADS_ENABLED } from '../launch.mjs';
 const a = AUTHORS.gopal;
 const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: a.name, jobTitle: a.role, url: `${SITE.url}/about/`, worksFor: { '@id': `${SITE.url}/#org` }, ...(a.linkedin ? { sameAs: [a.linkedin] } : {}) };
 ---
@@ -20,10 +21,10 @@ const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: a.
   </ul>
 
   <h2>How the guides are made</h2>
-  <p>Drafts are written with the help of AI writing tools. I then edit every guide myself: I check each formula against a worked example and each statistic against its original source, which is linked in the guide. Where I have a relevant example from my own campaign work, I add it. The other worked examples use made-up numbers to show the maths. When a source or benchmark changes, the guide is updated and the update date is shown at the top.</p>
+  <p>Drafts are written with the help of AI writing tools. I then edit every guide myself: I check each formula against a worked example and each statistic against its original source, which is linked in the guide. Where I have a relevant example from my own campaign work, I add it. The other worked examples use made-up numbers to show the maths. When a source or benchmark changes, the guide is updated and the update date is shown at the top. The <a href="/editorial-policy/">editorial policy</a> has the details.</p>
 
   <h2>How the site is funded</h2>
-  <p>kpimath.com is free to use and is supported by advertising. Ads never change what a calculator outputs or what a guide recommends. The site does not take payment for reviews or rankings.</p>
+  <p>kpimath.com is free to use. {ADS_ENABLED ? 'It is supported by advertising.' : 'It shows no ads at the moment, and the plan is to support it with advertising.'} Ads never change what a calculator outputs or what a guide recommends. The site does not take payment for reviews or rankings.</p>
 
   <h2>Get in touch</h2>
   <p>Found a mistake, or want a calculator that is not here yet? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or see the <a href="/contact/">contact page</a>.</p>
