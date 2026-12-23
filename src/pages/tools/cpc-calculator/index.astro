@@ -3,18 +3,20 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { cpc } from '../../../lib/calc/cpc';
 
 const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter what you spent and the clicks you got, for the same campaign and period.',
   'Add conversions to also get your cost per acquisition (CPA) and conversion rate.',
+  'Open the extra fields to add impressions for CTR and CPM, or a target CPA to see the highest CPC you can pay.',
   'Optionally add the value of one conversion to see the highest CPA you can afford.',
 ];
 const sources = [
   { title: 'Google Ads Help: Bidding', url: 'https://support.google.com/google-ads/faq/10286469' },
   { title: 'Google Ads Help: About Target CPA bidding', url: 'https://support.google.com/google-ads/answer/6268632' },
 ];
-const sourcesNote = "Google's help pages describe CPC bidding as paying only when someone clicks, and Target CPA as setting bids to get as many conversions as possible at the average cost per conversion you set. The formulas, cost ÷ clicks and cost ÷ conversions, are standard arithmetic. The break-even CPA line (the value of a conversion) is this site's own calculation.";
+const sourcesNote = "Google's help pages describe CPC bidding as paying only when someone clicks, and Target CPA as setting bids to get as many conversions as possible at the average cost per conversion you set. The formulas, cost ÷ clicks and cost ÷ conversions, are standard arithmetic. The break-even CPA line (the value of a conversion) and the highest CPC for a target CPA are this site's own calculations.";
 
 const faq = [
   { q: 'What is CPC?', a: 'CPC is cost per click: how much each click on your ad costs on average. Google describes CPC bidding as paying only when someone clicks your ad.' },
@@ -22,7 +24,8 @@ const faq = [
   { q: 'What is CPA?', a: 'CPA is cost per acquisition or action: total cost divided by conversions. Spending 1,200 for 80 conversions gives a CPA of 15. In Google Ads, Target CPA bidding sets bids to win as many conversions as possible at the average cost you choose.' },
   { q: 'How are CPC and CPA related?', a: 'CPA equals CPC divided by the conversion rate. At a CPC of 0.60 and a 4% conversion rate, CPA is 0.60 ÷ 0.04 = 15. So a higher conversion rate lowers your CPA even if the CPC stays the same.' },
   { q: 'What is a good CPC or CPA?', a: 'It depends on what a click or a conversion is worth to you. A CPA of 15 is good if a conversion earns 100 of gross profit and bad if it earns 12. Compare CPA with margin and return on ad spend rather than with a general benchmark.' },
-  { q: 'What is the maximum CPA I can afford?', a: 'The most you can pay per conversion without losing money is the gross profit one conversion brings. Enter the value of a conversion and your margin, and this calculator shows the break-even CPA. Anything lower than that leaves profit before other costs.' },
+  { q: 'What is the maximum CPA I can afford?', a: 'The most you can pay per conversion without losing money is the gross profit one conversion brings. Enter the gross profit per conversion, and this calculator shows the break-even CPA. Anything lower than that leaves profit before other costs.' },
+  { q: 'What is the highest CPC I can afford?', a: 'Multiply the most you can pay per conversion by your conversion rate. If a conversion can cost up to 12 and 4% of clicks convert, the highest CPC is 12 × 0.04 = 0.48.' },
   { q: 'How many conversions do I need for CPA to be reliable?', a: 'Google suggests evaluating Target CPA over the last 30 days with at least 30 conversions. With fewer, one or two sales can swing CPA a lot, so read it as a rough guide.' },
 ];
 ---
@@ -31,18 +34,25 @@ const faq = [
   title="CPC Calculator and Formula: Cost per Click"
   description="Free CPC calculator and formula: divide cost by clicks for cost per click, add conversions for CPA and conversion rate, and check the CPA you can afford."
   intro="Cost per click (CPC) is what you spend divided by the clicks you get: 1,200 for 2,000 clicks is 0.60 a click. Add conversions to get your cost per acquisition (CPA), 15 in this example. Enter your own numbers below."
-  updated="2026-12-15"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['ctr-calculator', 'cpm-calculator', 'cac-calculator', 'roas-calculator', 'cost-per-lead-calculator', 'google-ads-budget-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="cost" label="Ad cost" affix="money" placeholder="1,200" example="1200" hint="What you spent on the ad or campaign." />
     <NumberField id="clicks" label="Clicks" placeholder="2,000" example="2000" hint="Clicks you paid for in the same period." />
     <NumberField id="conversions" label="Conversions" optional placeholder="80" example="80" hint="Optional. Sales, leads or other actions, for CPA and conversion rate." />
     <NumberField id="value" label="Gross profit per conversion" affix="money" optional placeholder="40" example="40" hint="Optional. What one conversion earns after product costs." />
+    <details class="more-fields">
+      <summary>Add impressions or a target cost per conversion</summary>
+      <div class="more-grid">
+        <NumberField id="impressions" label="Impressions" optional placeholder="50,000" hint="Shows CTR and cost per 1,000 impressions." />
+        <NumberField id="target" label="Target CPA" affix="money" optional placeholder="12" hint="Shows the highest CPC you can pay. Needs conversions." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -53,6 +63,31 @@ const faq = [
     <h2>Worked example</h2>
     <p>A campaign costs 1,200 and brings 2,000 clicks. CPC is 1,200 ÷ 2,000 = <strong>0.60</strong>. If 80 of those clicks convert, the conversion rate is 80 ÷ 2,000 = 4% and CPA is 1,200 ÷ 80 = <strong>15</strong>, which also equals 0.60 ÷ 0.04.</p>
     <p>If each conversion earns 40 of gross profit, a CPA of 15 leaves 25 per conversion before other costs, and the most you could pay per conversion without losing money is 40.</p>
+
+    <h2>The highest CPC you can afford</h2>
+    <p><span class="formula">highest CPC = target CPA × conversion rate</span></p>
+    <p>If this campaign needs a CPA of 12 and 4% of clicks convert, the highest CPC is 12 × 0.04 = <strong>0.48</strong>. At the current 0.60, the conversion rate would have to rise to 0.60 ÷ 12 = 5% to reach the same target.</p>
+
+    <h2>CPA by CPC and conversion rate</h2>
+    <p>Find your CPC on the left and your conversion rate along the top.</p>
+    <table>
+      <thead><tr><th scope="col">CPC</th>{[1, 2, 4, 5, 10].map((c) => <th scope="col">{c}% rate</th>)}</tr></thead>
+      <tbody>
+        {[0.25, 0.5, 1, 2, 5].map((p) => <tr><td>{p.toFixed(2)}</td>{[1, 2, 4, 5, 10].map((c) => <td>{(cpc(p * 1000, 1000, c * 10).cpa!).toFixed(2)}</td>)}</tr>)}
+      </tbody>
+    </table>
+
+    <h2>What sits behind your CPC</h2>
+    <p><span class="formula">CPC = CPM ÷ 1,000 ÷ CTR</span></p>
+    <p>If the campaign above had 50,000 impressions, CTR is 2,000 ÷ 50,000 = 4% and CPM is 1,200 ÷ 50,000 × 1,000 = 24. The same 24 CPM with a 5% CTR would give a CPC of 0.48. When you pay by impression, a better ad is a direct way to a cheaper click.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Chasing the cheapest click.</strong> A 0.30 click that converts at 1% costs 30 per conversion. A 0.60 click that converts at 4% costs 15.</li>
+      <li><strong>Averaging CPCs.</strong> Add up cost and clicks across campaigns, then divide once.</li>
+      <li><strong>Mixing up average and maximum CPC.</strong> The maximum is what you are willing to bid. The average is what you paid.</li>
+      <li><strong>Counting every click as paid.</strong> Clicks in your web analytics include other traffic, so take clicks from the ad platform.</li>
+    </ul>
 
     <h2>CPC and CPA in Google Ads</h2>
     <p>In Google Ads, CPC is what you see as Avg. CPC, which is usually below your maximum bid. Target CPA is an automated strategy that sets bids to get as many conversions as possible at the average cost you set, and Google recommends having conversion tracking in place and judging it over 30 days with at least 30 conversions. Lowering CPA comes from two places: a cheaper click, or a higher conversion rate from better ads, landing pages and keywords. Check the landing page before cutting bids.</p>
@@ -65,6 +100,7 @@ const faq = [
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
   import { cpc } from '../../../lib/calc/cpc';
+  import { maxCpc } from '../../../lib/calc/adsbudget';
 
   mountCalculator({
     fields: [
@@ -72,7 +108,10 @@ const faq = [
       { id: 'clicks', label: 'Clicks', minExclusive: 0 },
       { id: 'conversions', label: 'Conversions', optional: true, min: 0 },
       { id: 'value', label: 'Gross profit per conversion', optional: true, minExclusive: 0 },
+      { id: 'impressions', label: 'Impressions', optional: true, minExclusive: 0 },
+      { id: 'target', label: 'Target CPA', optional: true, minExclusive: 0 },
     ],
+    share: true,
     compute(v, f) {
       const cost = v.cost!, clicks = v.clicks!;
       if (v.conversions != null && v.conversions > clicks) return { message: 'Conversions cannot be higher than clicks here. Check that both numbers cover the same campaign and dates.' };
@@ -92,6 +131,18 @@ const faq = [
         } else {
           rows.push({ label: 'Cost per acquisition (CPA)', value: 'No conversions yet' });
           note = `Each click cost ${f.money(r.cpc)}, but with no conversions there is no CPA yet.`;
+        }
+      }
+      if (v.impressions != null) {
+        if (v.impressions < clicks) return { message: 'Impressions cannot be lower than clicks. Check that both cover the same campaign and dates.' };
+        rows.push({ label: 'CTR', value: `${f.num((clicks / v.impressions) * 100)}%` }, { label: 'Cost per 1,000 impressions (CPM)', value: f.money((cost / v.impressions) * 1000) });
+      }
+      if (v.target != null) {
+        if (r.conversionRatePct == null) note += ' They also set the highest CPC for your target CPA.';
+        else if (r.conversionRatePct > 0) {
+          const m = maxCpc(v.target, r.conversionRatePct);
+          rows.push({ label: `Highest CPC for a ${f.money(v.target)} CPA`, value: f.money(m) });
+          note += r.cpc > m ? ` Your CPC is above the ${f.money(m)} limit for your target CPA.` : ` Your CPC is within the ${f.money(m)} limit for your target CPA.`;
         }
       }
       return {
