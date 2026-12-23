@@ -65,7 +65,7 @@ So is quality unimportant? No. There are two different things with similar names
 | Can you see it? | Yes, in the keyword table | No |
 | Changes your rank and price? | No | Yes |
 
-The same three ideas are inside both. That is why the score is a hint about the thing that counts, like a car's warning light. Covering the light does not repair the engine.
+How that second one works is shown step by step in [the Google Ads auction](/blog/google-ads-auction/). The same three ideas are inside both. That is why the score is a hint about the thing that counts, like a car's warning light. Covering the light does not repair the engine.
 
 ### Is a 10 really half the price?
 

@@ -66,6 +66,8 @@ Here is the test I would use. Read your ad aloud, then read each keyword in the 
 
 <div class="widget" data-widget="sorter" data-a="Same group" data-b="New ad group" data-c="New campaign"><h3>Game: where does it go?</h3><p class="widget-sub">You already have a campaign for a dentist in Pune, with an ad group for "teeth whitening". Where does each new idea belong?</p><p class="game-score" aria-live="polite"></p><ol class="sort-list"><li data-answer="a" data-why="Same wish, same ad, same page.">Add the keyword "tooth whitening treatment"</li><li data-answer="b" data-why="A different treatment needs its own ad and page, but can share the budget.">Start advertising dental implants</li><li data-answer="c" data-why="Location and budget are easiest to control separately at campaign level.">Open a second clinic in Mumbai with its own budget</li><li data-answer="a" data-why="It is still whitening, and a price line in the ad answers it.">Add the keyword "teeth whitening cost"</li><li data-answer="b" data-why="The person is in pain. A whitening ad would be useless to them.">Reach people with sudden toothache</li><li data-answer="c" data-why="A fixed amount of money for a fixed purpose is a campaign decision.">Spend exactly 200 a day on implants, whatever else happens</li></ol></div>
 
+For a whole account with several products or countries, see [Google Ads account structure](/blog/google-ads-account-structure/).
+
 ## Is it better to split more or combine more?
 
 For years the popular advice was to split everything: one keyword per ad group, separate campaigns for phones, copies for each match type. Google now [recommends the opposite](https://support.google.com/google-ads/answer/14752782): themed groups, fewer campaigns, and no splitting by device.

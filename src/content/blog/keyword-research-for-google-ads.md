@@ -115,7 +115,7 @@ Be careful with short negatives. Blocking "cleaner" would also stop "sofa cleane
 | Steady tracked sales and automatic bidding | Test broad | Google can use more signals to judge each search |
 | One search that matters most | Exact | It gets priority when the search is identical |
 
-You do not need "sofa cleaning", "sofa cleaners" and "cleaning sofas" as three keywords. All match types can cover closely related variations. Adding them only makes the list longer.
+The [match types guide](/blog/google-ads-match-types/) has more examples and data. You do not need "sofa cleaning", "sofa cleaners" and "cleaning sofas" as three keywords. All match types can cover closely related variations. Adding them only makes the list longer.
 
 ## Step 6: group by the ad you would write
 
