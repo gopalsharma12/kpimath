@@ -8,17 +8,19 @@ const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter the revenue you want from paid marketing and your average order value.',
   'Enter the share of paid clicks that turn into orders, and what a click costs you.',
+  'Open the extra fields to add other costs, your profit margin, or the ad budget you already have.',
   'Optionally add the number of months to see the monthly budget. Read the budget and the ROAS it implies.',
 ];
 const sources = [
   { title: 'Google Ads Help: Bidding (CPC, CPM and CPA pricing)', url: 'https://support.google.com/google-ads/faq/10286469' },
 ];
-const sourcesNote = "This planner is the site's own arithmetic, a simple funnel worked backwards: orders = revenue goal ÷ order value, clicks = orders ÷ conversion rate, budget = clicks × cost per click. It covers paid clicks only and assumes your conversion rate and click cost hold at that volume, which they often do not. Google's help page is cited for how cost per click pricing works.";
+const sourcesNote = "This planner is the site's own arithmetic, a simple funnel worked backwards: orders = revenue goal ÷ order value, clicks = orders ÷ conversion rate, budget = clicks × cost per click. Total cost, profit and what a fixed budget brings in use the same steps. It covers paid clicks only and assumes your conversion rate and click cost hold at that volume, which they often do not. Google's help page is cited for how cost per click pricing works.";
 
 const faq = [
   { q: 'How do I work out a marketing budget from a revenue goal?', a: 'Work backwards through the funnel. Divide the revenue goal by your average order value to get the orders needed, divide that by your conversion rate to get the clicks needed, then multiply by what a click costs. With a goal of 120,000, an order value of 80, a 2.5% conversion rate and 0.60 per click, the budget is 36,000.' },
   { q: 'What percentage of revenue should I spend on marketing?', a: 'There is no standard figure that fits every business, and this page does not offer one. The planner shows the percentage your own numbers imply, here 30%, so you can check it against your margins and decide whether the plan is affordable.' },
   { q: 'Why does the budget go up so quickly for a bigger goal?', a: 'Because paid clicks usually get more expensive as you buy more of them, and the best audiences are used up first. This planner assumes today’s conversion rate and cost per click stay the same, so treat large jumps in budget with caution and test in steps.' },
+  { q: 'My budget is fixed. How much revenue can it bring in?', a: 'Run the steps forwards. Divide the budget by your cost per click to get clicks, multiply by your conversion rate to get orders, then by your order value. A budget of 24,000 at 0.60 per click, a 2.5% conversion rate and an 80 order value gives 1,000 orders and 80,000 of revenue.' },
   { q: 'What conversion rate should I use?', a: 'Use your own, from the same traffic source you plan to buy, such as paid search clicks to orders. Using a site-wide rate that includes returning customers or email traffic will understate the clicks you need.' },
   { q: 'Does the planner include organic and repeat sales?', a: 'No. It plans how much paid marketing a revenue goal needs. If part of the goal will come from repeat customers or organic traffic, enter only the revenue you want from paid marketing.' },
   { q: 'What is the ROAS shown in the result?', a: 'It is the revenue goal divided by the budget, the return on ad spend the plan needs to hit. Compare it with your break-even ROAS: if the plan’s ROAS is below break-even, the plan loses money before other costs.' },
@@ -30,19 +32,27 @@ const faq = [
   title="Marketing Budget Calculator from Revenue Goal"
   description="Free advertising budget calculator: enter a revenue goal, order value, conversion rate and cost per click to get the ad budget, clicks and ROAS needed."
   intro="To find the marketing budget a revenue goal needs, work backwards: revenue goal ÷ order value gives orders, orders ÷ conversion rate gives clicks, and clicks × cost per click gives the budget. A 120,000 goal at an 80 order value needs 1,500 orders and, at the inputs below, a 36,000 paid budget."
-  updated="2026-12-15"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['break-even-roas-calculator', 'cpc-calculator', 'roas-calculator', 'cac-calculator', 'google-ads-budget-calculator', 'break-even-point-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="goal" label="Revenue goal from paid marketing" affix="money" placeholder="120,000" example="120000" hint="The revenue you want ads to bring in over the period." />
     <NumberField id="aov" label="Average order value" affix="money" placeholder="80" example="80" hint="What a customer pays per order." />
     <NumberField id="conv" label="Conversion rate" affix="percent" placeholder="2.5" example="2.5" hint="Share of paid clicks that become orders." />
     <NumberField id="cpc" label="Cost per click" affix="money" placeholder="0.60" example="0.6" hint="What you expect to pay for one click." />
     <NumberField id="months" label="Months in the plan" optional placeholder="12" example="12" hint="Optional. Shows the budget per month." />
+    <details class="more-fields">
+      <summary>Add other costs, your margin or a fixed budget</summary>
+      <div class="more-grid">
+        <NumberField id="other" label="Other marketing costs" affix="money" optional placeholder="6,000" hint="Agency, creative and tools for the whole plan." />
+        <NumberField id="margin" label="Profit margin before ads" affix="percent" optional placeholder="40" hint="Share of the sale left after product, shipping and fees." />
+        <NumberField id="have" label="Ad budget you have" affix="money" optional placeholder="24,000" hint="For the whole plan. Shows the revenue it can bring in." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -55,6 +65,30 @@ const faq = [
     <p>A shop wants 120,000 of revenue from ads over 12 months. The average order is 80, so it needs 120,000 ÷ 80 = 1,500 orders. At a 2.5% conversion rate that takes 1,500 ÷ 0.025 = 60,000 clicks, and at 0.60 per click the budget is <strong>36,000</strong>, or 3,000 a month.</p>
     <p>That budget is 30% of the revenue goal, the plan needs a ROAS of 120,000 ÷ 36,000 = 3.33×, and each order costs 24 in ads. If the shop's break-even ROAS is above 3.33×, the plan loses money and needs a better conversion rate, a cheaper click or a higher price.</p>
 
+    <h2>Will the plan make money?</h2>
+    <p>Add the costs around the ads, then compare the total with your gross profit. Say the same shop pays 6,000 for creative and tools, and keeps 40% of each sale before ads. Gross profit is 120,000 × 0.40 = 48,000 and total marketing cost is 36,000 + 6,000 = 42,000. That leaves <strong>6,000</strong> before other costs. At a 35% margin, gross profit is 42,000 and the plan only breaks even.</p>
+
+    <h2>If your budget is fixed</h2>
+    <p><span class="formula">revenue = budget ÷ cost per click × conversion rate × order value</span></p>
+    <p>With 24,000 instead of 36,000, the shop can buy 40,000 clicks, which is 1,000 orders and <strong>80,000</strong> of revenue. Either the goal comes down or the conversion rate, click cost or order value has to improve.</p>
+
+    <h2>Budget as a share of revenue</h2>
+    <p>The share of revenue you spend on ads is 1 ÷ ROAS. This table shows what each return means for a goal of 100,000.</p>
+    <table>
+      <thead><tr><th scope="col">ROAS you can reach</th><th scope="col">Ad budget</th><th scope="col">Share of revenue</th></tr></thead>
+      <tbody>
+        {[2, 3, 4, 5, 8, 10].map((r) => <tr><td>{r}×</td><td>{Math.round(100000 / r).toLocaleString('en-US')}</td><td>{Number((100 / r).toFixed(1))}%</td></tr>)}
+      </tbody>
+    </table>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Starting from a percentage.</strong> A fixed share of revenue ignores what clicks cost and how well your site converts. Work from the goal first, then check the percentage.</li>
+      <li><strong>Leaving out other costs.</strong> Agency fees, creative and tools can turn a profitable plan into a loss.</li>
+      <li><strong>Splitting the year into equal months.</strong> If your sales are seasonal, move budget towards the months when people buy.</li>
+      <li><strong>Planning on your best month.</strong> Use a three-month average for conversion rate and click cost.</li>
+    </ul>
+
     <h2>Using it with Google Ads</h2>
     <p>Take the cost per click and conversion rate from your own campaigns, for the same match types and locations you plan to scale, rather than from account averages. Google Ads Keyword Planner shows estimated bid ranges for new keywords, which can stand in for the click cost on a new account. Then check the plan's ROAS against your <ToolRef slug="break-even-roas-calculator" text="break-even ROAS" /> and compare the cost per order with your <ToolRef slug="cac-calculator" text="customer acquisition cost" />. You can test the click and order costs in the <ToolRef slug="cpc-calculator" text="CPC and CPA calculator" />.</p>
   </div>
@@ -62,7 +96,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { planBudget } from '../../../lib/calc/budget';
+  import { planBudget, fromAdBudget } from '../../../lib/calc/budget';
 
   mountCalculator({
     fields: [
@@ -71,7 +105,11 @@ const faq = [
       { id: 'conv', label: 'Conversion rate', minExclusive: 0, max: 100 },
       { id: 'cpc', label: 'Cost per click', minExclusive: 0 },
       { id: 'months', label: 'Months in the plan', optional: true, minExclusive: 0 },
+      { id: 'other', label: 'Other marketing costs', optional: true, min: 0 },
+      { id: 'margin', label: 'Profit margin before ads', optional: true, minExclusive: 0, max: 100 },
+      { id: 'have', label: 'Ad budget you have', optional: true, minExclusive: 0 },
     ],
+    share: true,
     compute(v, f) {
       const r = planBudget({ revenueGoal: v.goal!, aov: v.aov!, convPct: v.conv!, cpc: v.cpc!, months: v.months });
       const rows = [
@@ -82,11 +120,24 @@ const faq = [
         { label: 'Ad cost per order', value: f.money(r.cpa) },
       ];
       if (r.perMonth != null) rows.unshift({ label: 'Budget per month', value: f.money(r.perMonth) });
+      let extra = '';
+      const total = r.budget + (v.other ?? 0);
+      if (v.other != null) rows.push({ label: 'Total with other costs', value: f.money(total) });
+      if (v.margin != null) {
+        const profit = v.goal! * (v.margin / 100) - total;
+        rows.push({ label: profit >= 0 ? 'Profit after marketing' : 'Loss after marketing', value: f.money(Math.abs(profit)) });
+        extra += profit >= 0 ? ` At a ${f.num(v.margin, 2, false)}% margin the plan leaves ${f.money(profit)} before other business costs.` : ` At a ${f.num(v.margin, 2, false)}% margin the plan loses ${f.money(-profit)}.`;
+      }
+      if (v.have != null) {
+        const b = fromAdBudget(v.have, v.aov!, v.conv!, v.cpc!);
+        rows.push({ label: `Revenue from ${f.money(v.have)} of ads`, value: f.money(b.revenue) });
+        extra += v.have >= r.budget ? ` Your ${f.money(v.have)} covers the plan.` : ` Your ${f.money(v.have)} is ${f.money(r.budget - v.have)} short, and would bring in about ${f.money(b.revenue)}.`;
+      }
       return {
         label: 'Paid marketing budget needed',
         headline: f.money(r.budget),
         rows,
-        note: `To bring in ${f.money(v.goal!)} you need about ${f.num(r.orders, 0)} orders from ${f.num(r.clicks, 0)} clicks. The plan only works if its ${f.num(r.roas)}× ROAS is above your break-even ROAS, and it assumes your conversion rate and click cost hold as you scale.`,
+        note: `To bring in ${f.money(v.goal!)} you need about ${f.num(r.orders, 0)} orders from ${f.num(r.clicks, 0)} clicks. The plan only works if its ${f.num(r.roas)}× ROAS is above your break-even ROAS, and it assumes your conversion rate and click cost hold as you scale.${extra}`,
         copy: `Paid budget ${f.money(r.budget)} for a ${f.money(v.goal!)} revenue goal (${f.num(r.orders, 0)} orders, ${f.num(r.clicks, 0)} clicks, ROAS ${f.num(r.roas)}×). Calculated at kpimath.com`,
       };
     },

@@ -3,17 +3,20 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { profitAfterAds } from '../../../lib/calc/roas';
 
 const steps = [
     'Choose your currency. It only changes how numbers are shown; nothing is converted.',
     'Enter the revenue your ads produced and the amount you spent on them in the same period.',
     'Optionally add a target ROAS to see the revenue you needed and the gap.',
+    'Open the extra fields to add your profit margin, or last period\'s numbers to see what your extra spend returned.',
     'Read the result and the plain-English line under it, then copy it if you need it for a report.',
   ];
 const sources = [
     { title: 'Google Ads Help: About Target ROAS bidding', url: 'https://support.google.com/google-ads/answer/6268637' },
+    { title: 'Google Ads Help: Optimize for marginal ROI instead of average ROI', url: 'https://support.google.com/google-ads/answer/12850633' },
   ];
-const sourcesNote = "ROAS as conversion value divided by ad spend follows Google's own help page. The target comparison (revenue needed, the gap and the highest spend that reaches the target) is this site's own arithmetic on that formula.";
+const sourcesNote = "ROAS as conversion value divided by ad spend follows Google's own help page. The target comparison (revenue needed, the gap and the highest spend that reaches the target) is this site's own arithmetic on that formula, and so are the profit after ads and the return on extra spend. Google's page on marginal ROI explains why the return on the next unit of spend matters more than the average.";
 
 const faq = [
   { q: 'What does ROAS mean?', a: 'ROAS stands for return on ad spend. It is the revenue your ads brought in divided by what you spent on those ads. A ROAS of 4× means 4 in revenue for every 1 spent.' },
@@ -22,6 +25,7 @@ const faq = [
   { q: 'What is the difference between ROAS and ROI?', a: 'ROAS compares revenue to ad spend and ignores what the product cost you. ROI compares profit to cost. A 4× ROAS on a product with a 25% margin earns 1.00 of gross profit per 1.00 of ad spend, which is exactly break-even once the ad cost is paid, so ROI is 0%.' },
   { q: 'Which revenue should I use?', a: 'Use revenue that your ads brought in, in the same period as the spend. Ad platforms report revenue using their own attribution rules, so their ROAS often differs from your store or analytics data. Pick one source and use it consistently when you compare periods.' },
   { q: 'Can ROAS be lower than 1?', a: 'Yes. A ROAS below 1× means the ads brought in less revenue than they cost. It is not always a failure: if customers come back and buy again, the first sale can be worth less than the ad cost. Check it against customer lifetime value before cutting the campaign.' },
+  { q: 'What is marginal ROAS?', a: 'Marginal ROAS is the extra revenue you got for each extra unit of ad spend. If spend rose from 2,000 to 3,100 and revenue rose from 9,200 to 12,400, it is 3,200 ÷ 1,100 = 2.91×, well below the 4.00× average. It tells you whether the last increase was worth it.' },
   { q: 'What is the target ROAS field for?', a: 'Enter the ROAS you need or want. The calculator then shows how much revenue your spend must bring in to reach it, the gap against your actual revenue, and the highest spend that still reaches the target at your current revenue.' },
 ];
 ---
@@ -30,17 +34,25 @@ const faq = [
   title="ROAS Calculator and Formula"
   description="Free ROAS calculator and formula: enter ad revenue and ad spend to get return on ad spend, compare it with a target, and see the spend that reaches it."
   intro="ROAS (return on ad spend) is the revenue your ads earn divided by what you spent on them, so 12,400 of revenue from 3,100 of spend is 4.0×. Enter your own figures below to get yours, and add a target to see how far off it is."
-  updated="2026-12-15"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['cac-calculator', 'customer-lifetime-value-calculator', 'break-even-roas-calculator', 'cpm-calculator', 'acos-to-roas-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="revenue" label="Ad revenue" affix="money" placeholder="12,400" example="12400" hint="Revenue your ads brought in for the period." />
     <NumberField id="spend" label="Ad spend" affix="money" placeholder="3,100" example="3100" hint="What you spent on those ads in the same period." />
     <NumberField id="target" label="Target ROAS" affix="times" optional placeholder="3" example="3" hint="Optional. For example, 3 for a 3× target." />
+    <details class="more-fields">
+      <summary>Add your margin or last period</summary>
+      <div class="more-grid">
+        <NumberField id="margin" label="Profit margin before ads" affix="percent" optional placeholder="40" hint="Share of the sale left after product, shipping and fees." />
+        <NumberField id="prevRevenue" label="Ad revenue last period" affix="money" optional placeholder="9,200" hint="To see the return on your extra spend." />
+        <NumberField id="prevSpend" label="Ad spend last period" affix="money" optional placeholder="2,000" hint="Same length of time as this period." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -52,6 +64,29 @@ const faq = [
     <p>A shop spends 3,100 on ads in a month and the ads bring in 12,400 of sales. ROAS is 12,400 ÷ 3,100 = <strong>4.0×</strong>. Every 1.00 spent returned 4.00 in revenue.</p>
     <p>If the shop wanted a 5× ROAS, it would have needed 3,100 × 5 = 15,500 in revenue, a shortfall of 3,100. At the same revenue, spend would have had to be 12,400 ÷ 5 = 2,480 or less.</p>
 
+    <h2>What ROAS means for profit</h2>
+    <p>This table shows what is left from every 100 of ad spend, after product costs and the ads themselves. Find your ROAS on the left and your margin before ads along the top.</p>
+    <table>
+      <thead><tr><th scope="col">ROAS</th>{[20, 30, 40, 50, 70].map((m) => <th scope="col">{m}% margin</th>)}</tr></thead>
+      <tbody>
+        {[1, 2, 3, 4, 5, 8].map((r) => <tr><td>{r}×</td>{[20, 30, 40, 50, 70].map((m) => <td>{String(Math.round(profitAfterAds(r * 100, 100, m))).replace('-', '−')}</td>)}</tr>)}
+      </tbody>
+    </table>
+    <p>The same 3× ROAS loses 40 at a 20% margin and makes 50 at a 50% margin. That is why a ROAS target copied from another business can mislead you.</p>
+
+    <h2>Is more ad spend still paying off?</h2>
+    <p><span class="formula">marginal ROAS = change in revenue ÷ change in ad spend</span></p>
+    <p>Say the shop above spent 2,000 the month before and earned 9,200, a 4.60× ROAS. This month it spent 1,100 more and earned 3,200 more. The extra spend returned 3,200 ÷ 1,100 = <strong>2.91×</strong>, although the average still reads 4.00×. With a 40% margin, break-even is 2.50×, so the increase made a small profit. With a 30% margin, break-even is 3.33× and the increase lost money.</p>
+    <p>Prices, season and stock also change revenue from month to month, so compare similar periods.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Averaging ROAS across campaigns.</strong> Add up all revenue and all spend first, then divide once.</li>
+      <li><strong>Leaving out part of the cost.</strong> Agency fees and creative costs are not in the ad platform's figure. Include them if you want to know what the whole effort returned.</li>
+      <li><strong>Counting refunded orders.</strong> The ad platform may still count a sale after a refund, so check against your store.</li>
+      <li><strong>Judging too early.</strong> If customers take two weeks to buy, last week's spend will look worse than it is.</li>
+    </ul>
+
     <h2>What ROAS does not tell you</h2>
     <p>ROAS measures revenue, not profit. Two campaigns with the same ROAS can differ a lot in profit if their products have different margins. To see where ads stop paying for themselves, work out your <ToolRef slug="break-even-roas-calculator" text="break-even ROAS" />. To judge whether a customer is worth the ad cost over time, compare your <ToolRef slug="cac-calculator" text="customer acquisition cost" /> with their <ToolRef slug="customer-lifetime-value-calculator" text="lifetime value" />.</p>
   </div>
@@ -59,14 +94,18 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { roas, targetCheck } from '../../../lib/calc/roas';
+  import { roas, targetCheck, profitAfterAds, marginalRoas } from '../../../lib/calc/roas';
 
   mountCalculator({
     fields: [
       { id: 'revenue', label: 'Ad revenue', min: 0 },
       { id: 'spend', label: 'Ad spend', minExclusive: 0 },
       { id: 'target', label: 'Target ROAS', optional: true, minExclusive: 0 },
+      { id: 'margin', label: 'Profit margin before ads', optional: true, minExclusive: 0, max: 100 },
+      { id: 'prevRevenue', label: 'Ad revenue last period', optional: true, min: 0 },
+      { id: 'prevSpend', label: 'Ad spend last period', optional: true, minExclusive: 0 },
     ],
+    share: true,
     compute(v, f) {
       const revenue = v.revenue!, spend = v.spend!, target = v.target;
       const r = roas(revenue, spend);
@@ -88,6 +127,24 @@ const faq = [
           : `${lowLead}Your ROAS of ${f.num(r)}× is below your ${f.num(target, 2, false)}× target. At this revenue you would need to spend ${f.money(t.maxSpend)} or less, or earn ${f.money(t.revenueNeeded)} at this spend, to reach it.`;
       } else {
         note = `${lowLead}Every ${f.money(1)} of ad spend brought back ${f.money(r)} in revenue. ROAS counts revenue, not profit, so whether this pays off depends on your margins.`;
+      }
+      if (v.margin != null) {
+        const profit = profitAfterAds(revenue, spend, v.margin);
+        rows.push(
+          { label: 'Break-even ROAS', value: `${f.num(100 / v.margin)}×` },
+          { label: profit >= 0 ? 'Profit after ad cost' : 'Loss after ad cost', value: f.money(Math.abs(profit)) },
+        );
+        note += profit >= 0 ? ` At a ${f.num(v.margin, 2, false)}% margin the ads leave ${f.money(profit)} before other costs.` : ` At a ${f.num(v.margin, 2, false)}% margin the ads lose ${f.money(-profit)}.`;
+      }
+      if (v.prevRevenue != null && v.prevSpend != null) {
+        rows.push({ label: 'ROAS last period', value: `${f.num(roas(v.prevRevenue, v.prevSpend))}×` });
+        const m = marginalRoas(revenue, spend, v.prevRevenue, v.prevSpend);
+        if (m != null && spend > v.prevSpend) {
+          rows.push({ label: 'ROAS on the extra spend', value: `${f.num(m)}×` });
+          note += ` You spent ${f.money(spend - v.prevSpend)} more than last period, and that extra spend returned ${f.num(m)}×.`;
+        } else if (m != null) {
+          note += ` You spent ${f.money(v.prevSpend - spend)} less than last period and revenue ${revenue >= v.prevRevenue ? 'rose' : 'fell'} by ${f.money(Math.abs(revenue - v.prevRevenue))}.`;
+        }
       }
       return {
         label: 'Return on ad spend',

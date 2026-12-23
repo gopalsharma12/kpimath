@@ -32,3 +32,9 @@ export function planBudget({ revenueGoal, aov, convPct, cpc, months }: BudgetInp
     perMonth: months ? budget / months : null,
   };
 }
+
+/** What a fixed ad budget can bring in at the same conversion rate, click cost and order value. */
+export function fromAdBudget(budget: number, aov: number, convPct: number, cpc: number): { orders: number; revenue: number } {
+  const orders = (budget / cpc) * (convPct / 100);
+  return { orders, revenue: orders * aov };
+}

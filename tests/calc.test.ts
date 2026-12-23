@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { roas, targetCheck } from '../src/lib/calc/roas.ts';
+import { roas, targetCheck, profitAfterAds, marginalRoas } from '../src/lib/calc/roas.ts';
 import { cac } from '../src/lib/calc/cac.ts';
 import { clv } from '../src/lib/calc/clv.ts';
-import { ctr, ctrTarget } from '../src/lib/calc/ctr.ts';
+import { ctr, ctrTarget, ctrRange } from '../src/lib/calc/ctr.ts';
 import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
 import { normCdf, normInv } from '../src/lib/calc/stats.ts';
 import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
 import { breakEven, profitAtRoas } from '../src/lib/calc/breakeven.ts';
 import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
-import { planBudget } from '../src/lib/calc/budget.ts';
+import { planBudget, fromAdBudget } from '../src/lib/calc/budget.ts';
 import { emailRoi } from '../src/lib/calc/email.ts';
 import { funnel } from '../src/lib/calc/funnel.ts';
 import { payback } from '../src/lib/calc/payback.ts';
@@ -394,4 +394,31 @@ test('TACOS, fixed budget, highest CPC and highest CPL: hand-calculated cases', 
   close(b.daily, 2000 / 30.4);
   close(maxCpc(40, 3), 1.2);
   close(maxCpl(150, 10), 15);
+});
+
+test('ROAS extras: profit after ads and return on extra spend', () => {
+  close(profitAfterAds(12400, 3100, 40), 1860); // 4,960 - 3,100
+  close(profitAfterAds(300, 100, 20), -40);
+  close(marginalRoas(12400, 3100, 9200, 2000)!, 3200 / 1100);
+  assert.equal(marginalRoas(12400, 3100, 9200, 3100), null);
+});
+
+test('CTR range: 95% Wilson interval', () => {
+  const at = (c: number, n: number) => { const r = ctrRange(c, n); return [r.low.toFixed(2), r.high.toFixed(2)]; };
+  assert.deepEqual(at(5, 100), ['2.15', '11.18']);
+  assert.deepEqual(at(50, 1000), ['3.81', '6.53']);
+  assert.equal(ctrRange(0, 100).low, 0);
+  close(ctrRange(100, 100).high, 100);
+});
+
+test('Two ads: 6.4% vs 7.2% is significant at 10,000 impressions, not at 500', () => {
+  const run = (n: number, a: number, b: number) => abTest({ visitorsA: n, conversionsA: a, visitorsB: n, conversionsB: b, confidencePct: 95 }).significant;
+  assert.equal(run(10000, 640, 720), true);
+  assert.equal(run(500, 32, 36), false);
+});
+
+test('Marketing budget: what a fixed budget brings in', () => {
+  const r = fromAdBudget(24000, 80, 2.5, 0.6); // 40,000 clicks, 1,000 orders
+  close(r.orders, 1000, 1e-6);
+  close(r.revenue, 80000, 1e-6);
 });
