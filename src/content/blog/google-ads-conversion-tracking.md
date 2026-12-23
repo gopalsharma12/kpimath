@@ -98,6 +98,8 @@ Before step 5, open that address yourself without ordering anything. If the page
 | **Click window** | 30 days, unless people decide slowly | Often longer, up to 90 |
 | **Attribution** | Data-driven | Data-driven |
 
+What else differs between the two is in [lead generation vs ecommerce](/blog/google-ads-lead-generation-vs-ecommerce/).
+
 **Count** decides what happens when one click leads to two actions. Two orders are worth more than one. Two copies of the same form are not.
 
 **Value** for a lead takes one line of maths:

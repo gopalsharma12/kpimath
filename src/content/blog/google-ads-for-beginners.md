@@ -63,7 +63,7 @@ Now look up your main keywords in Google's Keyword Planner, which shows a range 
 
 Google's sign-up will try to walk you straight into an ad. You do not have to follow. [Google's own guide](https://support.google.com/google-ads/answer/6366720) recommends creating the account first and says you can skip the suggestions to create a campaign.
 
-Take care with two boxes, because they affect everything after: **time zone** and **currency**. Your reports and billing follow the time zone, so match it to where your business is. Check both twice. Getting them right now is far easier than moving to a new account later.
+Take care with two boxes, because they affect everything after: **time zone** and **currency**. Your reports and billing follow the time zone, so match it to where your business is. Check both twice. Getting them right now is far easier than moving to a new account later. In India, tax and payment work differently: see [Google Ads in India](/blog/google-ads-india/).
 
 You may see a temporary hold on your card, or be asked for a small prepayment. Google says the prepayment goes towards your ads and can be refunded.
 

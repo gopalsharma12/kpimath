@@ -153,3 +153,5 @@ It is useful when only some of your pages deserve money. Google's page describes
 ## Your next ten minutes
 
 Open every Search campaign, go to Settings and find AI Max. Write down whether each of the three parts is on. If you find one that nobody chose, now you can choose.
+
+Hotels need AI Max for a different reason: their price ads are moving into it. That is explained in [Google hotel ads](/blog/google-hotel-ads/).
