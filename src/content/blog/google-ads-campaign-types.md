@@ -166,7 +166,7 @@ Uses video and image assets to reach people across YouTube including Shorts, Dis
 
 Two campaigns each spend 1,000 in a month for the same product, with a sale worth 80.
 
-| | Search | Display |
+| Compare | Search | Display |
 | --- | --- | --- |
 | Clicks | 500 | 2,000 |
 | Cost per click | 2.00 | 0.50 |

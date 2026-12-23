@@ -7,7 +7,7 @@ import ToolRef from '../../../components/tools/ToolRef.astro';
 const steps = [
   'Add up the engagements on a post or over a period: likes, comments, shares and saves.',
   'Enter your follower count at the time of the post.',
-  'Optionally enter reach and impressions from your platform analytics to get those versions of the rate too.',
+  'Optionally enter reach and views from your platform analytics to get those versions of the rate too.',
   'Compare the rate with your own past posts rather than with other accounts.',
 ];
 const sources = [
@@ -21,26 +21,26 @@ const faq = [
   { q: 'What counts as an engagement?', a: 'Usually likes, comments, shares and saves. Some platforms also count clicks or video views. Count the same actions each time, and note which ones you used when you report the rate.' },
   { q: 'What is a good engagement rate?', a: 'It varies by platform, industry and account size, and large accounts usually have lower rates. Compare your rate with your own recent posts and with a few similar accounts instead of one universal number.' },
   { q: 'Why does a large following lower the rate?', a: 'Not all followers see each post, so as the follower count grows, the same number of engagements spreads over a bigger base. This is why many people prefer the reach-based rate.' },
-  { q: 'How do I calculate engagement rate on Instagram?', a: "Add up the likes, comments, saves and shares on a post, divide by your followers (or by the post's reach), then multiply by 100. Enter those numbers above to get both versions." },
+  { q: 'Is there a version for Instagram, TikTok or YouTube?', a: 'Yes. The Instagram, TikTok and YouTube calculators on this site have a box for each action and show 2026 benchmarks for that platform. Use this page for any other network, or when you already have one engagement total.' },
 ];
 ---
 <ToolLayout
   slug="engagement-rate-calculator"
-  title="Engagement Rate Calculator for Instagram"
-  description="Free engagement rate calculator and formula for Instagram and other social media: divide engagements by followers, reach or impressions."
-  intro="Engagement rate, on Instagram or any other social network, is engagements ÷ followers × 100. If a post gets 450 likes, comments, shares and saves with 12,000 followers, the rate is 3.75%. Add reach or impressions to see the other versions. Enter your numbers below."
-  updated="2026-12-15"
+  title="Engagement Rate Calculator: Social Media Posts"
+  description="Free engagement rate calculator and formula for any social network: divide engagements by followers, reach or views. See which version to use."
+  intro="Engagement rate, on any social network, is engagements ÷ followers × 100. If a post gets 450 likes, comments, shares and saves with 12,000 followers, the rate is 3.75%. Add reach or views to see the other versions. Enter your numbers below."
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
-  relatedTools={['ctr-calculator', 'conversion-rate-calculator', 'cpm-calculator', 'marketing-roi-calculator', 'instagram-engagement-rate-calculator', 'tiktok-engagement-rate-calculator', 'youtube-engagement-rate-calculator']}
+  relatedTools={['instagram-engagement-rate-calculator', 'tiktok-engagement-rate-calculator', 'youtube-engagement-rate-calculator', 'ctr-calculator', 'cpm-calculator']}
 >
-  <Calculator>
+  <Calculator money={false}>
     <NumberField id="eng" label="Total engagements" placeholder="450" example="450" hint="Likes, comments, shares and saves." />
     <NumberField id="followers" label="Followers" placeholder="12,000" example="12000" hint="Your follower count at the time." />
-    <NumberField id="reach" label="Reach" optional placeholder="9,000" example="9000" hint="Optional. Unique people who saw it." />
-    <NumberField id="imp" label="Impressions" optional placeholder="15,000" example="15000" hint="Optional. Total views, including repeats." />
+    <NumberField id="reach" label="Reach" optional placeholder="9,000" example="9000" hint="Unique people who saw it." />
+    <NumberField id="imp" label="Views or impressions" optional placeholder="15,000" example="15000" hint="Every time it was seen, including repeats." />
   </Calculator>
 
   <div slot="explainer">
@@ -54,6 +54,13 @@ const faq = [
 
     <h2>Which rate to use</h2>
     <p>Use engagement by followers for a quick, comparable number. Use engagement by reach to judge a single post, since it ignores followers who never saw it. Track one rate over time instead of switching between them.</p>
+
+    <h2>Calculators for each platform</h2>
+    <ul>
+      <li><ToolRef slug="instagram-engagement-rate-calculator" text="Instagram engagement rate calculator" />: by followers, reach and views, with an average per post.</li>
+      <li><ToolRef slug="tiktok-engagement-rate-calculator" text="TikTok engagement rate calculator" />: by views, the usual base for short video.</li>
+      <li><ToolRef slug="youtube-engagement-rate-calculator" text="YouTube engagement rate calculator" />: likes and comments by views or subscribers.</li>
+    </ul>
 
     <h2>Reading the result</h2>
     <p>Engagement is about attention, not results. To connect it to clicks, use the <ToolRef slug="ctr-calculator" text="CTR calculator" />, and to price attention, the <ToolRef slug="cpm-calculator" text="CPM calculator" />. For the step to sales, see the <ToolRef slug="conversion-rate-calculator" text="conversion rate calculator" />.</p>
@@ -69,18 +76,18 @@ const faq = [
       { id: 'eng', label: 'Total engagements', min: 0 },
       { id: 'followers', label: 'Followers', minExclusive: 0 },
       { id: 'reach', label: 'Reach', optional: true, minExclusive: 0 },
-      { id: 'imp', label: 'Impressions', optional: true, minExclusive: 0 },
+      { id: 'imp', label: 'Views or impressions', optional: true, minExclusive: 0 },
     ],
     compute(v, f) {
       const r = engagement(v.eng!, v.followers!, v.reach, v.imp);
       const rows: { label: string; value: string }[] = [];
       if (r.byReachPct != null) rows.push({ label: 'Engagement rate by reach', value: `${f.num(r.byReachPct)}%` });
-      if (r.byImpressionsPct != null) rows.push({ label: 'Engagement rate by impressions', value: `${f.num(r.byImpressionsPct)}%` });
+      if (r.byImpressionsPct != null) rows.push({ label: 'Engagement rate by views', value: `${f.num(r.byImpressionsPct)}%` });
       return {
         label: 'Engagement rate by followers',
         headline: `${f.num(r.byFollowersPct)}%`,
         rows,
-        note: `${f.num(v.eng!, 0)} engagements on ${f.num(v.followers!, 0)} followers. Add reach or impressions to see the other versions of the rate.`,
+        note: `${f.num(v.eng!, 0)} engagements on ${f.num(v.followers!, 0)} followers.${v.reach == null && v.imp == null ? ' Add reach or views to see the other versions of the rate.' : ''}`,
         copy: `Engagement rate ${f.num(r.byFollowersPct)}% (${f.num(v.eng!, 0)} engagements ÷ ${f.num(v.followers!, 0)} followers). Calculated at kpimath.com`,
       };
     },

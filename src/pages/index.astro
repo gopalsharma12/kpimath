@@ -5,6 +5,7 @@ import GuideCards from '../components/GuideCards.astro';
 import { SITE, CATEGORIES } from '../config';
 import { liveTools } from '../data/tools';
 import { getPosts } from '../lib/posts';
+const total = liveTools().length;
 const tools = liveTools().slice(0, 8);
 const all = await getPosts();
 const posts = all.slice(0, 4);
@@ -16,25 +17,26 @@ const usedCats = Object.entries(CATEGORIES).filter(([id]) => all.some((p) => p.d
       <div>
         <h1>The math behind your marketing numbers</h1>
         <p class="lede">Free calculators for ROAS, CAC, lifetime value, CPM and A/B tests. Each one shows the formula, a worked example and what a good result looks like. They run in your browser, in your currency.</p>
+        <p class="hero-cta"><a class="cta-main" href="/tools/">Browse all {total} calculators</a><a class="cta-alt" href="/blog/">Read the guides</a></p>
       </div>
       <figure class="sum" aria-label="Three worked examples of marketing formulas">
-        <div class="sum-row">
+        <a class="sum-row" href="/tools/roas-calculator/">
           <span class="sum-name">Return on ad spend</span>
           <span class="sum-eq">12,400 revenue ÷ 3,100 spend = <b>4.0×</b></span>
-        </div>
-        <div class="sum-row">
+        </a>
+        <a class="sum-row" href="/tools/cac-calculator/">
           <span class="sum-name">Customer acquisition cost</span>
           <span class="sum-eq">18,000 spend ÷ 240 customers = <b>75</b></span>
-        </div>
-        <div class="sum-row">
+        </a>
+        <a class="sum-row" href="/tools/customer-lifetime-value-calculator/">
           <span class="sum-name">Lifetime value to CAC</span>
           <span class="sum-eq">270 lifetime value ÷ 75 CAC = <b>3.6 : 1</b></span>
-        </div>
+        </a>
       </figure>
     </section>
 
     <section class="section" aria-labelledby="tools-title">
-      <div class="section-head"><h2 id="tools-title">Calculators</h2>{tools.length > 0 && <a href="/tools/">All tools</a>}</div>
+      <div class="section-head"><h2 id="tools-title">Calculators</h2>{tools.length > 0 && <a href="/tools/">All {total} calculators</a>}</div>
       {tools.length > 0
         ? <ToolCards tools={tools} />
         : <p class="empty">The first calculators, for ROAS, CAC and customer lifetime value, are being built and tested now.</p>}

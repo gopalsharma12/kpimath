@@ -49,14 +49,15 @@ export function initAnalytics(id: string) {
   load(); // advanced mode: loads with storage denied until the visitor accepts
 
   const banner = document.getElementById('consent-banner');
-  const show = () => { if (banner) { banner.hidden = false; (banner.querySelector('[data-consent="granted"]') as HTMLElement | null)?.focus(); } };
+  // Move focus only when the visitor opened the banner; on arrival it must not pull keyboard users away from the page.
+  const show = (focus: boolean) => { if (banner) { banner.hidden = false; if (focus) (banner.querySelector('[data-consent="granted"]') as HTMLElement | null)?.focus(); } };
   const hide = () => { if (banner) banner.hidden = true; };
   banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
     b.addEventListener('click', () => { apply(b.dataset.consent as Choice); hide(); }),
   );
-  document.querySelectorAll('[data-open-consent]').forEach((b) => b.addEventListener('click', show));
+  document.querySelectorAll('[data-open-consent]').forEach((b) => b.addEventListener('click', () => show(true)));
 
   const saved = read();
   if (saved === 'granted') w.gtag('consent', 'update', { analytics_storage: 'granted' });
-  else if (saved === null) show();
+  else if (saved === null) show(false);
 }

@@ -99,6 +99,7 @@ for (const file of htmlFiles) {
   else if ((isTool || isPost) && og.endsWith('/og-image.png')) warn(page, 'uses the default share image (run `npm run og`)');
 
   // Images and links
+  for (const m of html.matchAll(/<img(?![^>]*\bwidth=)[^>]*src="\/images\/[^>]*>/g)) err(page, `image without width and height: ${m[0].slice(0, 80)}`);
   for (const m of html.matchAll(/<img(?![^>]*\balt=)[^>]*>/g)) err(page, `image without alt text: ${m[0].slice(0, 80)}`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     const href = m[1];
@@ -112,7 +113,7 @@ for (const file of htmlFiles) {
 }
 
 // Site-level files
-for (const f of ['robots.txt', 'llms.txt', 'rss.xml', 'favicon.svg']) if (!existsSync(join(DIST, f))) err('site', `missing /${f}`);
+for (const f of ['robots.txt', 'llms.txt', 'rss.xml', 'favicon.svg', 'favicon.ico', 'favicon-96.png', 'logo.png']) if (!existsSync(join(DIST, f))) err('site', `missing /${f}`);
 if (launched && !existsSync(join(DIST, 'sitemap-0.xml'))) err('site', 'missing sitemap-0.xml');
 if (existsSync(join(DIST, 'llms.txt')) && launched) {
   const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');

@@ -8,6 +8,8 @@ interface Props { posts: Post[]; variant?: 'a' | 'b' | 'c'; all?: Post[]; active
 const { posts, variant = 'a', all = posts, active = null, featured = true } = Astro.props;
 const counts = new Map<string, number>();
 for (const p of all) counts.set(p.data.category, (counts.get(p.data.category) ?? 0) + 1);
+// Category pages have no featured h2 above the cards, so the card titles move up a level.
+const H = featured ? 'h3' : 'h2';
 const lead = featured ? posts[0] : undefined;
 const side = featured && variant === 'c' ? posts.slice(1, 3) : [];
 const rest = featured ? posts.slice(1 + side.length) : posts;
@@ -66,7 +68,7 @@ const toolOf = (p: Post) => { const t = p.data.tool ? getTool(p.data.tool) : und
         <li>
           <a class="gh-card" href={postUrl(p)}>
             <span class="gh-tag" data-category={p.data.category}>{CATEGORIES[p.data.category].name}</span>
-            <h3>{p.data.title}</h3>
+            <H>{p.data.title}</H>
             <p class="gh-snippet">{p.data.answer}</p>
             <span class="gh-foot">
               <span>{readingMinutes(p.body)} min read</span>

@@ -127,7 +127,9 @@ const faq = [
   const input = (id: string) => $<HTMLInputElement>(id);
   const panel = $('result'), empty = $('result-empty'), body = $('result-body'), out = $('utm-out'), warn = $('utm-warn');
   const copyBtn = $<HTMLButtonElement>('copy-result');
-  let copyText = '', timer: number | undefined;
+  let copyText = '', timer: number | undefined, used = false;
+  const idleLabel = () => (copyText.includes('\n') ? 'Copy all links' : 'Copy link');
+  const track = (name: string) => (window as unknown as { kpiTrack?: (n: string, p?: Record<string, unknown>) => void }).kpiTrack?.(name, { tool: 'utm-builder' });
 
   function showEmpty(msg: string) {
     panel.dataset.state = 'empty';
@@ -168,19 +170,19 @@ const faq = [
     empty.hidden = true;
     body.hidden = false;
     copyText = links.join('\n');
-    copyBtn.textContent = links.length > 1 ? 'Copy all links' : 'Copy link';
+    copyBtn.textContent = idleLabel();
+    if (!used) { used = true; track('calculator_use'); }
   }
 
   $('utm-form').addEventListener('input', update);
   $('utm-form').addEventListener('submit', (e) => { e.preventDefault(); update(); });
-  $('use-example').addEventListener('click', () => { ids.forEach((id) => { input(id).value = input(id).dataset.example ?? ''; }); update(); });
+  $('use-example').addEventListener('click', () => { track('use_example'); ids.forEach((id) => { input(id).value = input(id).dataset.example ?? ''; }); update(); });
   $('reset').addEventListener('click', () => { ids.forEach((id) => { input(id).value = ''; }); $<HTMLTextAreaElement>('bulk').value = ''; update(); input('url').focus(); });
   copyBtn.addEventListener('click', async () => {
     if (!copyText) return;
-    const label = copyBtn.textContent;
-    try { await navigator.clipboard.writeText(copyText); copyBtn.textContent = 'Copied'; } catch { copyBtn.textContent = 'Copy failed. Select the text instead.'; }
+    try { await navigator.clipboard.writeText(copyText); track('copy_result'); copyBtn.textContent = 'Copied'; } catch { copyBtn.textContent = 'Copy failed. Select the text instead.'; }
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => (copyBtn.textContent = label), 2000);
+    timer = window.setTimeout(() => (copyBtn.textContent = idleLabel()), 2000);
   });
   update();
 </script>

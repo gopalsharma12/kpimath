@@ -17,6 +17,23 @@ export interface Tool {
   live: boolean;
 }
 
+/** Extra words people type for a tool, used only by the search box on /tools/. */
+export const SEARCH_TERMS: Record<string, string> = {
+  'customer-lifetime-value-calculator': 'ltv clv',
+  'cac-calculator': 'customer acquisition cost',
+  'roas-calculator': 'return on ad spend',
+  'cpm-calculator': 'cost per mille',
+  'ctr-calculator': 'click-through rate',
+  'cpc-calculator': 'cost per click cpa acquisition',
+  'utm-builder': 'campaign url tracking',
+  'acos-to-roas-calculator': 'amazon tacos',
+  'arpu-calculator': 'average revenue per user',
+  'mrr-arr-calculator': 'saas subscription recurring revenue',
+  'net-revenue-retention-calculator': 'ndr grr saas',
+  'statistical-significance-calculator': 'p-value ab test split',
+  'ab-test-sample-size-calculator': 'split test',
+};
+
 export const TOOLS: Tool[] = [
   { slug: 'roas-calculator', name: 'ROAS calculator', keyword: 'roas calculator', summary: 'Return on ad spend from revenue and spend, with a check against your target ROAS.', formula: 'revenue ÷ ad spend', category: 'ad-metrics', week: 4, live: true },
   { slug: 'cac-calculator', name: 'CAC calculator', keyword: 'cac calculator', summary: 'Customer acquisition cost from marketing and sales spend and new customers won.', formula: 'costs ÷ new customers', category: 'unit-economics', week: 4, live: true },
@@ -36,15 +53,15 @@ export const TOOLS: Tool[] = [
   { slug: 'google-ads-budget-calculator', name: 'Google Ads budget calculator', keyword: 'google ads budget calculator', summary: 'Daily and monthly Google Ads budget from your conversion goal, conversion rate and CPC.', formula: 'conversions ÷ CR × CPC', category: 'planning', week: 11, live: true },
   { slug: 'marketing-roi-calculator', name: 'Marketing ROI calculator', keyword: 'marketing roi calculator', summary: 'Marketing ROI as a percentage from revenue, marketing cost and optional product costs.', formula: '(return − cost) ÷ cost', category: 'planning', week: 11, live: true },
   { slug: 'cost-per-lead-calculator', name: 'Cost per lead (CPL) calculator', keyword: 'cost per lead calculator', summary: 'Cost per lead, plus the cost of each customer from your lead-to-customer rate.', formula: 'spend ÷ leads', category: 'ad-metrics', week: 11, live: true },
-  { slug: 'engagement-rate-calculator', name: 'Engagement rate calculator', keyword: 'engagement rate calculator', summary: 'Engagement rate by followers, reach and impressions for social media posts.', formula: 'engagements ÷ followers', category: 'analytics', week: 12, live: true },
+  { slug: 'engagement-rate-calculator', name: 'Engagement rate calculator', keyword: 'engagement rate calculator', summary: 'Engagement rate by followers, reach and views for posts on any social network.', formula: 'engagements ÷ followers', category: 'analytics', week: 12, live: true },
   { slug: 'retention-rate-calculator', name: 'Customer retention rate calculator', keyword: 'retention rate calculator', summary: 'Customer retention rate from customers at the start, at the end and new customers.', formula: '(end − new) ÷ start', category: 'unit-economics', week: 12, live: true },
   { slug: 'acos-to-roas-calculator', name: 'ACOS to ROAS calculator', keyword: 'acos to roas calculator', summary: 'Convert ACOS to ROAS or ROAS to ACOS and check it against your margin.', formula: '100 ÷ ACOS%', category: 'ad-metrics', week: 12, live: true },
   { slug: 'mrr-arr-calculator', name: 'MRR and ARR calculator', keyword: 'mrr calculator', summary: 'Monthly and annual recurring revenue from accounts and revenue per account, with churn.', formula: 'accounts × ARPA', category: 'unit-economics', week: 13, live: true },
   { slug: 'break-even-point-calculator', name: 'Break-even point calculator', keyword: 'break even point calculator', summary: 'Break-even units and revenue from fixed costs, price and variable cost per unit.', formula: 'fixed ÷ (price − variable)', category: 'planning', week: 13, live: true },
   { slug: 'arpu-calculator', name: 'ARPU calculator', keyword: 'arpu calculator', summary: 'Average revenue per user, plus revenue per paying user and the share who pay.', formula: 'revenue ÷ users', category: 'unit-economics', week: 13, live: true },
-  { slug: 'instagram-engagement-rate-calculator', name: 'Instagram engagement rate calculator', keyword: 'instagram engagement rate calculator', summary: 'Instagram engagement rate from likes, comments, saves and shares, by followers, reach and impressions.', formula: 'engagements ÷ followers', category: 'analytics', week: 14, live: true },
-  { slug: 'tiktok-engagement-rate-calculator', name: 'TikTok engagement rate calculator', keyword: 'tiktok engagement rate calculator', summary: 'TikTok engagement rate per video from likes, comments, shares, saves and views.', formula: 'engagements ÷ views', category: 'analytics', week: 14, live: true },
-  { slug: 'youtube-engagement-rate-calculator', name: 'YouTube engagement rate calculator', keyword: 'youtube engagement rate calculator', summary: 'YouTube engagement rate from likes, comments and views, with a subscriber-based option.', formula: '(likes + comments) ÷ views', category: 'analytics', week: 14, live: true },
+  { slug: 'instagram-engagement-rate-calculator', name: 'Instagram engagement rate calculator', keyword: 'instagram engagement rate calculator', summary: 'Instagram engagement rate from likes, comments, saves and shares, by followers, reach and views, with 2026 benchmarks.', formula: 'engagements ÷ followers', category: 'analytics', week: 14, live: true },
+  { slug: 'tiktok-engagement-rate-calculator', name: 'TikTok engagement rate calculator', keyword: 'tiktok engagement rate calculator', summary: 'TikTok engagement rate per video from likes, comments, shares, saves and views, with 2026 benchmarks.', formula: 'engagements ÷ views', category: 'analytics', week: 14, live: true },
+  { slug: 'youtube-engagement-rate-calculator', name: 'YouTube engagement rate calculator', keyword: 'youtube engagement rate calculator', summary: 'YouTube engagement rate from likes, comments and views, with the 2026 average to compare against.', formula: '(likes + comments) ÷ views', category: 'analytics', week: 14, live: true },
   { slug: 'net-revenue-retention-calculator', name: 'Net revenue retention (NRR) calculator', keyword: 'net revenue retention calculator', summary: 'Net and gross revenue retention from starting MRR, expansion, contraction and churn.', formula: '(start + expansion − losses) ÷ start', category: 'unit-economics', week: 15, live: true },
 ];
 

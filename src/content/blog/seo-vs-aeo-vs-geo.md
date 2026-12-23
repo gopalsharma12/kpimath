@@ -75,7 +75,7 @@ Generative engine optimization means improving the chance that generative AI too
 
 ## How do SEO, AEO and GEO differ?
 
-| | SEO | AEO | GEO |
+| Compare | SEO | AEO | GEO |
 | --- | --- | --- | --- |
 | Goal | Rank and earn clicks from results | Be the direct answer | Be cited or used in AI-written answers |
 | Where it shows | Search results pages | Snippets, answer boxes, assistants | AI Overviews, AI Mode, chatbots |
