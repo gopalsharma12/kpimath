@@ -23,6 +23,8 @@ export interface Options {
   fields: FieldSpec[];
   /** Return a View, or {message} to show a hint instead of a result. */
   compute(v: Values, fmt: Fmt): View | { message: string } | null;
+  /** Fill fields from a shared link, and wire the "Copy link" button (Calculator needs the `share` prop). */
+  share?: boolean;
 }
 
 const STORE_KEY = 'kpimath:currency';
@@ -47,10 +49,19 @@ export function mountCalculator(opts: Options) {
   const note = $<HTMLElement>('result-note');
   const copyBtn = $<HTMLButtonElement>('copy-result');
   let copyText = '';
-  let copyTimer: number | undefined;
 
   const initial = savedCurrency();
   if ([...select.options].some((o) => o.value === initial)) select.value = initial;
+
+  // Shared numbers travel in the URL fragment (#aov=80&...), which browsers never send to a server.
+  // It is removed from the address straight away, before analytics loads and reads the page URL.
+  if (opts.share && location.hash.includes('=')) {
+    const shared = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, '', location.pathname + location.search);
+    for (const f of opts.fields) $<HTMLInputElement>(f.id).value = (shared.get(f.id) ?? '').slice(0, 20);
+    const cur = shared.get('currency');
+    if (cur && [...select.options].some((o) => o.value === cur)) select.value = cur;
+  }
 
   const fmt = (): Fmt => ({
     money: (n) => formatMoney(n, select.value),
@@ -66,6 +77,7 @@ export function mountCalculator(opts: Options) {
       err.textContent = msg;
       err.hidden = false;
       input.setAttribute('aria-invalid', 'true');
+      input.closest('details')?.setAttribute('open', '');
     } else {
       err.hidden = true;
       err.textContent = '';
@@ -165,18 +177,37 @@ export function mountCalculator(opts: Options) {
     inputOf(opts.fields[0].id).focus();
   });
 
-  copyBtn.addEventListener('click', async () => {
-    if (!copyText) return;
-    try {
-      await navigator.clipboard.writeText(copyText);
-      track('copy_result');
-      copyBtn.textContent = 'Copied';
-    } catch {
-      copyBtn.textContent = 'Copy failed. Select the text instead.';
-    }
-    window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => (copyBtn.textContent = 'Copy result'), 2000);
-  });
+  function wireCopy(btn: HTMLButtonElement, getText: () => string, event: string) {
+    const idle = btn.textContent;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = getText();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        track(event);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Copy failed. Select the text instead.';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (btn.textContent = idle), 2000);
+    });
+  }
+  wireCopy(copyBtn, () => copyText, 'copy_result');
+
+  const linkBtn = document.getElementById('copy-link') as HTMLButtonElement | null;
+  if (opts.share && linkBtn) {
+    wireCopy(linkBtn, () => {
+      const p = new URLSearchParams();
+      for (const f of opts.fields) if (inputOf(f.id).value.trim()) p.set(f.id, inputOf(f.id).value.trim());
+      p.set('currency', select.value);
+      return `${location.origin}${location.pathname}#${p}`;
+    }, 'copy_link');
+  }
+
+  // Open the optional section when it already holds numbers (shared link, or the browser restored the form).
+  for (const f of opts.fields) if (inputOf(f.id).value) inputOf(f.id).closest('details')?.setAttribute('open', '');
 
   update();
 }

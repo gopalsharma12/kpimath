@@ -1,7 +1,11 @@
 ---
 import { CURRENCIES } from '../../lib/format';
-interface Props { money?: boolean }
-const { money = true } = Astro.props;
+interface Props {
+  money?: boolean;
+  /** Show a "Copy link" button. Pass `share: true` to mountCalculator as well. */
+  share?: boolean;
+}
+const { money = true, share = false } = Astro.props;
 ---
 <section aria-label="Calculator" class="calculator">
   <div class="calc-bar">
@@ -26,7 +30,10 @@ const { money = true } = Astro.props;
       <p class="result-headline" id="result-headline"></p>
       <dl class="result-rows" id="result-rows"></dl>
       <p class="result-note" id="result-note" hidden></p>
-      <button type="button" class="btn" id="copy-result">Copy result</button>
+      <div class="result-actions">
+        <button type="button" class="btn" id="copy-result">Copy result</button>
+        {share && <button type="button" class="btn" id="copy-link">Copy link to these numbers</button>}
+      </div>
     </div>
   </div>
   <noscript><p class="empty">This calculator needs JavaScript. It runs in your browser and sends nothing to a server.</p></noscript>

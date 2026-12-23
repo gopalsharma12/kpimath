@@ -5,10 +5,18 @@ export interface BreakEvenInput {
   cogs: number;
   /** Other variable costs per order: shipping, payment fees, packaging. */
   other?: number;
+  /** Fees charged as a percentage of the order value (payment processing, marketplace commission). */
+  feePct?: number | null;
+  /** Share of order value refunded, as a percentage. Costs of refunded orders are treated as lost. */
+  refundPct?: number | null;
   /** Profit you want to keep, as a percentage of revenue (after ad spend). */
   targetProfitPct?: number | null;
 }
 export interface BreakEvenResult {
+  /** Average fee per order from `feePct`. */
+  feePerOrder: number;
+  /** Average refund per order from `refundPct`. */
+  refundPerOrder: number;
   profitPerOrder: number;
   marginPct: number;
   /** Break-even ROAS = 1 / margin. */
@@ -21,8 +29,10 @@ export interface BreakEvenResult {
 }
 
 /** Returns null when the margin is zero or negative (no ROAS can break even). */
-export function breakEven({ aov, cogs, other = 0, targetProfitPct }: BreakEvenInput): BreakEvenResult | null {
-  const profitPerOrder = aov - cogs - other;
+export function breakEven({ aov, cogs, other = 0, feePct, refundPct, targetProfitPct }: BreakEvenInput): BreakEvenResult | null {
+  const feePerOrder = (aov * (feePct ?? 0)) / 100;
+  const refundPerOrder = (aov * (refundPct ?? 0)) / 100;
+  const profitPerOrder = aov - cogs - other - feePerOrder - refundPerOrder;
   if (!(profitPerOrder > 0)) return null;
   const margin = profitPerOrder / aov;
   let targetRoas: number | null = null;
@@ -32,5 +42,10 @@ export function breakEven({ aov, cogs, other = 0, targetProfitPct }: BreakEvenIn
     if (gap > 0) targetRoas = 1 / gap;
     else targetReachable = false;
   }
-  return { profitPerOrder, marginPct: margin * 100, breakEvenRoas: 1 / margin, breakEvenCpa: profitPerOrder, targetRoas, targetReachable };
+  return { feePerOrder, refundPerOrder, profitPerOrder, marginPct: margin * 100, breakEvenRoas: 1 / margin, breakEvenCpa: profitPerOrder, targetRoas, targetReachable };
+}
+
+/** Profit (or loss, if negative) per order after ads at a given ROAS. Ad cost per order = order value / ROAS. */
+export function profitAtRoas(aov: number, profitPerOrder: number, roas: number): number {
+  return profitPerOrder - aov / roas;
 }
