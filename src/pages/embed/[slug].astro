@@ -1,0 +1,10 @@
+---
+// Renders each tool page again; ToolLayout sees the /embed/ address and outputs only the calculator (EmbedLayout).
+import { liveTools } from '../../data/tools';
+
+export const getStaticPaths = () => liveTools().map((t) => ({ params: { slug: t.slug } }));
+
+const pages = import.meta.glob<{ default: any }>('../tools/*/index.astro', { eager: true });
+const Tool = pages[`../tools/${Astro.params.slug}/index.astro`].default;
+---
+<Tool />

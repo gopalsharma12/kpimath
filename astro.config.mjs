@@ -51,6 +51,7 @@ export default defineConfig({
     mdx(),
     ...(LAUNCHED
       ? [sitemap({
+          filter: (page) => !new URL(page).pathname.startsWith('/embed/'),
           serialize(item) {
             const d = dates.get(new URL(item.url).pathname);
             return d ? { ...item, lastmod: d } : item;

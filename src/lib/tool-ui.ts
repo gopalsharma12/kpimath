@@ -1,4 +1,5 @@
 import { parseNumber } from './parse';
+import { copyToClipboard } from './clipboard';
 import { mountCompare } from './compare';
 import { formatMoney, formatNumber, currencySymbol } from './format';
 
@@ -34,7 +35,11 @@ const track = (n: string, p?: Record<string, unknown>) => (window as unknown as 
 let used = false;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+/** Shown inside another website: save nothing on the visitor's device, and point shared links at the full page. */
+const embedded = location.pathname.startsWith('/embed/');
+
 function savedCurrency(): string {
+  if (embedded) return 'USD';
   try { return localStorage.getItem(STORE_KEY) || 'USD'; } catch { return 'USD'; }
 }
 
@@ -208,7 +213,7 @@ export function mountCalculator(opts: Options) {
   form.addEventListener('change', () => update(true));
   form.addEventListener('submit', (e) => { e.preventDefault(); update(true); });
   select.addEventListener('change', () => {
-    try { localStorage.setItem(STORE_KEY, select.value); } catch { /* storage blocked: ignore */ }
+    if (!embedded) try { localStorage.setItem(STORE_KEY, select.value); } catch { /* storage blocked: ignore */ }
     update();
   });
 
@@ -229,13 +234,9 @@ export function mountCalculator(opts: Options) {
     btn.addEventListener('click', async () => {
       const text = getText();
       if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        track(event);
-        btn.textContent = 'Copied';
-      } catch {
-        btn.textContent = 'Copy failed. Select the text instead.';
-      }
+      const ok = await copyToClipboard(text);
+      if (ok) track(event);
+      btn.textContent = ok ? 'Copied' : 'Copy failed. Select the text instead.';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => (btn.textContent = idle), 2000);
     });
@@ -248,7 +249,7 @@ export function mountCalculator(opts: Options) {
       const p = new URLSearchParams();
       for (const f of opts.fields) if (inputOf(f.id).value.trim()) p.set(f.id, inputOf(f.id).value.trim());
       p.set('currency', select.value);
-      return `${location.origin}${location.pathname}#${p}`;
+      return `${location.origin}${location.pathname.replace('/embed/', '/tools/')}#${p}`;
     }, 'copy_link');
   }
 

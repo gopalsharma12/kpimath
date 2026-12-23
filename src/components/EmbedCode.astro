@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+interface Props { slug: string; name: string }
+const { slug, name } = Astro.props;
+const frame = `<iframe src="${SITE.url}/embed/${slug}/" title="${name}" width="100%" height="900" style="border:0" loading="lazy" allow="clipboard-write"></iframe>`;
+const credit = `<p><a href="${SITE.url}/tools/${slug}/" rel="nofollow">Calculator by ${SITE.name}</a></p>`;
+const script = `<script src="${SITE.url}/embed.js" async></` + 'script>';
+---
+<details class="embed-box">
+  <summary>Add this calculator to your website</summary>
+  <p>Free on any site, including business sites. Paste this code into an HTML block, and please keep the credit line. The embedded version has no ads, cookies or analytics.</p>
+  <label for="embed-code">Embed code</label>
+  <textarea id="embed-code" rows="6" readonly spellcheck="false" data-script={script} set:text={`${frame}\n${credit}\n${script}`}></textarea>
+  <label class="embed-check"><input type="checkbox" id="embed-fit" checked /> Fit the height automatically (adds a small script)</label>
+  <button type="button" class="btn-ghost" id="embed-copy">Copy code</button>
+</details>
+<script>
+  import { copyToClipboard } from '../lib/clipboard';
+  const code = document.getElementById('embed-code') as HTMLTextAreaElement;
+  const fit = document.getElementById('embed-fit') as HTMLInputElement;
+  const btn = document.getElementById('embed-copy') as HTMLButtonElement;
+  const full = code.value;
+  const sync = () => { code.value = fit.checked ? full : full.replace(`\n${code.dataset.script}`, ''); };
+  fit.addEventListener('change', sync);
+  sync(); // browsers may restore an unticked box after a reload
+  let timer: number | undefined;
+  btn.addEventListener('click', async () => {
+    const ok = await copyToClipboard(code.value);
+    btn.textContent = ok ? 'Copied' : 'Copy failed. Select the code instead.';
+    if (ok) (window as unknown as { kpiTrack?: (n: string, p?: Record<string, unknown>) => void }).kpiTrack?.('copy_embed', { tool: location.pathname.split('/')[2] });
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => (btn.textContent = 'Copy code'), 2000);
+  });
+</script>
