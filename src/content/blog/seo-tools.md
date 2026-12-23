@@ -67,7 +67,7 @@ So this guide is sorted by the **question you have**. Find the question, take th
 
 **Bing Webmaster Tools.** The same idea as Search Console for Bing. It also has a report on citations in Copilot, and you can import your sites from Search Console.
 
-**Screaming Frog SEO Spider, free version.** A program that walks through your site like a search engine and lists broken links, missing titles and redirects. Free for up to 500 URLs, which covers many small sites completely.
+**Screaming Frog SEO Spider, free version.** A program that walks through your site like a search engine and lists broken links, missing titles and redirects. Free for up to 500 URLs, which covers many small sites completely. For what to do with the list, see [technical SEO](/blog/technical-seo/).
 
 **Rich Results Test.** Checks whether Google can read the structured data on a page.
 

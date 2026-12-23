@@ -99,7 +99,7 @@ Popular AEO guides often tell you to add schema to everything and split text int
 | Common tip | What Google says about Google Search |
 | --- | --- |
 | Add an llms.txt file | Ignored. No help, no harm |
-| Add special schema for AI | Not needed. Still useful for rich results |
+| Add special schema for AI | Not needed. [Schema markup](/blog/schema-markup/) is still useful for rich results |
 | Cut content into chunks | Not required. There is no ideal page length |
 | Rewrite in a special "AI style" | Not needed. Synonyms are understood |
 | Collect mentions wherever you can | Unhelpful if they are not genuine |

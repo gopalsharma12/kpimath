@@ -306,6 +306,28 @@ const articleLd = {
     show();
   });
 
+  // 10b. Attribution: share one sale between three ads under a chosen model.
+  document.querySelectorAll<HTMLElement>('[data-widget="credit"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const model = w.querySelector<HTMLSelectElement>('[name="m"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const show = () => {
+      const v = get('v'), days = [get('a'), get('b'), get('c')];
+      if (!(v > 0) || days.some((d) => !(d >= 0))) { out.textContent = 'Enter the value of the sale and the days before it.'; return; }
+      if (days[0] < days[1] || days[1] < days[2]) { out.textContent = 'The first ad should be the oldest and the last ad the most recent.'; return; }
+      const weights: Record<string, number[]> = {
+        last: [0, 0, 1], first: [1, 0, 0], linear: [1, 1, 1], position: [40, 20, 40],
+        decay: days.map((d) => 2 ** ((days[2] - d) / 7)),
+      };
+      const share = weights[model.value], sum = share.reduce((x, y) => x + y, 0);
+      out.textContent = ['First ad', 'Second ad', 'Last ad']
+        .map((n, i) => `${n}: ${fmt((v * share[i]) / sum)} (${Math.round((share[i] / sum) * 100)}%)`).join('. ') + '.';
+    };
+    w.querySelectorAll('input, select').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
   // 11. Campaign plan check: clicks, sales and cost per sale for a budget, plus two harder cases.
   document.querySelectorAll<HTMLElement>('[data-widget="planner"]').forEach((w) => {
     const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);

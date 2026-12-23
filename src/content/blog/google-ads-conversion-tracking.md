@@ -108,6 +108,8 @@ If 1 lead in 5 becomes a customer and a customer earns you 300, a lead is worth 
 
 **Window** is how long after the click a sale still counts. The default is 30 days. If your customers take six weeks to decide, those sales disappear from your reports.
 
+**Attribution** is the rule for sharing a sale between several ads. See [attribution models](/blog/attribution-models/) with one sale worked through.
+
 ### How do you stop double counting?
 
 A customer reloads the confirmation page, and one order becomes two. The cure is a **transaction ID**: send your own order number with the conversion, and Google ignores the second copy.
