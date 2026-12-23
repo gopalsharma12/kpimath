@@ -3,7 +3,7 @@ title: "CPM formula: how to calculate cost per thousand impressions"
 seoTitle: "CPM formula: how to calculate cost per mille"
 answer: "CPM, cost per mille, is the cost of 1,000 ad impressions: ad cost divided by impressions, times 1,000. Google describes CPM bidding as paying based on how many times your ad is shown."
 description: "The CPM formula with a worked example: ad cost ÷ impressions × 1,000, how to solve for budget or impressions, and how CPM relates to CPC."
-date: 2026-12-16
+date: 2026-12-23
 category: ad-metrics
 tool: cpm-calculator
 tags: [cpm, cost per mille, formula]
@@ -24,7 +24,7 @@ faq:
     a: "Divide CPM by 1,000 to get the cost of one impression, then divide by CTR. A CPM of 5 and a 2% CTR gives 0.005 ÷ 0.02 = 0.25 per click."
   - q: "How many impressions does my budget buy?"
     a: "Divide your budget by CPM and multiply by 1,000. A budget of 500 at a CPM of 5 buys 500 ÷ 5 × 1,000 = 100,000 impressions."
-draft: true
+draft: false
 ---
 
 CPM, or cost per mille, is what you pay for every 1,000 times your ad is shown. Google describes CPM bidding as paying based on how many times your ad is shown, on YouTube or the Google Display Network.

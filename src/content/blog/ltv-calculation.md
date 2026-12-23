@@ -3,7 +3,7 @@ title: "LTV calculation: how to calculate customer lifetime value"
 seoTitle: "LTV calculation: how to calculate LTV"
 answer: "Customer lifetime value (LTV or CLV) is average purchase value times purchase frequency times average customer lifespan, which IBM gives as the basic formula. Multiply by gross margin to see the profit a customer is worth."
 description: "How to do the LTV calculation: the basic formula, a worked example with gross margin, and the 1 ÷ churn shortcut for customer lifespan."
-date: 2026-12-16
+date: 2026-12-23
 category: unit-economics
 tool: customer-lifetime-value-calculator
 tags: [ltv, clv, customer lifetime value, formula]
@@ -26,7 +26,7 @@ faq:
     a: "Compare it with what it costs to win a customer. See the LTV to CAC ratio guide for benchmarks and when the usual 3:1 guideline does not fit."
   - q: "Why is the 'ltv calculator' search confusing?"
     a: "Many people searching for an LTV calculator mean loan-to-value for mortgages and cars. This guide is about customer lifetime value in marketing."
-draft: true
+draft: false
 ---
 
 Customer lifetime value (LTV, also written CLV) is how much a customer is worth over the time they stay with you. IBM gives the basic formula: customer value, which is average purchase value times purchase frequency, multiplied by average customer lifespan.

@@ -3,7 +3,7 @@ title: "Break-even point formula: how to calculate break-even units"
 seoTitle: "Break-even point formula with a worked example"
 answer: "The break-even point in units equals fixed costs divided by the contribution margin per unit, where contribution margin is the sale price minus the variable cost per unit. With 6,000 in fixed costs, a 50 price and 25 variable cost, you break even at 240 units."
 description: "The break-even point formula in units and revenue, with a worked example, how to add a profit target, and the common mistakes to avoid."
-date: 2026-12-16
+date: 2026-12-23
 category: planning
 tool: break-even-point-calculator
 tags: [break-even, formula, break-even point]
@@ -24,7 +24,7 @@ faq:
     a: "Costs that do not change with the number of units sold, such as rent, salaries and software. Costs that rise with each unit, such as materials and shipping, are variable."
   - q: "Why round break-even units up?"
     a: "You cannot sell part of a unit, so the result is rounded up to the next whole unit. If the maths gives 166.67, you need 167 sales to break even."
-draft: true
+draft: false
 ---
 
 The break-even point is the number of units you must sell for revenue to equal total costs, so profit is zero. Patriot Software gives the formula in units as fixed costs divided by the contribution margin per unit.

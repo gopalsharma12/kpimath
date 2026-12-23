@@ -3,7 +3,7 @@ title: "Churn rate formula: how to calculate customer churn"
 seoTitle: "Churn rate formula with a worked example"
 answer: "Churn rate is the number of customers lost in a period divided by the customers at the start of the period, times 100. Recurly's example: 200 lost from a starting 9,000 subscribers is a churn rate of 2.22%."
 description: "The churn rate formula with Recurly's worked example, the difference between customer and revenue churn, and what to use as the starting count."
-date: 2026-12-16
+date: 2026-12-23
 category: unit-economics
 tool: churn-rate-calculator
 tags: [churn, churn rate, formula, retention]
@@ -24,7 +24,7 @@ faq:
     a: "Churn is usually measured monthly or annually. Keep the same period when you compare, since yearly churn is always larger than monthly churn."
   - q: "How do I turn churn into customer lifetime?"
     a: "A simple estimate is 1 divided by churn. At 2% monthly churn the average customer stays about 50 months. It assumes churn stays constant, so use it as a rough guide."
-draft: true
+draft: false
 ---
 
 Churn rate is the share of customers you lose in a period. Recurly defines it as the share of subscribers who cancel or fail to renew in a given period, usually measured monthly or annually.

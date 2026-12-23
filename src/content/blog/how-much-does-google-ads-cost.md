@@ -3,7 +3,7 @@ title: "How much does Google Ads cost? Budget, CPC and a worked example"
 seoTitle: "How much does Google Ads cost? CPC and budget"
 answer: "Google Ads has no minimum spend: you set a daily budget and, for search ads, pay when someone clicks. One 2026 study of US search campaigns put the median cost per click at 5.42 USD, but your cost depends on your industry, keywords and competition."
 description: "How much does Google Ads cost? How budgets and clicks are charged, the 2026 median CPC and how to work out the budget a conversion goal needs."
-date: 2026-12-16
+date: 2026-12-23
 category: google-ads
 tool: google-ads-budget-calculator
 tags: [google ads, google ads cost, cpc, budget]
@@ -28,7 +28,7 @@ faq:
     a: "Divide the conversions you want by your conversion rate to get the clicks needed, then multiply by your CPC. The Google Ads budget calculator on this site does the steps and shows the daily budget."
   - q: "Do I pay when my ad is shown or when it is clicked?"
     a: "It depends on the bidding strategy. With CPC bidding you pay when someone clicks. With CPM bidding on YouTube or the Display Network you pay for impressions instead."
-draft: true
+draft: false
 ---
 
 Google Ads has no set price. You choose a budget, and what you pay for each click is decided by an auction. A 2026 study of US search campaigns found a median cost per click of 5.42 USD, but that is a middle value across industries, not a quote for your account.
