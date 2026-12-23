@@ -72,7 +72,7 @@ Both hold an auction, and in both the highest bid can lose.
 | People need it now: repairs, a dentist, a lawyer | Google Search |
 | People compare models and prices | Google Search or [Shopping](/blog/google-shopping-ads/) |
 | Nobody searches for it because it is new | Meta |
-| It sells on looks: clothes, food, gifts, interiors | Meta |
+| It sells on looks: clothes, food, gifts, interiors | Meta, often with [Instagram ads](/blog/instagram-ads/) |
 | Very high price per click in your industry | Test Meta, and count customers, not leads |
 | You cannot produce new images or videos | Google Search |
 | Business software for a narrow job | Google Search |
@@ -138,4 +138,4 @@ Leave each one alone while it learns. Meta says a significant edit sends an ad s
 
 ## So, which one?
 
-If people type it into a search box, start with Google. If they need to see it, start with Meta. If you honestly cannot say, search for your product the way a stranger would and count the ads. Rivals who pay for that search month after month are a good sign that it sells. Next step for Google: [your first campaign](/blog/google-ads-for-beginners/).
+If people type it into a search box, start with Google. If they need to see it, start with Meta. If you honestly cannot say, search for your product the way a stranger would and count the ads. Rivals who pay for that search month after month are a good sign that it sells. Next step for Google: [your first campaign](/blog/google-ads-for-beginners/). For Meta: [is it a good fit?](/blog/why-use-meta-ads/), then the [Pixel](/blog/meta-pixel/) and [Ads Manager](/blog/meta-ads-manager/).
