@@ -1,0 +1,42 @@
+---
+/**
+ * Page shown inside an iframe on other websites (/embed/<slug>/). Only the calculator and a credit line:
+ * no menu, analytics, cookies, saved settings or ads. Kept out of search results, because the full page is /tools/<slug>/.
+ */
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props { slug: string; name: string }
+const { slug, name } = Astro.props;
+---
+<!doctype html>
+<html lang={SITE.locale} class="embed-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${name} | ${SITE.name}`}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  </head>
+  <body>
+    <main class="embed" id="main">
+      <h1>{name}</h1>
+      <div class="solo"><div><slot /></div></div>
+      <p class="embed-credit">
+        <a href={`/tools/${slug}/?utm_source=embed&utm_medium=referral`} target="_blank" rel="noopener">Formula, example and full calculator at {SITE.name}</a>
+      </p>
+    </main>
+    <script>
+      // Tell the page around the frame how tall the calculator is, so public/embed.js can fit the frame to it.
+      if (window.parent !== window) {
+        const el = document.getElementById('main')!;
+        let last = 0;
+        new ResizeObserver(() => {
+          const height = Math.ceil(el.getBoundingClientRect().height);
+          if (height !== last) window.parent.postMessage({ type: 'kpimath:height', height: (last = height) }, '*');
+        }).observe(el);
+      }
+    </script>
+  </body>
+</html>

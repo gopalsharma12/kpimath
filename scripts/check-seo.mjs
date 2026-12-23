@@ -18,7 +18,8 @@ function walk(dir) {
 }
 const decode = (s) => s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const files = walk(DIST);
-const htmlFiles = files.filter((f) => f.endsWith('.html') && !f.endsWith('404.html'));
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !f.endsWith('404.html') && !f.startsWith(join(DIST, 'embed')));
+const embedFiles = files.filter((f) => f.endsWith('.html') && f.startsWith(join(DIST, 'embed')));
 const exists = (urlPath) => {
   const clean = decodeURI(urlPath);
   const rel = clean.replace(/^\//, '');
@@ -111,6 +112,18 @@ for (const file of htmlFiles) {
     if (!/rel="[^"]*noopener/.test(html.slice(m.index - 60, m.index + m[0].length + 60)) && isTool) warn(page, `external link without rel=noopener: ${m[1]}`);
   }
 }
+
+// Embedded calculators: out of search, and free of ads and tracking on other people's sites.
+for (const file of embedFiles) {
+  const page = '/' + relative(DIST, file).replace(/index\.html$/, '');
+  const html = readFileSync(file, 'utf8');
+  if (!/<meta name="robots" content="noindex"/.test(html)) err(page, 'embed page must be noindex');
+  if (/adsbygoogle|googletagmanager|consent-banner|__GA_ID/.test(html)) err(page, 'embed page must not load ads or analytics');
+  if (!/id="result"/.test(html)) err(page, 'embed page has no calculator');
+}
+const toolPages = htmlFiles.filter((f) => /\/tools\/[^/]+\/index\.html$/.test(f)).length;
+if (embedFiles.length !== toolPages) err('embed', `${embedFiles.length} embed pages for ${toolPages} tools`);
+if (launched && readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes('/embed/')) err('sitemap', 'lists embed pages');
 
 // Site-level files
 for (const f of ['robots.txt', 'llms.txt', 'rss.xml', 'favicon.svg', 'favicon.ico', 'favicon-96.png', 'logo.png']) if (!existsSync(join(DIST, f))) err('site', `missing /${f}`);
