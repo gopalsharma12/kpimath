@@ -201,19 +201,19 @@ const articleLd = {
   };
   document.querySelectorAll<HTMLElement>('[data-widget="quiz"]').forEach(playQuiz);
 
-  // 6. Sorter: each li in .sort-list has data-answer ("a" or "b") and data-why. Labels come from data-a and data-b.
+  // 6. Sorter: each li in .sort-list has data-answer ("a", "b" or "c") and data-why. Labels come from data-a, data-b and an optional data-c.
   const playSorter = (w: HTMLElement) => {
     const original = w.innerHTML;
-    const labels = { a: w.dataset.a ?? 'A', b: w.dataset.b ?? 'B' };
+    const labels: Record<string, string> = { a: w.dataset.a ?? 'A', b: w.dataset.b ?? 'B', ...(w.dataset.c ? { c: w.dataset.c } : {}) };
     const items = Array.from(w.querySelectorAll<HTMLLIElement>('.sort-list > li'));
     const score = w.querySelector<HTMLElement>('.game-score');
     let right = 0, done = 0;
     items.forEach((li) => {
       const text = li.innerHTML;
-      const answer = li.dataset.answer as 'a' | 'b';
+      const answer = li.dataset.answer!;
       li.innerHTML = `<span class="sort-text">${text}</span><span class="sort-btns"></span><span class="sort-why" hidden></span>`;
       const btns = li.querySelector<HTMLElement>('.sort-btns')!;
-      (['a', 'b'] as const).forEach((k) => {
+      Object.keys(labels).forEach((k) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'game-opt'; b.textContent = labels[k];
         b.addEventListener('click', () => {
@@ -252,5 +252,41 @@ const articleLd = {
     };
     cpa.addEventListener('input', show);
     day.addEventListener('input', show);
+  });
+
+  // 8. Funnel what-if: customers before and after improving one step by a relative percentage.
+  document.querySelectorAll<HTMLElement>('[data-widget="funnel"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+    const show = () => {
+      const x: Record<string, number> = { v: get('v'), a: get('a'), b: get('b'), c: get('c') };
+      const g = get('g');
+      if (!(x.v > 0) || ![x.a, x.b, x.c].every((r) => r >= 0 && r <= 100) || !(g >= 0)) { out.textContent = 'Enter your numbers to see the difference.'; return; }
+      const total = (y: Record<string, number>) => (y.v * y.a * y.b * y.c) / 1e6;
+      const s = w.querySelector<HTMLSelectElement>('[name="s"]')!.value;
+      const next = x[s] * (1 + g / 100);
+      if (s !== 'v' && next > 100) { out.textContent = 'That would push the step above 100%. Try a smaller improvement.'; return; }
+      const now = total(x), then = total({ ...x, [s]: next });
+      out.textContent = `Customers go from ${fmt(now)} to ${fmt(then)} a month. That step moves from ${fmt(x[s])}${s === 'v' ? '' : '%'} to ${fmt(next)}${s === 'v' ? '' : '%'}. Now switch the step and compare.`;
+    };
+    w.querySelectorAll('input, select').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
+  // 9. Break-even cost per click: profit per sale before ads times conversion rate.
+  document.querySelectorAll<HTMLElement>('[data-widget="maxcpc"]').forEach((w) => {
+    const p = w.querySelector<HTMLInputElement>('[name="p"]')!;
+    const r = w.querySelector<HTMLInputElement>('[name="r"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const show = () => {
+      const a = parseFloat(p.value), b = parseFloat(r.value);
+      if (!(a > 0) || !(b > 0) || b > 100) { out.textContent = 'Enter both numbers to see your limit.'; return; }
+      const cpc = (a * b) / 100;
+      out.textContent = `Break-even is ${fmt(cpc)} a click. To keep half of your profit, pay no more than ${fmt(cpc / 2)}. You need about ${Math.ceil(100 / b)} clicks for each sale.`;
+    };
+    p.addEventListener('input', show);
+    r.addEventListener('input', show);
   });
 </script>
