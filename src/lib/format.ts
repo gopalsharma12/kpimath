@@ -17,18 +17,25 @@ export const CURRENCIES: Currency[] = [
 
 const find = (code: string) => CURRENCIES.find((c) => c.code === code) ?? CURRENCIES[0];
 
+/** Use a true minus sign, and never show a negative zero ("-0.00"). */
+const tidyMinus = (s: string) => (/[1-9]/.test(s) ? s.replace('-', '\u2212') : s.replace('-', ''));
+
+/** Amounts under 0.10 keep up to 4 decimals, so a cost of 0.012 is not shown as 0.01. */
 export function formatMoney(n: number, code: string): string {
   const c = find(code);
-  if (c.code === 'NONE') return formatNumber(n, 2);
-  return new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.code }).format(n);
+  const small = n !== 0 && Math.abs(n) < 0.1;
+  if (c.code === 'NONE') {
+    return tidyMinus(new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: small ? 4 : 2 }).format(n));
+  }
+  return tidyMinus(new Intl.NumberFormat(c.locale, { style: 'currency', currency: c.code, ...(small ? { maximumFractionDigits: 4 } : {}) }).format(n));
 }
 
 /** Fixed decimals by default (4.00); pass fixed=false to drop trailing zeros (2.5). */
 export function formatNumber(n: number, digits = 2, fixed = true): string {
-  return new Intl.NumberFormat('en-US', {
+  return tidyMinus(new Intl.NumberFormat('en-US', {
     minimumFractionDigits: fixed ? digits : 0,
     maximumFractionDigits: digits,
-  }).format(n);
+  }).format(n));
 }
 
 export function currencySymbol(code: string): string {

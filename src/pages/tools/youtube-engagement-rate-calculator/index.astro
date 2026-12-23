@@ -3,43 +3,55 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { engagementsNeeded } from '../../../lib/calc/engagement';
 
 const steps = [
   'Open the video in YouTube Studio and note its views, likes and comments.',
   'Enter the three numbers.',
   'Optionally enter your subscriber count to see the rate by subscribers as well.',
+  'If your numbers cover several videos, open the extra fields and enter how many.',
   'Read the engagement rate by views, the standard version for a single video.',
 ];
 const sources = [
   { title: 'vidIQ: YouTube engagement rate calculator', url: 'https://vidiq.com/youtube-engagement-rate-calculator/' },
+  { title: 'Metricool: YouTube trends 2026', url: 'https://metricool.com/youtube-trends/' },
 ];
-const sourcesNote = 'vidIQ gives the default YouTube formula as (likes + comments) ÷ views × 100, with an optional version that divides by subscribers instead. It counts only likes and comments and does not include shares. This calculator follows that method.';
+const sourcesNote = 'vidIQ gives the default YouTube formula as (likes + comments) ÷ views × 100, with an optional version that divides by subscribers instead. It counts only likes and comments and does not include shares. This calculator follows that method. Metricool is the source for the average rates and for the change in how views are counted. The likes and comments per 1,000 views and the engagements needed for a target are this site\'s own arithmetic.';
 const faq = [
   { q: 'How do I calculate YouTube engagement rate?', a: 'Add likes and comments, divide by the video\'s views, and multiply by 100. 700 likes and 100 comments on 20,000 views is 800 engagements, a 4% rate.' },
   { q: 'What counts as engagement on YouTube?', a: 'vidIQ counts likes and comments only, and does not include shares. Some people also add other actions; whatever you choose, count the same set each time.' },
   { q: 'Should I divide by views or subscribers?', a: 'Views is the default for a single video because many viewers are not subscribers. The subscriber version is useful for comparing channels of different sizes.' },
   { q: 'Where do I find the numbers?', a: 'Open YouTube Studio and select the video. Views, likes and comments are shown in its analytics. The subscriber count is on your channel dashboard.' },
-  { q: 'What is a good YouTube engagement rate?', a: 'It depends on the niche, video length and audience, and small channels often see higher rates than large ones. Compare with your own recent videos and similar channels.' },
+  { q: 'What is a good YouTube engagement rate?', a: 'Metricool puts the average at 1.89% of views in 2026, down from 3.39% a year earlier. Much of that drop comes from YouTube counting views more generously, so older benchmarks look too high today. Compare with your own recent videos first.' },
   { q: 'Is engagement rate the same as audience retention?', a: 'No. Engagement counts likes and comments. Audience retention shows how much of the video people watched, and is reported separately in YouTube Studio.' },
 ];
+const sizes = [1000, 10000, 50000, 100000, 500000];
+const rates = [1, 2, 4, 6];
 ---
 <ToolLayout
   slug="youtube-engagement-rate-calculator"
   title="YouTube Engagement Rate Calculator"
-  description="Free YouTube engagement rate calculator: enter likes, comments and views to get the engagement rate per video, plus the rate by subscribers."
+  description="Free YouTube engagement rate calculator: enter likes, comments and views to get the engagement rate per video, with the 2026 average to compare against."
   intro="YouTube engagement rate is (likes + comments) ÷ views × 100. 700 likes and 100 comments on 20,000 views is 800 engagements, a 4% rate. Enter your own numbers below."
-  updated="2026-12-16"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['engagement-rate-calculator', 'tiktok-engagement-rate-calculator', 'instagram-engagement-rate-calculator', 'cpm-calculator']}
 >
-  <Calculator>
+  <Calculator money={false} share>
     <NumberField id="likes" label="Likes" placeholder="700" example="700" hint="Likes on the video." />
     <NumberField id="comments" label="Comments" placeholder="100" example="100" hint="Enter 0 if none." />
     <NumberField id="views" label="Views" placeholder="20,000" example="20000" hint="Video views." />
     <NumberField id="subs" label="Subscribers" optional placeholder="10,000" example="10000" hint="Optional. For the rate by subscribers." />
+    <details class="more-fields">
+      <summary>Combine several videos or set a target</summary>
+      <div class="more-grid">
+        <NumberField id="videos" label="Videos in these totals" optional placeholder="5" hint="Leave empty for a single video." />
+        <NumberField id="target" label="Target rate" affix="percent" optional placeholder="6" hint="By views. Shows the engagements you need." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -50,8 +62,31 @@ const faq = [
     <h2>Worked example</h2>
     <p>A video has 700 likes and 100 comments: <strong>800 engagements</strong>. On 20,000 views the rate is 800 ÷ 20,000 = <strong>4%</strong>. With 10,000 subscribers, the rate by subscribers is 800 ÷ 10,000 = <strong>8%</strong>.</p>
 
+    <h2>What is a good YouTube engagement rate?</h2>
+    <p><a href="https://metricool.com/youtube-trends/" rel="noopener">Metricool's 2026 study</a> puts the average at <strong>1.89%</strong> of views, down from <strong>3.39%</strong> the year before. It counts shares as well as likes and comments, so a rate from this calculator will read slightly lower than theirs for the same video.</p>
+
+    <h2>Why rates fell in 2026</h2>
+    <p>Mostly because the bottom of the fraction grew. Metricool explains that since March 2025 a Short counts as viewed as soon as it starts playing, including replays, and that long videos moved to the same rule in August 2026. More views with the same likes means a lower rate. In the same data, interactions per video fell by 14%, far less than the rate did.</p>
+    <p>So do not compare a video from before the change with one after it. Compare likes and comments per video instead, or stay within one period.</p>
+
+    <h2>How many engagements is that?</h2>
+    <p>The engagements a video needs to reach each rate, by number of views.</p>
+    <table>
+      <thead><tr><th scope="col">Views</th>{rates.map((r) => <th scope="col">{r}%</th>)}</tr></thead>
+      <tbody>
+        {sizes.map((s) => <tr><td>{s.toLocaleString('en-US')}</td>{rates.map((r) => <td>{engagementsNeeded(s, r).toLocaleString('en-US')}</td>)}</tr>)}
+      </tbody>
+    </table>
+
     <h2>Why views are the usual base</h2>
     <p>Many people who watch a video are not subscribers, so views describe the audience that actually saw it. Rates tend to be noisy on videos with few views, so judge a channel across several videos.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Using an old benchmark.</strong> Figures from 2024 or early 2025 were measured against fewer counted views.</li>
+      <li><strong>Mixing Shorts and long videos.</strong> People watch and react to them differently. Work out a rate for each.</li>
+      <li><strong>Averaging the rates of several videos.</strong> Add up the engagements and the views first, then divide, so a tiny video does not count as much as a big one.</li>
+    </ul>
 
     <h2>Reading the result</h2>
     <p>For a quick comparison with short video, use the <ToolRef slug="tiktok-engagement-rate-calculator" text="TikTok engagement rate calculator" />. For paid video, see the <ToolRef slug="cpm-calculator" text="CPM calculator" />, and for one combined measure the general <ToolRef slug="engagement-rate-calculator" text="engagement rate calculator" />.</p>
@@ -60,7 +95,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { engagement } from '../../../lib/calc/engagement';
+  import { engagementsNeeded, ratePerPost } from '../../../lib/calc/engagement';
 
   mountCalculator({
     fields: [
@@ -68,18 +103,31 @@ const faq = [
       { id: 'comments', label: 'Comments', min: 0 },
       { id: 'views', label: 'Views', minExclusive: 0 },
       { id: 'subs', label: 'Subscribers', optional: true, minExclusive: 0 },
+      { id: 'videos', label: 'Videos in these totals', optional: true, min: 1 },
+      { id: 'target', label: 'Target rate', optional: true, minExclusive: 0, max: 100 },
     ],
+    share: true,
     compute(v, f) {
       const total = v.likes! + v.comments!;
-      const r = engagement(total, v.subs ?? 1, null, v.views);
+      const videos = v.videos ?? 1;
+      const rate = (total / v.views!) * 100;
       const rows = [{ label: 'Total engagements', value: f.num(total, 0) }];
-      if (v.subs != null) rows.push({ label: 'Engagement rate by subscribers', value: `${f.num(r.byFollowersPct)}%` });
+      if (videos > 1) rows.push({ label: 'Average engagements per video', value: f.num(total / videos, 1, false) }, { label: 'Average views per video', value: f.num(v.views! / videos, 0) });
+      if (v.subs != null) rows.push({ label: `Engagement rate by subscribers${videos > 1 ? ', per video' : ''}`, value: `${f.num(ratePerPost(total, v.subs, videos))}%` });
+      rows.push({ label: 'Likes per 1,000 views', value: f.num((v.likes! / v.views!) * 1000, 1) }, { label: 'Comments per 1,000 views', value: f.num((v.comments! / v.views!) * 1000, 1) });
+      let more = '';
+      if (v.target != null) {
+        const need = engagementsNeeded(v.views!, v.target);
+        const goal = `${f.num(v.target, 2, false)}%`;
+        rows.push({ label: `Engagements needed for ${goal}`, value: f.num(need, 0) });
+        more = total < need ? ` To reach ${goal} at the same views you need ${f.num(Math.ceil(need - total), 0)} more engagements.` : ` You are at or above your ${goal} target.`;
+      }
       return {
         label: 'YouTube engagement rate by views',
-        headline: `${f.num(r.byImpressionsPct!)}%`,
+        headline: `${f.num(rate)}%`,
         rows,
-        note: `${f.num(total, 0)} engagements on ${f.num(v.views!, 0)} views.`,
-        copy: `YouTube engagement rate ${f.num(r.byImpressionsPct!)}% (${f.num(total, 0)} engagements ÷ ${f.num(v.views!, 0)} views). Calculated at kpimath.com`,
+        note: `${f.num(total, 0)} engagements on ${f.num(v.views!, 0)} views${videos > 1 ? ` across ${f.num(videos, 0)} videos` : ''}.${more}`,
+        copy: `YouTube engagement rate ${f.num(rate)}% (${f.num(total, 0)} engagements ÷ ${f.num(v.views!, 0)} views). Calculated at kpimath.com`,
       };
     },
   });

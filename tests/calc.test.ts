@@ -18,7 +18,7 @@ import { churn } from '../src/lib/calc/churn.ts';
 import { adsBudget, fromBudget, maxCpc } from '../src/lib/calc/adsbudget.ts';
 import { marketingRoi } from '../src/lib/calc/mroi.ts';
 import { cpl, maxCpl } from '../src/lib/calc/cpl.ts';
-import { engagement } from '../src/lib/calc/engagement.ts';
+import { engagement, engagementsNeeded, ratePerPost } from '../src/lib/calc/engagement.ts';
 import { retention } from '../src/lib/calc/retention.ts';
 import { acosToRoas, roasToAcos, tacos } from '../src/lib/calc/acos.ts';
 import { mrr } from '../src/lib/calc/mrr.ts';
@@ -439,4 +439,23 @@ test('Email extras: break-even orders and stricter profit', () => {
   close(s.listLoss, 40);
   close(s.net, -80);
   close(s.roiPct, -20);
+});
+
+test('Engagement extras: average per post and engagements needed', () => {
+  close(ratePerPost(450, 12000), 3.75);
+  close(ratePerPost(1800, 12000, 6), 2.5); // 1,800 / 6 = 300 per post; 300 / 12,000
+  assert.equal(engagementsNeeded(12000, 5), 600);
+  assert.equal(engagementsNeeded(20000, 6), 1200);
+  assert.equal(engagementsNeeded(1001, 0.3), 4); // 3.003 rounds up
+});
+
+test('Number display: small costs keep their decimals, no negative zero, true minus sign', () => {
+  assert.equal(formatMoney(0.012, 'USD'), '$0.012');
+  assert.equal(formatMoney(0.6, 'USD'), '$0.60');
+  assert.equal(formatMoney(1234.5, 'USD'), '$1,234.50');
+  assert.equal(formatMoney(-12, 'USD'), '\u2212$12.00');
+  assert.equal(formatMoney(0.045, 'NONE'), '0.045');
+  assert.equal(formatNumber(-0, 1), '0.0');
+  assert.equal(formatNumber(-0.001, 2), '0.00');
+  assert.equal(formatNumber(-220, 2), '\u2212220.00');
 });

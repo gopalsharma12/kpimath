@@ -16,9 +16,18 @@ const groups = Object.entries(CATEGORIES)
       <h1>Marketing calculators</h1>
       <p class="lede">Each calculator works in your browser, takes any currency and explains its formula with a worked example.</p>
     </header>
+    <div class="tool-find" id="tool-find">
+      <label for="tool-q">Find a calculator</label>
+      <input id="tool-q" type="search" autocomplete="off" placeholder="Try ROAS, churn or email" />
+      <p class="tool-count" id="tool-count" role="status">{tools.length} calculators</p>
+    </div>
+    <noscript><style>#tool-find { display: none; }</style></noscript>
+    <nav aria-label="Calculator topics" id="tool-jump">
+      <ul class="chips">{groups.map((g) => <li><a href={`#g-${g.id}`}>{g.name}</a></li>)}</ul>
+    </nav>
     {groups.length > 0
       ? groups.map((g) => (
-          <section class="section" aria-labelledby={`g-${g.id}`}>
+          <section class="section" data-tool-group aria-labelledby={`g-${g.id}`}>
             <div class="section-head"><h2 id={`g-${g.id}`}>{g.name}</h2></div>
             <ToolCards tools={g.tools} />
           </section>
@@ -26,3 +35,28 @@ const groups = Object.entries(CATEGORIES)
       : <p class="empty">The first calculators, for ROAS, CAC and customer lifetime value, are being built and tested now.</p>}
   </div>
 </BaseLayout>
+
+<script>
+  // Filter the cards as you type. Without JavaScript the box is hidden and every card shows.
+  const q = document.getElementById('tool-q') as HTMLInputElement;
+  const count = document.getElementById('tool-count')!;
+  const jump = document.getElementById('tool-jump')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-tool-group]')];
+  const cards = groups.flatMap((g) => [...g.querySelectorAll<HTMLElement>('.tool-cards > li')].map((li) => {
+    const link = li.querySelector('a')!;
+    return { g, li, text: `${li.textContent} ${g.querySelector('h2')!.textContent} ${link.pathname} ${link.dataset.terms ?? ''}`.toLowerCase() };
+  }));
+  const filter = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      c.li.hidden = !words.every((w) => c.text.includes(w));
+      if (!c.li.hidden) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector('.tool-cards > li:not([hidden])');
+    jump.hidden = words.length > 0;
+    count.textContent = shown === 0 ? 'No calculator matches. Try a shorter word.' : `${shown} ${shown === 1 ? 'calculator' : 'calculators'}`;
+  };
+  q.addEventListener('input', filter);
+  filter();
+</script>

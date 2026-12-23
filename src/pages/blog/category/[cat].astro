@@ -3,6 +3,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideHub from '../../../components/GuideHub.astro';
 import { CATEGORIES, type CategoryId } from '../../../config';
+import ToolCards from '../../../components/ToolCards.astro';
+import { liveTools } from '../../../data/tools';
 import { getPosts } from '../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -15,14 +17,23 @@ export async function getStaticPaths() {
 const { cat } = Astro.params as { cat: CategoryId };
 const { posts, all } = Astro.props;
 const c = CATEGORIES[cat];
+// Calculators in this category, plus any its guides use.
+const used = new Set(posts.map((p) => p.data.tool));
+const tools = liveTools().filter((t) => used.has(t.slug) || t.category === cat).sort((a, b) => Number(used.has(b.slug)) - Number(used.has(a.slug))).slice(0, 8);
 ---
 <BaseLayout title={`${c.name} guides`} description={`Guides on ${c.description.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()).replace(/\.$/, '')}: formulas, benchmarks and worked examples.`}>
   <div class="wrap">
     <Breadcrumbs items={[{ name: 'Guides', href: '/blog/' }, { name: c.name, href: `/blog/category/${cat}/` }]} />
     <header class="page-head">
-      <h1>{c.name}</h1>
-      <p class="lede">{c.description}</p>
+      <h1>{c.name} guides</h1>
+      <p class="lede">{c.intro || c.description}</p>
     </header>
     <GuideHub posts={posts} all={all} active={cat} featured={false} />
+    {tools.length > 0 && (
+      <section class="gh-tools" aria-labelledby="cat-tools-title">
+        <h2 id="cat-tools-title">Calculators for this topic</h2>
+        <ToolCards tools={tools} />
+      </section>
+    )}
   </div>
 </BaseLayout>

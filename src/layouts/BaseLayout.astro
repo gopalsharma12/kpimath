@@ -30,7 +30,7 @@ const menuGroups = Object.entries(CATEGORIES)
 const otherNav = NAV.filter((n) => n.href !== '/tools/');
 
 const siteLd = [
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, logo: `${SITE.url}/logo.png`, email: SITE.email },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: SITE.byline, url: SITE.url, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` }, inLanguage: SITE.locale },
 ];
 ---
@@ -43,7 +43,9 @@ const siteLd = [
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} guides`} href="/rss.xml" />
     {LAUNCHED && <link rel="sitemap" href="/sitemap-index.xml" />}
@@ -80,6 +82,7 @@ const siteLd = [
                 </button>
                 <div class="menu" id="tools-menu">
                   <div class="wrap">
+                    <p class="menu-all"><a href="/tools/">Search all {liveTools().length} calculators</a></p>
                     <div class="menu-groups">
                       {menuGroups.map((g) => (
                         <div class="menu-group" data-category={g.id}>
@@ -88,7 +91,6 @@ const siteLd = [
                         </div>
                       ))}
                     </div>
-                    <p class="menu-all"><a href="/tools/">See all calculators</a></p>
                   </div>
                 </div>
               </li>
@@ -123,6 +125,9 @@ const siteLd = [
     </footer>
     <ConsentBanner />
     <script>
+      // Wide tables scroll sideways on small screens. Let keyboard users reach the ones that do.
+      document.querySelectorAll<HTMLElement>('.prose table').forEach((t) => { if (t.scrollWidth > t.clientWidth) t.tabIndex = 0; });
+
       const item = document.querySelector<HTMLElement>('[data-nav-menu]');
       if (item) {
         const btn = item.querySelector('button')!;

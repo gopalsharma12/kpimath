@@ -74,7 +74,7 @@ const faq = [
       if (!r) return null;
       const rows = [
         { label: 'Gross profit per customer per month', value: f.money(r.monthlyProfit) },
-        { label: 'Payback in years', value: f.num(r.months / 12) },
+        { label: 'Payback in years', value: f.num((r.monthsWithChurn ?? r.months) / 12) },
       ];
       let headline = `${f.num(r.months, 1)} months`;
       let label = 'CAC payback period';
@@ -87,6 +87,7 @@ const faq = [
           headline = `${f.num(r.monthsWithChurn, 1)} months`;
           note = `With ${f.num(v.churn!, 2, false)}% of customers leaving each month, the average customer repays the ${f.money(v.cac!)} in about ${f.num(r.monthsWithChurn, 1)} months, against ${f.num(r.months, 1)} without churn. Lifetime gross profit is ${f.money(r.lifetimeProfit!)}.`;
         } else {
+          rows.splice(rows.findIndex((x) => x.label === 'Payback in years'), 1);
           label = 'CAC payback with churn';
           headline = 'Never repaid';
           note = `At ${f.num(v.churn!, 2, false)}% monthly churn the average customer brings in only ${f.money(r.lifetimeProfit!)} of gross profit over their lifetime, which is less than the ${f.money(v.cac!)} it cost to acquire them. Lower CAC, raise margin or reduce churn.`;

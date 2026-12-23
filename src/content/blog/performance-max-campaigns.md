@@ -66,7 +66,7 @@ Google's AI then decides where, when and to whom to show them.
 
 ## How is it different from other campaign types?
 
-| | Search | Shopping | Performance Max |
+| Compare | Search | Shopping | Performance Max |
 | --- | --- | --- | --- |
 | Where ads show | Google search results | Product listings on Google | All Google Ads inventory |
 | What you set | Keywords, match types, ads | Product feed, bids | Goals, assets, signals |

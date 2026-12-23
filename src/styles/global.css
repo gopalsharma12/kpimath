@@ -464,3 +464,72 @@ main{overflow-x:clip}
 .calc .more-fields summary::-webkit-details-marker { display: none; }
 .more-grid { display: grid; gap: 1.1rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); padding-top: 0.5rem; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* ---- QA pass, 23 Dec 2026 ---- */
+/* Guides on phones: let the single column shrink, so tables scroll inside it instead of pushing text off the screen. */
+.with-aside { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .with-aside { grid-template-columns: minmax(0, 1fr) 18.75rem; } }
+
+/* Calculator pages without a sidebar: form and result side by side, so the answer is in view while typing. */
+.with-aside.solo { grid-template-columns: minmax(0, 1fr); }
+.solo > div > * { max-width: 48rem; }
+.solo > div > .section { max-width: none; }
+@media (min-width: 64rem) {
+  .solo > div > .calculator { max-width: none; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
+  .solo .calculator > * { grid-column: 1; }
+  .solo .calculator > .result-panel { grid-column: 2; grid-row: 2; position: sticky; top: 1.5rem; }
+  .solo .result-headline { font-size: clamp(2.6rem, 4vw, 3.4rem); }
+  .solo .result-rows dd { font-size: 1.1rem; padding-left: 1rem; }
+}
+
+/* Tools menu: all topics in one row on desktop, compact rows on phones. */
+.menu { max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overscroll-behavior: contain; }
+.menu-all { margin: 0 0 1.25rem; padding: 0; border: 0; }
+.site-nav .menu-all a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+.site-nav .menu-all a:hover { background: var(--blue); }
+@media (min-width: 64rem) { .menu-groups { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; } .menu-group a { font-size: 0.95rem; line-height: 1.35; } }
+@media (max-width: 40rem) { .menu-group a { padding-block: 0; } .site-nav .menu-group ul { gap: 0; } .menu-groups { gap: 1rem; } }
+
+/* Home hero: clear next step, and formula cards that open their calculator. */
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
+.hero-cta a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 999px; font-weight: 800; text-decoration: none; }
+.cta-main { background: var(--marker); color: var(--ink); }
+.cta-alt { border: 2px solid #fff; color: #fff; }
+.hero-cta a:hover { background: #fff; color: var(--blue); }
+a.sum-row { text-decoration: none; border: 2px solid transparent; }
+a.sum-row:hover { border-color: var(--marker); }
+a.sum-row:hover .sum-name { text-decoration: underline; }
+@media (max-width: 40rem) { .hero { padding-block: 2.25rem; gap: 2rem; } .hero h1 { font-size: 2.6rem; } }
+
+/* Tools page: search box and topic links. */
+.tool-find { display: grid; gap: 0.35rem; max-width: 30rem; margin-bottom: 1rem; }
+.tool-find[hidden], #tool-jump[hidden], [data-tool-group][hidden], .tool-cards > li[hidden] { display: none; }
+.tool-find label { font-weight: 700; }
+.tool-find input { font: inherit; color: var(--ink); min-height: 3rem; padding: 0.6rem 1rem; border: 2px solid #8a91b8; border-radius: 10px; background: #fff; }
+.tool-find input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(35, 64, 255, 0.25); }
+.tool-count { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+[data-tool-group] { scroll-margin-top: 1rem; }
+
+/* FAQ rows: show that they open. */
+.faq summary { justify-content: space-between; gap: 1rem; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; font-size: 1.5rem; line-height: 1; font-weight: 500; color: var(--link); }
+.faq details[open] summary::after { content: '\2212'; }
+.faq summary:hover { color: var(--link); }
+
+.currency-pick select, .btn-ghost, .utm-form textarea { border-color: #8a91b8; }
+.section-head a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.gh-card h2 { margin: 0; font-size: var(--step-1); line-height: 1.2; }
+.gh-card:hover h2 { text-decoration: underline; text-underline-offset: 0.15em; }
+.gh-grid li:only-child h2 { grid-area: title; }
+@media (max-width: 40rem) {
+  /* Long guide titles repeat the h1 right below, so keep the breadcrumb to one line. */
+  .crumbs ol { flex-wrap: nowrap; }
+  .crumbs li { flex: none; }
+  .crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.prose code { overflow-wrap: anywhere; }
+.toc.box { margin-block: 1.25rem 1.75rem; }
+.gh-foot > span:first-child { flex: none; }
+@media (min-width: 48rem) { .gh-filters ul { flex-wrap: wrap; } }
+.doc a { overflow-wrap: anywhere; }

@@ -5,7 +5,7 @@ const tool = Astro.props.slug ? getTool(Astro.props.slug) : undefined;
 ---
 {tool && tool.live && (
   <div class="box related-tool">
-    <h2>Try the {tool.name.replace(/ calculator$/i, '')} calculator</h2>
+    <h2>Try the {tool.name}</h2>
     <p>{tool.summary}</p>
     <a class="cta" href={toolUrl(tool.slug)}>Open the {tool.name}</a>
   </div>
