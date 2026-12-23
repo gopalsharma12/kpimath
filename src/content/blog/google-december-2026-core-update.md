@@ -1,8 +1,8 @@
 ---
 title: "Google December 2026 core update and the January 2027 one coming"
 seoTitle: "Google December 2026 core update, January next"
-answer: "Google's December 2026 core update was announced on 24 November, released on 2 December and marked complete on 18 December. A January 2027 core update, focused on content freshness for longer questions, was preannounced on 16 December. Wait a full week after a rollout ends, compare Search Console against the week before, and fix content quality instead of making quick changes."
-description: "Dates, what Google says each core update targets, how to check your Search Console traffic the way Google recommends, and how to prepare for the January 2027 update."
+answer: "Google's December 2026 core update was announced on 24 November, released on 2 December and completed on 18 December. A January 2027 core update, focused on freshness, was preannounced on 16 December. Wait a full week after a rollout, compare Search Console with the week before, and improve content quality."
+description: "Dates for Google's December 2026 core update, how to check your traffic as Google advises, and how to prepare for the January 2027 update."
 date: 2026-12-23
 category: platform-updates
 tags: [google core update, seo, search console, content freshness, algorithm update]
