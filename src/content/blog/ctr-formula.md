@@ -52,6 +52,8 @@ To reach a 4% CTR on 40,000 impressions you need 0.04 × 40,000 = 1,600 clicks.
 - Compare like with like. Search, display and video ads behave very differently.
 - Small numbers swing a lot: 2 clicks on 20 impressions is 10%, but it is not a reliable signal.
 
-<!-- [OWNER] Add a real example from your own account: a CTR you improved and what you changed. -->
+### How I improve CTR
+
+When I have worked on improving CTR, I change two things first. I rewrite the headlines, and I move the ad group towards keywords where search demand is high. I also check the audience data to see whether the audiences added to the campaign are relevant, because an irrelevant audience brings impressions without clicks and pulls the CTR down.
 
 Next, see [what is a good CTR](/blog/what-is-a-good-ctr/) for benchmarks, and how CTR connects to cost in [CPM vs CPC vs CPA](/blog/cpm-vs-cpc-vs-cpa/).

@@ -49,7 +49,9 @@ If you do not know how long customers stay, a simple estimate for subscriptions 
 
 At 5% monthly churn, lifespan is 1 ÷ 0.05 = 20 months. This assumes churn stays constant, which is rarely exactly true, so use it as a rough guide.
 
-<!-- [OWNER] Add a real example from your own business or clients: the inputs you used and the LTV you found. -->
+### How I find average order value
+
+To find the average order value, I divide total revenue by the number of orders. That gives the average amount a customer spends on one order. To look at one specific customer, I divide that customer's total purchase revenue by their number of purchases. I use these figures as the inputs to the LTV formula above.
 
 ## What to compare it with
 
