@@ -3,12 +3,14 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { cpl } from '../../../lib/calc/cpl';
 
 const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter your total marketing spend for the period.',
   'Enter the number of leads you got from that spend.',
   'Optionally add your lead-to-customer rate to see the cost of winning a customer.',
+  'Open the extra fields to count only qualified leads, or to find the highest cost per lead you can afford.',
 ];
 const sources = [
   { title: 'WordStream: Cost per lead', url: 'https://www.wordstream.com/cost-per-lead' },
@@ -19,6 +21,7 @@ const faq = [
   { q: 'How do I calculate CPL?', a: 'Divide total marketing spend by the leads generated in the same period. Use the same date range for both numbers, and count only the leads that came from that spend.' },
   { q: 'What is the difference between CPL and CAC?', a: 'CPL is the cost of a lead, someone who showed interest. CAC is the cost of a paying customer. CAC equals CPL divided by the share of leads that become customers, so a low CPL can still mean a high CAC.' },
   { q: 'What is a good cost per lead?', a: 'It depends on what a customer is worth. A CPL of 20 is cheap if 10% of leads buy and each customer earns 600, and expensive if only 1% buy. Compare CPL with your lead-to-customer rate and customer value.' },
+  { q: 'What is the most I should pay for a lead?', a: 'Multiply the most you can pay to win a customer by your lead-to-customer rate. If a customer can cost up to 150 and 10% of leads buy, your highest cost per lead is 150 × 0.10 = 15.' },
   { q: 'Should I count unqualified leads?', a: 'Count them, but also track cost per qualified lead. A form that attracts many poor leads lowers CPL while raising the cost of each real customer, so measure both.' },
   { q: 'How can I lower CPL?', a: 'Improve the landing page conversion rate, tighten targeting so fewer unqualified people click, and test the offer. A higher conversion rate lowers CPL as long as lead quality holds.' },
 ];
@@ -28,18 +31,25 @@ const faq = [
   title="Cost per Lead (CPL) Calculator and Formula"
   description="Free cost per lead calculator: divide marketing spend by leads for CPL, then add your lead-to-customer rate to see the cost of winning one customer."
   intro="Cost per lead (CPL) is total marketing spend divided by the leads it brings in. Spending 4,000 for 200 leads is a CPL of 20. Add your close rate to see what each customer costs. Enter your own numbers below."
-  updated="2026-12-15"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['cac-calculator', 'cpc-calculator', 'conversion-rate-calculator', 'roas-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="spend" label="Marketing spend" affix="money" placeholder="4,000" example="4000" hint="Total spend on the campaign or period." />
     <NumberField id="leads" label="Leads generated" placeholder="200" example="200" hint="Leads from that spend, same period." />
     <NumberField id="close" label="Lead-to-customer rate" affix="percent" optional placeholder="10" example="10" hint="Optional. Share of leads who become customers." />
     <NumberField id="value" label="Revenue per customer" affix="money" optional placeholder="600" example="600" hint="Optional. For the return on each customer." />
+    <details class="more-fields">
+      <summary>Add qualified leads or the most you can pay per customer</summary>
+      <div class="more-grid">
+        <NumberField id="qualified" label="Qualified leads" optional placeholder="120" hint="Leads that fit what you sell." />
+        <NumberField id="maxcac" label="Most you can pay per customer" affix="money" optional placeholder="150" hint="Needs your lead-to-customer rate." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -49,6 +59,22 @@ const faq = [
 
     <h2>Worked example</h2>
     <p>A campaign costs 4,000 and generates 200 leads, so CPL is 4,000 ÷ 200 = <strong>20</strong>. If 10% of leads become customers, you win 20 customers and each one costs 4,000 ÷ 20 = <strong>200</strong>. If a customer brings 600 in revenue, you keep 400 per customer before other costs.</p>
+
+    <h2>Cost per customer by CPL and close rate</h2>
+    <p>Find your CPL on the left and your lead-to-customer rate along the top.</p>
+    <table>
+      <thead><tr><th scope="col">CPL</th>{[2, 5, 10, 20, 30].map((c) => <th scope="col">{c}% close</th>)}</tr></thead>
+      <tbody>
+        {[5, 10, 20, 50, 100].map((l) => <tr><td>{l}</td>{[2, 5, 10, 20, 30].map((c) => <td>{Math.round(cpl(l, 1, c).costPerCustomer!).toLocaleString('en-US')}</td>)}</tr>)}
+      </tbody>
+    </table>
+
+    <h2>The highest cost per lead you can afford</h2>
+    <p><span class="formula">highest CPL = most you can pay per customer × lead-to-customer rate</span></p>
+    <p>If you can spend up to 150 to win a customer and 10% of leads buy, you can pay up to 150 × 0.10 = <strong>15</strong> per lead. The campaign above, at 20 per lead, is over that limit. It would need a 13.3% close rate to fit.</p>
+
+    <h2>Cost per qualified lead</h2>
+    <p>Divide the same spend by the leads that fit what you sell. If 120 of the 200 leads qualify, cost per qualified lead is 4,000 ÷ 120 = <strong>33.33</strong>. Compare campaigns on this figure when lead quality differs.</p>
 
     <h2>CPL is not the whole picture</h2>
     <p>A low CPL can hide poor lead quality. Always read CPL together with the lead-to-customer rate: a channel with a higher CPL but a better close rate can cost less per customer.</p>
@@ -60,7 +86,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { cpl } from '../../../lib/calc/cpl';
+  import { cpl, maxCpl } from '../../../lib/calc/cpl';
 
   mountCalculator({
     fields: [
@@ -68,7 +94,10 @@ const faq = [
       { id: 'leads', label: 'Leads generated', minExclusive: 0 },
       { id: 'close', label: 'Lead-to-customer rate', optional: true, min: 0, max: 100 },
       { id: 'value', label: 'Revenue per customer', optional: true, minExclusive: 0 },
+      { id: 'qualified', label: 'Qualified leads', optional: true, minExclusive: 0 },
+      { id: 'maxcac', label: 'Most you can pay per customer', optional: true, minExclusive: 0 },
     ],
+    share: true,
     compute(v, f) {
       const r = cpl(v.spend!, v.leads!, v.close);
       const rows: { label: string; value: string }[] = [];
@@ -87,6 +116,15 @@ const faq = [
           rows.push({ label: 'Cost per customer', value: 'No customers yet' });
           note = `Each lead cost ${f.money(r.cpl)}, but with no customers there is no cost per customer yet.`;
         }
+      }
+      if (v.qualified != null) {
+        if (v.qualified > v.leads!) return { message: 'Qualified leads cannot be higher than total leads. Check both numbers.' };
+        rows.push({ label: 'Cost per qualified lead', value: f.money(v.spend! / v.qualified) });
+      }
+      if (v.maxcac != null && v.close) {
+        const m = maxCpl(v.maxcac, v.close);
+        rows.push({ label: 'Highest cost per lead you can afford', value: f.money(m) });
+        note += r.cpl > m ? ` That is above the ${f.money(m)} per lead you can afford.` : ` That is within the ${f.money(m)} per lead you can afford.`;
       }
       return {
         label: 'Cost per lead (CPL)',

@@ -3,11 +3,13 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { adsBudget } from '../../../lib/calc/adsbudget';
 
 const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter the number of conversions (sales or leads) you want per month.',
   'Enter your expected conversion rate and average cost per click (CPC) from past data or an estimate.',
+  'If your budget is already fixed, open the extra fields and enter it to see how many clicks and conversions it can buy.',
   'Optionally add the value of one conversion to see the revenue and return on ad spend the budget could produce.',
 ];
 const sources = [
@@ -19,6 +21,7 @@ const faq = [
   { q: 'How much should I spend on Google Ads?', a: 'Work backwards from the results you need. Divide the conversions you want by your conversion rate to get the clicks required, then multiply by your CPC. This calculator does that and also shows the daily budget to enter in Google Ads.' },
   { q: 'How do I turn a monthly budget into a daily budget?', a: 'Divide the monthly budget by 30.4. Google describes 30.4 as the average number of days in a month, and says the most you pay in a month is 30.4 times your average daily budget for most campaigns.' },
   { q: 'Can Google Ads spend more than my daily budget?', a: 'Yes, on some days. Google says it can spend up to twice your average daily budget on a day, but it will not charge more than 30.4 times the daily budget in a month.' },
+  { q: 'How many conversions will my budget get?', a: 'Divide the budget by your CPC to get clicks, then multiply by your conversion rate. A budget of 2,000 at a 1.50 CPC buys 1,333 clicks, and at a 3% conversion rate that is about 40 conversions.' },
   { q: 'What conversion rate and CPC should I use?', a: 'Use your own account data if you have it, such as the last 30 to 90 days. If you are new, use a cautious estimate, run a small test budget, and replace the guess with real numbers after the first conversions.' },
   { q: 'Why does the budget change so much with conversion rate?', a: 'Clicks needed equal conversions divided by conversion rate, so halving the conversion rate doubles the clicks and the cost. Improving the landing page can cut the budget needed as much as lowering your CPC.' },
   { q: 'Does this include Performance Max or Shopping campaigns?', a: 'The arithmetic is the same for any campaign type that charges per click. Use the conversion rate and CPC that campaign type actually delivers for you, since they differ between Search, Shopping and Performance Max.' },
@@ -29,18 +32,25 @@ const faq = [
   title="Google Ads Budget Calculator: Daily, Monthly"
   description="Free Google Ads budget calculator: enter your conversion goal, conversion rate and CPC to get the clicks needed and your daily and monthly budget."
   intro="A Google Ads budget is the clicks you need times what each click costs. To win 100 conversions at a 3% conversion rate you need 3,333 clicks; at a 1.50 CPC that is 5,000 a month, or about 164 a day. Enter your own numbers below."
-  updated="2026-12-15"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['cpc-calculator', 'roas-calculator', 'marketing-budget-calculator', 'conversion-rate-calculator', 'cost-per-lead-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="conversions" label="Conversions wanted per month" placeholder="100" example="100" hint="Sales, leads or other actions you want." />
     <NumberField id="cr" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that convert." />
     <NumberField id="cpc" label="Average cost per click (CPC)" affix="money" placeholder="1.50" example="1.5" hint="What you expect to pay per click." />
     <NumberField id="value" label="Value of one conversion" affix="money" optional placeholder="80" example="80" hint="Optional. Revenue per conversion, for ROAS." />
+    <details class="more-fields">
+      <summary>Already have a budget or a target cost per conversion?</summary>
+      <div class="more-grid">
+        <NumberField id="budget" label="Monthly budget you have" affix="money" optional placeholder="2,000" hint="Shows the clicks and conversions it can buy." />
+        <NumberField id="cpa" label="Target cost per conversion" affix="money" optional placeholder="40" hint="Shows the highest CPC you can pay." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -52,6 +62,20 @@ const faq = [
     <h2>Worked example</h2>
     <p>You want 100 conversions a month. At a 3% conversion rate that takes 100 ÷ 0.03 = 3,333 clicks. At 1.50 a click the monthly budget is <strong>5,000</strong>, and the daily budget is 5,000 ÷ 30.4 = <strong>164.47</strong>. Your cost per conversion is 50. If each conversion is worth 80, revenue is 8,000 and ROAS is 1.6.</p>
 
+    <h2>If your budget is fixed</h2>
+    <p><span class="formula">conversions = budget ÷ CPC × conversion rate</span></p>
+    <p>With 2,000 a month at the same rates, you get 2,000 ÷ 1.50 = 1,333 clicks and about <strong>40 conversions</strong>. If you can pay no more than 40 per conversion, the highest CPC that works is 40 × 0.03 = <strong>1.20</strong>, so a 1.50 CPC is too expensive until the conversion rate reaches 3.75%.</p>
+
+    <h2>Monthly budget for 100 conversions</h2>
+    <p>Find your CPC on the left and your conversion rate along the top. For a different goal, scale the figure: 50 conversions need half as much.</p>
+    <table>
+      <thead><tr><th scope="col">CPC</th>{[1, 2, 3, 5, 10].map((c) => <th scope="col">{c}% rate</th>)}</tr></thead>
+      <tbody>
+        {[0.5, 1, 2, 5, 10].map((p) => <tr><td>{p.toFixed(2)}</td>{[1, 2, 3, 5, 10].map((c) => <td>{Math.round(adsBudget(100, c, p).monthly).toLocaleString('en-US')}</td>)}</tr>)}
+      </tbody>
+    </table>
+    <p>Doubling the conversion rate has the same effect on the budget as halving the CPC, and it is often easier because the landing page is yours to change.</p>
+
     <h2>Setting the budget in Google Ads</h2>
     <p>Google Ads asks for an average daily budget. Google can spend up to twice that on a single day, but the monthly total stays within 30.4 times the daily budget for most campaigns. Treat this result as a starting point and check it against real data after a few weeks.</p>
 
@@ -62,7 +86,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { adsBudget } from '../../../lib/calc/adsbudget';
+  import { adsBudget, fromBudget, maxCpc } from '../../../lib/calc/adsbudget';
 
   mountCalculator({
     fields: [
@@ -70,7 +94,10 @@ const faq = [
       { id: 'cr', label: 'Conversion rate', minExclusive: 0, max: 100 },
       { id: 'cpc', label: 'Average cost per click', minExclusive: 0 },
       { id: 'value', label: 'Value of one conversion', optional: true, minExclusive: 0 },
+      { id: 'budget', label: 'Monthly budget you have', optional: true, minExclusive: 0 },
+      { id: 'cpa', label: 'Target cost per conversion', optional: true, minExclusive: 0 },
     ],
+    share: true,
     compute(v, f) {
       const r = adsBudget(v.conversions!, v.cr!, v.cpc!, v.value);
       const rows = [
@@ -82,6 +109,16 @@ const faq = [
       if (r.revenue != null && r.roas != null) {
         rows.push({ label: 'Revenue', value: f.money(r.revenue) }, { label: 'ROAS', value: `${f.num(r.roas)}×` });
         note += ` At that value per conversion, ROAS would be ${f.num(r.roas)}×.`;
+      }
+      if (v.budget != null) {
+        const b = fromBudget(v.budget, v.cr!, v.cpc!);
+        rows.push({ label: `Clicks from ${f.money(v.budget)} a month`, value: f.num(b.clicks, 0) }, { label: `Conversions from ${f.money(v.budget)} a month`, value: f.num(b.conversions, 1, false) });
+        note += b.conversions >= v.conversions! ? ` Your ${f.money(v.budget)} budget covers the goal.` : ` Your ${f.money(v.budget)} budget would get about ${f.num(b.conversions, 0)} conversions, at ${f.money(b.daily)} a day.`;
+      }
+      if (v.cpa != null) {
+        const m = maxCpc(v.cpa, v.cr!);
+        rows.push({ label: `Highest CPC for ${f.money(v.cpa)} per conversion`, value: f.money(m) });
+        if (v.cpc! > m) note += ` Your CPC is above the ${f.money(m)} limit for that target cost.`;
       }
       return {
         label: 'Daily budget',
