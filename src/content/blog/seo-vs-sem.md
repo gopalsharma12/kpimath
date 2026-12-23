@@ -39,6 +39,8 @@ draft: true
 
 Two people can agree to "do some SEM" and mean different things. One plans to buy ads. The other plans to write articles as well. So let us settle the words first and then the money.
 
+New to the subject? Start with [what SEO is and how it works](/blog/what-is-seo/).
+
 ## What is the difference between SEO and SEM?
 
 ![A search results page with sponsored results paid per click through SEM, and organic results earned through SEO](/images/guides/seo-vs-sem-results-page.svg)

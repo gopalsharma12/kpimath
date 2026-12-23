@@ -151,6 +151,8 @@ To see how the budget and the goal fit together, use the [Google Ads budget calc
 
 <!-- [OWNER] Optional: 3 to 5 sentences on the first campaign you set up for yourself or a client: what you got wrong and what you would do now. Delete this comment when filled. -->
 
+Not sure yet if the numbers work for your trade? See [Google Ads for small business](/blog/google-ads-for-small-business/) first.
+
 ## When should you add a second campaign?
 
 When the first one makes money, or when you are sure why it cannot. A second campaign on top of a confused first one doubles the confusion. When you are ready, the [guide to campaign types](/blog/google-ads-campaign-types/) shows what each one is for.
