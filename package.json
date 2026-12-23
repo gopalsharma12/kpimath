@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "node scripts/check-seo.mjs",
+    "og": "node scripts/og-images.mjs",
     "test": "node --test tests/calc.test.ts",
     "verify": "astro build && node scripts/check-seo.mjs && node --test tests/calc.test.ts"
   },

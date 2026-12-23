@@ -12,7 +12,7 @@ sources:
   - title: "Google Ads Help: About clickthrough rate (CTR)"
     url: "https://support.google.com/google-ads/answer/2615875"
   - title: "NIST Engineering Statistics Handbook: Confidence intervals for a proportion"
-    url: "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
+    url: "https://itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
 faq:
   - q: "What is the formula for CTR?"
     a: "CTR equals clicks divided by impressions. Multiply by 100 to show it as a percentage. Google's help page gives 5 clicks on 100 impressions as a 5% CTR."

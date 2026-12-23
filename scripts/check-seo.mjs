@@ -92,6 +92,12 @@ for (const file of htmlFiles) {
   }
   if (isTool && faq && faq.mainEntity.length < 5) warn(page, `only ${faq.mainEntity.length} FAQs (aim for 5 to 8)`);
 
+  // Share image
+  const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  if (!og) err(page, 'missing og:image');
+  else if (!existsSync(join(DIST, new URL(og).pathname))) err(page, `share image file is missing: ${og}`);
+  else if ((isTool || isPost) && og.endsWith('/og-image.png')) warn(page, 'uses the default share image (run `npm run og`)');
+
   // Images and links
   for (const m of html.matchAll(/<img(?![^>]*\balt=)[^>]*>/g)) err(page, `image without alt text: ${m[0].slice(0, 80)}`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {

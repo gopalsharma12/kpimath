@@ -20,6 +20,7 @@ Errors must be fixed; warnings are advice.
 - [ ] **Internal links.** Links to the related tool, 2 to 3 related guides or calculators, in context. Links to tools that are not live yet stay plain text (the `ToolRef` component does this).
 - [ ] **Schema matches visible content.** Never mark up something a visitor cannot see.
 - [ ] **No ads** until the page has passed review.
+- [ ] **Share image.** Run `npm run og` after adding a page, or `npm run og -- --all` after changing a title or formula, and commit the new file in `public/og/`.
 - [ ] `npm run verify` shows 0 errors.
 
 ## Keyword tracker (standing rule)
