@@ -125,7 +125,7 @@ This is the question nobody likes. If you have about 10 sales a week, then a wee
 
 So a week with 6 after a week with 13 is no proof of anything. Look at four weeks together. Small accounts are often "repaired" to death: every Monday a change, every Monday a new learning phase, and in the end nobody knows what worked.
 
-My rule: I act at once if something is technically broken or if three times the allowed cost per sale is gone without a single sale. For everything else, I wait for 20 sales.
+I would act at once if something is technically broken, or if three times the allowed cost per sale is gone without a single sale. For everything else, I would wait for 20 sales.
 
 ## What should I not do?
 

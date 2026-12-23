@@ -128,4 +128,4 @@ Watch the timing too. If people take three weeks to decide, this month's custome
 
 Write your four numbers on one line today, even if one of them is a guess. Mark the step you could improve this week without spending money, and change only that. Next month, compare the last number on the line first.
 
-Want to turn the stages into campaigns? Continue with [full-funnel Google Ads](/blog/full-funnel-google-ads/).
+Want to turn the stages into campaigns? Continue with [full-funnel Google Ads](/blog/full-funnel-google-ads/) or [full-funnel Meta ads](/blog/full-funnel-meta-ads/).

@@ -68,7 +68,7 @@ Each step can fail. If the page is not stored, better writing will not help. If 
 | **On the page** | Is it clear at a glance? | Title "How to remove water stains from suede" |
 | **Reputation** | Do others mention it? | A shoe forum links to it |
 
-You will see these called technical SEO, content, on-page SEO and off-page SEO. If you wonder where to begin, begin with content. Google says that useful content will probably influence your presence in search more than anything else in its starter guide.
+You will see these called technical SEO, content, [on-page SEO](/blog/on-page-seo/) and [off-page SEO](/blog/off-page-seo/). If you wonder where to begin, begin with content. Google says that useful content will probably influence your presence in search more than anything else in its starter guide.
 
 The technical part is smaller than people fear. For a small site on a normal website builder, the [four checks for technical SEO](/blog/technical-seo/) take 15 minutes.
 

@@ -166,4 +166,4 @@ Then close the tab until next week.
 
 ## Next step
 
-Put last month's spend and revenue into the [ROAS calculator](/tools/roas-calculator/). If you have not spent anything yet, read [why use Meta ads](/blog/why-use-meta-ads/) first, or see [Instagram ads](/blog/instagram-ads/) for sizes and formats.
+Put last month's spend and revenue into the [ROAS calculator](/tools/roas-calculator/). If you have not spent anything yet, read [why use Meta ads](/blog/why-use-meta-ads/) first, or see [Instagram ads](/blog/instagram-ads/) for sizes and formats. For the two settings that decide most, continue with [Meta ads objectives](/blog/meta-ads-objectives/) and [Meta ads audiences](/blog/meta-ads-audiences/). If something is stuck, start with [Meta ads not working](/blog/meta-ads-not-working/).

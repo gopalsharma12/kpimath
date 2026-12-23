@@ -133,7 +133,7 @@ The page does not deliver what the ad said, or it is hard to use.
 
 - Send people to the matching page. A search for flannel shirts should land on flannel shirts, not on the home page.
 - Repeat the offer from the ad at the top.
-- Test the page on your phone: can you see the price and the button without looking for them?
+- Test the page on your phone: can you see the price and the button without looking for them? The [landing page guide](/blog/landing-page-optimization/) shows what to repair first.
 - Make it faster and remove pop-ups that cover the text.
 
 Google suggests watching the conversion rate as a stand-in for a good page. It does not change the grade, but it is what you want anyway. The [conversion rate calculator](/tools/conversion-rate-calculator/) helps to compare before and after.

@@ -44,11 +44,13 @@ This decides almost everything, because Meta can only learn from what it sees.
 ![D2C: Meta sees ad, order and value. B2C through shops: Meta sees only the ad. B2B: Meta sees the form, but not the contract months later](/images/guides/meta-b2b-b2c-d2c-visible.svg)
 *Yellow is what Meta sees by itself. The white part you have to deliver or measure in another way.*
 
-| | D2C | B2C through shops | B2B |
-| --- | --- | --- | --- |
-| Meta sees | The order | Hardly anything | The form |
-| Objective | Sales | Awareness, or Sales with a retailer | Leads |
-| The number that counts | Cost per new customer | Extra sales in the region | Cost per qualified contact |
+| Business | Meta sees | Judge it by |
+| --- | --- | --- |
+| D2C | The order | Cost per new customer |
+| B2C through shops | Hardly anything | Extra sales in the region |
+| B2B | The form | Cost per qualified contact |
+
+The objective follows from this: Sales for D2C, Leads for B2B, and Awareness for the cream on the pharmacy shelf, unless a retailer shares its sales data.
 
 What D2C, B2C and B2B mean in general you can read anywhere. Here it is about what you do differently on Monday.
 
