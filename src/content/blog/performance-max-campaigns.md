@@ -3,7 +3,8 @@ title: "Performance Max campaigns: what they are and how they work"
 seoTitle: "Performance Max (PMax): how it works"
 answer: "Performance Max is a goal-based Google Ads campaign type that runs across all Google Ads inventory from one campaign: Search, YouTube, Display, Discover, Gmail and Maps. You supply assets and conversion goals, and Google's AI chooses where, when and how to show them. It works best with clear conversion goals and tracking."
 description: "What Performance Max (PMax) is, which channels it uses, what you control, how costs work, and how to judge it against Search, Shopping and Demand Gen."
-date: 2027-01-11
+date: 2026-12-15
+tool: roas-calculator
 category: google-ads
 tags: [performance max, pmax, google ads, campaign types, automation]
 author: gopal

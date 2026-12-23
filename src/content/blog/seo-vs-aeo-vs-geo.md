@@ -3,7 +3,7 @@ title: "SEO vs AEO vs GEO: what each means and how they differ"
 seoTitle: "SEO vs AEO vs GEO: what is the difference?"
 answer: "SEO earns visibility in search results. AEO (answer engine optimization) and GEO (generative engine optimization) are newer labels for earning a place inside direct answers and AI-written responses. Google says optimizing for its AI search features is still SEO, so the work overlaps far more than the three names suggest."
 description: "SEO vs AEO vs GEO explained: what each term means, how they differ, what Google says about AI Overviews, and a practical checklist that serves all three."
-date: 2027-01-04
+date: 2026-12-15
 category: seo-aeo-geo
 tags: [seo, aeo, geo, ai overviews, answer engine optimization]
 author: gopal
