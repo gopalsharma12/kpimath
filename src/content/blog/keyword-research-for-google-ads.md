@@ -24,8 +24,8 @@ sources:
 faq:
   - q: "How is keyword research for Google Ads different from SEO?"
     a: "In SEO, a visit from a curious reader costs nothing extra. In Google Ads you pay for each click, so a popular keyword with little buying intent can lose money. Start with what a click is worth to you and look at search volume second."
-  - q: "Is Google Keyword Planner free?"
-    a: "There is no separate fee, but you need a Google Ads account with billing details completed. Google says you must finish the account setup to use basic features such as getting new keyword ideas."
+  - q: "Do I need an ad account for keyword research?"
+    a: "For Google Keyword Planner, yes. There is no separate fee, but the account needs completed billing details. Google says you must finish the account setup to use basic features such as getting new keyword ideas."
   - q: "Does high competition in Keyword Planner mean a keyword is hard to rank for?"
     a: "No. The column shows how many advertisers appeared for that keyword compared with all keywords. It says nothing about how difficult it is to rank in the normal search results."
   - q: "How many keywords do I need?"

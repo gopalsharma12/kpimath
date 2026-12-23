@@ -24,7 +24,7 @@ faq:
     a: "Search engine optimization. The same three letters are also used for the person who does the work, as in \"we hired an SEO\"."
   - q: "Is SEO free?"
     a: "The clicks are free and Google takes no money for a place in the normal results. The work is not free: you pay with hours, or you pay a writer, a developer or an agency."
-  - q: "How long does SEO take?"
+  - q: "When will I see the first results from SEO?"
     a: "Google says some changes show within hours and others take several months, and suggests waiting a few weeks before you judge. New pages on new sites are slower. Plan in months, not days."
   - q: "Can I do SEO myself?"
     a: "Yes. Google itself says that a small local business can probably do much of the work. Start with its starter guide, Search Console and one good page."
@@ -85,10 +85,10 @@ If your page says the same as the ten above it, Google has no reason to show it.
 
 ## How long does SEO take?
 
-Longer than people who sell it like to say. Ahrefs, an SEO software firm, followed 2 million new pages. Within a year, only **5.7%** reached the top 10 for even one search.
+Longer than people who sell it like to say. Ahrefs, an SEO software firm, followed 2 million new pages with English text. Within a year, only about **6%** reached the top 10. Counting every kind of page, it was under 2%.
 
 ![Of 100 new pages, about 6 reached the top 10 for at least one search within a year](/images/guides/what-is-seo-pages-in-top-10.svg)
-*Source: Ahrefs, 2 million random pages. Many of them were not made with care, so your odds can be better.*
+*Source: Ahrefs, 2 million random pages with English text, created in October 2023. Many of them were not made with care, so your odds can be better.*
 
 Rare searches went faster than popular ones. That is the useful lesson for a new site. "Shoes" is out of reach. "Water stain on suede shoes" is not.
 

@@ -130,6 +130,14 @@ p { margin: 0 0 1em; }
 .prose li { margin-bottom: 0.35em; }
 .prose blockquote { margin: 1.5em 0; padding-left: 1.1em; border-left: 3px solid var(--rule); color: var(--ink-2); }
 .prose table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; margin: 1.5em 0; display: block; overflow-x: auto; }
+/* Wide tables scroll sideways: a shadow at the edge shows that there is more to see. The white covers hide it at either end. */
+.prose table {
+  background:
+    linear-gradient(to right, #fff 40%, rgb(255 255 255 / 0)) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, #fff 40%, rgb(255 255 255 / 0)) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, rgb(13 19 48 / 0.22), rgb(13 19 48 / 0)) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(13 19 48 / 0.22), rgb(13 19 48 / 0)) right / 0.9rem 100% no-repeat scroll;
+}
 .prose th, .prose td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); }
 .prose th { border-bottom: 2px solid var(--ink); }
 .prose code { font-size: 0.9em; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0.05em 0.3em; }
