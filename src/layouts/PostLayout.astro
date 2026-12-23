@@ -155,4 +155,102 @@ const articleLd = {
     boxes.forEach((b) => b.addEventListener('change', update));
     update();
   });
+
+  /** Adds a "Play again" button that restores a finished game to its starting state. */
+  const addReplay = (w: HTMLElement, original: string, play: (w: HTMLElement) => void) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'game-replay'; b.textContent = 'Play again';
+    b.addEventListener('click', () => {
+      w.innerHTML = original;
+      play(w);
+      w.querySelector<HTMLButtonElement>('.game-opt')?.focus({ preventScroll: true });
+      w.scrollIntoView({ block: 'start' });
+    });
+    w.appendChild(b);
+  };
+
+  // 5. Quiz: each .quiz-q has options in a list; data-correct is the 1-based right option; .quiz-why explains.
+  const playQuiz = (w: HTMLElement) => {
+    const original = w.innerHTML;
+    const qs = Array.from(w.querySelectorAll<HTMLElement>('.quiz-q'));
+    const score = w.querySelector<HTMLElement>('.game-score');
+    let right = 0, done = 0;
+    qs.forEach((q) => {
+      const correct = Number(q.dataset.correct);
+      const why = q.querySelector<HTMLElement>('.quiz-why');
+      if (why) why.hidden = true;
+      const items = Array.from(q.querySelectorAll<HTMLLIElement>('li'));
+      items.forEach((li, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'game-opt'; b.innerHTML = li.innerHTML;
+        li.replaceChildren(b);
+        b.addEventListener('click', () => {
+          if (q.dataset.done) return;
+          q.dataset.done = '1'; done++;
+          const ok = i + 1 === correct; if (ok) right++;
+          b.classList.add(ok ? 'is-right' : 'is-wrong');
+          items[correct - 1].querySelector('button')!.classList.add('is-right');
+          items.forEach((l) => (l.querySelector('button') as HTMLButtonElement).disabled = true);
+          if (why) { why.hidden = false; why.prepend(Object.assign(document.createElement('strong'), { textContent: ok ? 'Right. ' : 'Not quite. ' })); }
+          if (score) score.textContent = done === qs.length ? `You got ${right} of ${qs.length}. ${right === qs.length ? 'Full marks.' : 'Read the notes, then try again.'}` : `${right} of ${done} right so far`;
+          if (done === qs.length) addReplay(w, original, playQuiz);
+        });
+      });
+    });
+    if (score) score.textContent = `${qs.length} questions. Tap an answer.`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-widget="quiz"]').forEach(playQuiz);
+
+  // 6. Sorter: each li in .sort-list has data-answer ("a" or "b") and data-why. Labels come from data-a and data-b.
+  const playSorter = (w: HTMLElement) => {
+    const original = w.innerHTML;
+    const labels = { a: w.dataset.a ?? 'A', b: w.dataset.b ?? 'B' };
+    const items = Array.from(w.querySelectorAll<HTMLLIElement>('.sort-list > li'));
+    const score = w.querySelector<HTMLElement>('.game-score');
+    let right = 0, done = 0;
+    items.forEach((li) => {
+      const text = li.innerHTML;
+      const answer = li.dataset.answer as 'a' | 'b';
+      li.innerHTML = `<span class="sort-text">${text}</span><span class="sort-btns"></span><span class="sort-why" hidden></span>`;
+      const btns = li.querySelector<HTMLElement>('.sort-btns')!;
+      (['a', 'b'] as const).forEach((k) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'game-opt'; b.textContent = labels[k];
+        b.addEventListener('click', () => {
+          if (li.dataset.done) return;
+          li.dataset.done = '1'; done++;
+          const ok = k === answer; if (ok) right++;
+          b.classList.add(ok ? 'is-right' : 'is-wrong');
+          btns.querySelectorAll('button').forEach((x) => { (x as HTMLButtonElement).disabled = true; if (x.textContent === labels[answer]) x.classList.add('is-right'); });
+          const why = li.querySelector<HTMLElement>('.sort-why')!;
+          why.hidden = false; why.textContent = `${ok ? 'Right. ' : 'Not quite. '}${li.dataset.why ?? ''}`;
+          if (score) score.textContent = done === items.length ? `You sorted ${right} of ${items.length} correctly.${right === items.length ? ' Full marks.' : ' Read the notes, then try again.'}` : `${right} of ${done} right so far`;
+          if (done === items.length) addReplay(w, original, playSorter);
+        });
+        btns.appendChild(b);
+      });
+    });
+    if (score) score.textContent = `${items.length} cards. Choose a label for each.`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-widget="sorter"]').forEach(playSorter);
+
+  // 7. Demand Gen budget check (Google recommends a daily budget of at least 10 times the target CPA).
+  document.querySelectorAll<HTMLElement>('[data-widget="tenx"]').forEach((w) => {
+    const cpa = w.querySelector<HTMLInputElement>('[name="cpa"]')!;
+    const day = w.querySelector<HTMLInputElement>('[name="day"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const show = () => {
+      const c = parseFloat(cpa.value), d = parseFloat(day.value);
+      if (!(c > 0)) { out.textContent = 'Enter both numbers to check your budget.'; return; }
+      const need = c * 10;
+      const base = `Google's recommendation for this target is ${fmt(need)} a day, about ${fmt(need * 30.4)} a month.`;
+      if (!(d > 0)) { out.textContent = base; return; }
+      out.textContent = d >= need
+        ? `${base} Your ${fmt(d)} a day covers it.`
+        : `${base} Your ${fmt(d)} a day is ${fmt(d / c)} times the target. Bid for a lighter action that costs ${fmt(d / 10)} or less each, or raise the budget.`;
+    };
+    cpa.addEventListener('input', show);
+    day.addEventListener('input', show);
+  });
 </script>
