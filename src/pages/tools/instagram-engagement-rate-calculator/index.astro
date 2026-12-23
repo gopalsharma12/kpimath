@@ -46,7 +46,7 @@ const rates = [0.5, 1, 3, 5];
   faq={faq}
   relatedTools={['engagement-rate-calculator', 'tiktok-engagement-rate-calculator', 'youtube-engagement-rate-calculator', 'ctr-calculator', 'cpm-calculator']}
 >
-  <Calculator money={false} share>
+  <Calculator money={false}>
     <NumberField id="likes" label="Likes" placeholder="300" example="300" hint="Likes on the post, reel or period." />
     <NumberField id="comments" label="Comments" placeholder="60" example="60" hint="Enter 0 if none." />
     <NumberField id="saves" label="Saves" placeholder="50" example="50" hint="Enter 0 if none." />
@@ -126,7 +126,6 @@ const rates = [0.5, 1, 3, 5];
       { id: 'posts', label: 'Posts in these totals', optional: true, min: 1 },
       { id: 'target', label: 'Target rate', optional: true, minExclusive: 0, max: 100 },
     ],
-    share: true,
     compute(v, f) {
       const total = v.likes! + v.comments! + v.saves! + v.shares!;
       const posts = v.posts ?? 1;

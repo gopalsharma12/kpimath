@@ -4,11 +4,12 @@ import { roas, targetCheck, profitAfterAds, marginalRoas } from '../src/lib/calc
 import { cac } from '../src/lib/calc/cac.ts';
 import { clv } from '../src/lib/calc/clv.ts';
 import { ctr, ctrTarget, ctrRange } from '../src/lib/calc/ctr.ts';
-import { cpm, impressionsForBudget, cpcFromCpm } from '../src/lib/calc/cpm.ts';
+import { cpm, impressionsForBudget, costFromCpm, cpcFromCpm } from '../src/lib/calc/cpm.ts';
 import { cpc } from '../src/lib/calc/cpc.ts';
 import { normCdf, normInv } from '../src/lib/calc/stats.ts';
-import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
+import { abTest, sampleSize, splitPValue } from '../src/lib/calc/abtest.ts';
 import { breakEven, profitAtRoas } from '../src/lib/calc/breakeven.ts';
+import { compareTable, toCsv } from '../src/lib/calc/compare.ts';
 import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
 import { planBudget, fromAdBudget } from '../src/lib/calc/budget.ts';
 import { emailRoi, breakEvenOrders, realEmailProfit } from '../src/lib/calc/email.ts';
@@ -458,4 +459,34 @@ test('Number display: small costs keep their decimals, no negative zero, true mi
   assert.equal(formatNumber(-0, 1), '0.0');
   assert.equal(formatNumber(-0.001, 2), '0.00');
   assert.equal(formatNumber(-220, 2), '\u2212220.00');
+});
+
+test('CPM solves for cost, and the three forms agree', () => {
+  assert.equal(costFromCpm(12, 250000), 3000);
+  assert.equal(impressionsForBudget(600, 12), 50000);
+  close(cpm(costFromCpm(7.5, 80000), 80000), 7.5);
+});
+
+test('Visitor split check (chi-square, 1 df)', () => {
+  close(splitPValue(10000, 10000), 1, 1e-6);
+  close(splitPValue(5100, 4900), 0.0455, 1e-4); // chi-square 4.0
+  assert.ok(splitPValue(10000, 9000) < 0.0005);
+});
+
+test('Sample size with more versions uses a stricter confidence level', () => {
+  const base = { baselinePct: 5, relLiftPct: 20, powerPct: 80 };
+  const two = sampleSize({ ...base, confidencePct: 95 })!;
+  const three = sampleSize({ ...base, confidencePct: 95, versions: 3 })!;
+  assert.equal(two.total, two.perVariant * 2);
+  assert.equal(three.perVariant, sampleSize({ ...base, confidencePct: 97.5 })!.perVariant);
+  assert.equal(three.total, three.perVariant * 3);
+});
+
+test('Scenario table lines up rows and the CSV is safe', () => {
+  const a = { label: 'ROAS', headline: '4.00×', inputs: [{ label: 'Spend', value: '1,000' }], rows: [{ label: 'Profit', value: '−$5' }] };
+  const b = { label: 'ROAS', headline: '3.00×', inputs: [{ label: 'Spend', value: '=2' }], rows: [{ label: 'Extra', value: 'a "b"' }] };
+  const t = compareTable([{ name: 'S1', snap: a }, { name: 'S2', snap: b }]);
+  assert.deepEqual(t, [['Result', 'S1', 'S2'], ['ROAS', '4.00×', '3.00×'], ['Spend (entered)', '1,000', '=2'], ['Profit', '−$5', '–'], ['Extra', '–', 'a "b"']]);
+  assert.match(toCsv(t), /"'=2"/);
+  assert.match(toCsv(t), /"a ""b"""/);
 });

@@ -38,7 +38,7 @@ const faq = [
   faq={faq}
   relatedTools={['cac-calculator', 'cpc-calculator', 'conversion-rate-calculator', 'roas-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="spend" label="Marketing spend" affix="money" placeholder="4,000" example="4000" hint="Total spend on the campaign or period." />
     <NumberField id="leads" label="Leads generated" placeholder="200" example="200" hint="Leads from that spend, same period." />
     <NumberField id="close" label="Lead-to-customer rate" affix="percent" optional placeholder="10" example="10" hint="Optional. Share of leads who become customers." />
@@ -97,7 +97,6 @@ const faq = [
       { id: 'qualified', label: 'Qualified leads', optional: true, minExclusive: 0 },
       { id: 'maxcac', label: 'Most you can pay per customer', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const r = cpl(v.spend!, v.leads!, v.close);
       const rows: { label: string; value: string }[] = [];

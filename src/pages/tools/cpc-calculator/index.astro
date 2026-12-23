@@ -41,7 +41,7 @@ const faq = [
   faq={faq}
   relatedTools={['ctr-calculator', 'cpm-calculator', 'cac-calculator', 'roas-calculator', 'cost-per-lead-calculator', 'google-ads-budget-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="cost" label="Ad cost" affix="money" placeholder="1,200" example="1200" hint="What you spent on the ad or campaign." />
     <NumberField id="clicks" label="Clicks" placeholder="2,000" example="2000" hint="Clicks you paid for in the same period." />
     <NumberField id="conversions" label="Conversions" optional placeholder="80" example="80" hint="Optional. Sales, leads or other actions, for CPA and conversion rate." />
@@ -111,7 +111,6 @@ const faq = [
       { id: 'impressions', label: 'Impressions', optional: true, minExclusive: 0 },
       { id: 'target', label: 'Target CPA', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const cost = v.cost!, clicks = v.clicks!;
       if (v.conversions != null && v.conversions > clicks) return { message: 'Conversions cannot be higher than clicks here. Check that both numbers cover the same campaign and dates.' };

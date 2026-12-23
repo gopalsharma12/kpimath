@@ -39,7 +39,7 @@ const faq = [
   faq={faq}
   relatedTools={['cpc-calculator', 'roas-calculator', 'marketing-budget-calculator', 'conversion-rate-calculator', 'cost-per-lead-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="conversions" label="Conversions wanted per month" placeholder="100" example="100" hint="Sales, leads or other actions you want." />
     <NumberField id="cr" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that convert." />
     <NumberField id="cpc" label="Average cost per click (CPC)" affix="money" placeholder="1.50" example="1.5" hint="What you expect to pay per click." />
@@ -97,7 +97,6 @@ const faq = [
       { id: 'budget', label: 'Monthly budget you have', optional: true, minExclusive: 0 },
       { id: 'cpa', label: 'Target cost per conversion', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const r = adsBudget(v.conversions!, v.cr!, v.cpc!, v.value);
       const rows = [

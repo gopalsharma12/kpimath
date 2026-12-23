@@ -40,7 +40,7 @@ const faq = [
   faq={faq}
   relatedTools={['roas-calculator', 'break-even-roas-calculator', 'marketing-roi-calculator', 'cpc-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="acos" label="ACOS" affix="percent" optional placeholder="25" example="25" hint="Fill in ACOS or ROAS, not both." />
     <NumberField id="roas" label="ROAS" affix="times" optional placeholder="4" example="" hint="Fill in ROAS to convert it to ACOS." />
     <NumberField id="margin" label="Profit margin before ad costs" affix="percent" optional placeholder="30" example="30" hint="Optional. For the break-even check." />
@@ -101,7 +101,6 @@ const faq = [
       { id: 'total', label: 'Total sales', optional: true, minExclusive: 0 },
       { id: 'keep', label: 'Profit you want to keep', optional: true, min: 0, max: 99 },
     ],
-    share: true,
     compute(v, f) {
       const fromSpend = v.acos == null && v.roas == null && v.spend != null && v.sales != null;
       if (v.acos == null && v.roas == null && !fromSpend) return { message: 'Enter your ACOS or your ROAS, or both ad spend and sales from ads.' };

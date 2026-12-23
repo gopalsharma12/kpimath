@@ -42,7 +42,7 @@ const faq = [
   faq={faq}
   relatedTools={['cpm-calculator', 'cpc-calculator', 'roas-calculator', 'utm-builder']}
 >
-  <Calculator money={false} share>
+  <Calculator money={false}>
     <NumberField id="impressions" label="Impressions" placeholder="10,000" example="10000" hint="How many times the ad or link was shown." />
     <NumberField id="clicks" label="Clicks" placeholder="640" example="640" hint="Clicks on the same ad or link in the same period." />
     <NumberField id="target" label="Target CTR" affix="percent" optional placeholder="8" example="8" hint="Optional. For example, 8 for an 8% target." />
@@ -99,7 +99,6 @@ const faq = [
       { id: 'impressionsB', label: 'Impressions, ad B', optional: true, minExclusive: 0 },
       { id: 'clicksB', label: 'Clicks, ad B', optional: true, min: 0 },
     ],
-    share: true,
     compute(v, f) {
       const impressions = v.impressions!, clicks = v.clicks!, target = v.target;
       if (clicks > impressions) return { message: 'Clicks cannot be higher than impressions. Check that both numbers cover the same ad and dates.' };
@@ -137,6 +136,11 @@ const faq = [
       return {
         label: 'Click-through rate',
         headline: `${f.num(c)}%`,
+        bars: [
+          { label: v.clicksB != null && v.impressionsB != null ? 'Ad A' : 'Your CTR', value: c, text: `${f.num(c)}%` },
+          ...(v.clicksB != null && v.impressionsB != null ? [{ label: 'Ad B', value: ctr(v.clicksB, v.impressionsB), text: `${f.num(ctr(v.clicksB, v.impressionsB))}%` }] : []),
+          ...(target != null ? [{ label: 'Your target', value: target, text: `${f.num(target)}%` }] : []),
+        ],
         rows,
         note,
         copy: `CTR ${f.num(c)}% (${f.num(clicks, 0)} clicks ÷ ${f.num(impressions, 0)} impressions). Calculated at kpimath.com`,

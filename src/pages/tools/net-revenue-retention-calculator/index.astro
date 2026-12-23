@@ -39,7 +39,7 @@ const faq = [
   faq={faq}
   relatedTools={['churn-rate-calculator', 'retention-rate-calculator', 'mrr-arr-calculator', 'customer-lifetime-value-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="start" label="Starting MRR" affix="money" placeholder="500,000" example="500000" hint="From customers you already had at the start." />
     <NumberField id="exp" label="Expansion MRR" affix="money" placeholder="75,000" example="75000" hint="Upgrades, cross-sells, extra seats. Enter 0 if none." />
     <NumberField id="con" label="Contraction MRR" affix="money" placeholder="20,000" example="20000" hint="Lost to downgrades. Enter 0 if none." />
@@ -117,7 +117,6 @@ const faq = [
       { id: 'months', label: 'Months in the period', optional: true, minExclusive: 0, max: 60 },
       { id: 'target', label: 'Target NRR', optional: true, minExclusive: 0, max: 500 },
     ],
-    share: true,
     compute(v, f) {
       if (v.con! + v.churn! > v.start!) return { message: 'Contraction plus churn cannot be more than starting MRR. Check that all four numbers cover the same customers and period.' };
       const r = nrr(v.start!, v.exp!, v.con!, v.churn!);

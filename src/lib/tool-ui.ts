@@ -1,4 +1,5 @@
 import { parseNumber } from './parse';
+import { mountCompare } from './compare';
 import { formatMoney, formatNumber, currencySymbol } from './format';
 
 export interface FieldSpec {
@@ -14,7 +15,9 @@ export interface FieldSpec {
 }
 export type Values = Record<string, number | null>;
 export interface Row { label: string; value: string }
-export interface View { label: string; headline: string; rows: Row[]; note?: string; copy: string }
+/** One bar in the small comparison chart above the result rows, for example "Your ROAS" against "Target". */
+export interface Bar { label: string; value: number; text: string }
+export interface View { label: string; headline: string; rows: Row[]; note?: string; copy: string; bars?: Bar[] }
 export interface Fmt {
   money(n: number): string;
   num(n: number, digits?: number, fixed?: boolean): string;
@@ -23,8 +26,6 @@ export interface Options {
   fields: FieldSpec[];
   /** Return a View, or {message} to show a hint instead of a result. */
   compute(v: Values, fmt: Fmt): View | { message: string } | null;
-  /** Fill fields from a shared link, and wire the "Copy link" button (Calculator needs the `share` prop). */
-  share?: boolean;
 }
 
 const STORE_KEY = 'kpimath:currency';
@@ -48,14 +49,18 @@ export function mountCalculator(opts: Options) {
   const rowsEl = $<HTMLElement>('result-rows');
   const note = $<HTMLElement>('result-note');
   const copyBtn = $<HTMLButtonElement>('copy-result');
+  const bars = $<HTMLElement>('result-bars');
+  const status = $<HTMLElement>('result-status');
+  const peek = $<HTMLButtonElement>('result-peek');
   let copyText = '';
+  let current: View | null = null;
 
   const initial = savedCurrency();
   if ([...select.options].some((o) => o.value === initial)) select.value = initial;
 
   // Shared numbers travel in the URL fragment (#aov=80&...), which browsers never send to a server.
   // It is removed from the address straight away, before analytics loads and reads the page URL.
-  if (opts.share && location.hash.includes('=')) {
+  if (location.hash.includes('=')) {
     const shared = new URLSearchParams(location.hash.slice(1));
     history.replaceState(null, '', location.pathname + location.search);
     for (const f of opts.fields) $<HTMLInputElement>(f.id).value = (shared.get(f.id) ?? '').slice(0, 20);
@@ -91,6 +96,33 @@ export function mountCalculator(opts: Options) {
     empty.hidden = false;
     body.hidden = true;
     copyText = '';
+    current = null;
+    peek.hidden = true;
+    announce('');
+  }
+
+  // Screen readers hear one short sentence once typing pauses, not the whole panel on every key press.
+  let statusTimer: number | undefined;
+  function announce(text: string) {
+    window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(() => (status.textContent = text), 900);
+  }
+
+  function showBars(list: Bar[] = []) {
+    const max = Math.max(...list.map((b) => b.value));
+    const show = list.length > 1 && max > 0;
+    bars.hidden = !show;
+    bars.replaceChildren(...(show ? list : []).map((b) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = b.label;
+      const value = document.createElement('strong');
+      value.textContent = b.text;
+      const track = document.createElement('i');
+      track.style.setProperty('--w', `${Math.max(0, (b.value / max) * 100)}%`);
+      li.append(name, value, track);
+      return li;
+    }));
   }
 
   function updateAffixes() {
@@ -101,7 +133,9 @@ export function mountCalculator(opts: Options) {
     });
   }
 
-  function update() {
+  let errorTimer: number | undefined;
+  function update(settled = false) {
+    window.clearTimeout(errorTimer);
     updateAffixes();
     const values: Values = {};
     let hasError = false;
@@ -122,6 +156,11 @@ export function mountCalculator(opts: Options) {
         if (f.min !== undefined && n < f.min) msg = f.min === 0 ? 'Enter 0 or more.' : `Enter ${f.min} or more.`;
         else if (f.minExclusive !== undefined && n <= f.minExclusive) msg = `Enter a number greater than ${f.minExclusive}.`;
         else if (f.max !== undefined && n > f.max) msg = `Enter ${f.max} or less.`;
+      }
+      // Half-typed numbers ("9" on the way to "95") are not mistakes yet: wait for a pause or for the visitor to leave the field.
+      if (msg && !settled && document.activeElement === inputOf(f.id) && !inputOf(f.id).hasAttribute('aria-invalid')) {
+        errorTimer = window.setTimeout(() => update(true), 900);
+        return;
       }
       setError(f.id, msg);
       if (msg) hasError = true;
@@ -146,11 +185,17 @@ export function mountCalculator(opts: Options) {
         return [dt, dd];
       }),
     );
+    showBars(out.bars);
     note.textContent = out.note ?? '';
     note.hidden = !out.note;
     empty.hidden = true;
     body.hidden = false;
     copyText = out.copy;
+    current = out;
+    peek.hidden = false;
+    peek.querySelector('strong')!.textContent = out.headline;
+    peek.querySelector('span')!.textContent = out.label;
+    announce(`${out.label}: ${out.headline}`);
     if (!used) { used = true; track('calculator_use'); }
   }
 
@@ -159,8 +204,9 @@ export function mountCalculator(opts: Options) {
     return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
   }
 
-  form.addEventListener('input', update);
-  form.addEventListener('submit', (e) => { e.preventDefault(); update(); });
+  form.addEventListener('input', () => update());
+  form.addEventListener('change', () => update(true));
+  form.addEventListener('submit', (e) => { e.preventDefault(); update(true); });
   select.addEventListener('change', () => {
     try { localStorage.setItem(STORE_KEY, select.value); } catch { /* storage blocked: ignore */ }
     update();
@@ -197,7 +243,7 @@ export function mountCalculator(opts: Options) {
   wireCopy(copyBtn, () => copyText, 'copy_result');
 
   const linkBtn = document.getElementById('copy-link') as HTMLButtonElement | null;
-  if (opts.share && linkBtn) {
+  if (linkBtn) {
     wireCopy(linkBtn, () => {
       const p = new URLSearchParams();
       for (const f of opts.fields) if (inputOf(f.id).value.trim()) p.set(f.id, inputOf(f.id).value.trim());
@@ -205,6 +251,23 @@ export function mountCalculator(opts: Options) {
       return `${location.origin}${location.pathname}#${p}`;
     }, 'copy_link');
   }
+
+  // Phones: while the form fills the screen, a small bar keeps the answer in view. Tapping it goes to the full result.
+  new IntersectionObserver(([e]) => { peek.dataset.off = String(e.isIntersecting || e.boundingClientRect.top < 0); }, { rootMargin: '0px 0px -72px 0px' }).observe(panel);
+  peek.addEventListener('click', () => {
+    panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    panel.focus({ preventScroll: true });
+  });
+
+  mountCompare({
+    snapshot: () => current && {
+      headline: current.headline,
+      label: current.label,
+      rows: current.rows,
+      inputs: opts.fields.filter((f) => inputOf(f.id).value.trim()).map((f) => ({ label: f.label, value: inputOf(f.id).value.trim() })),
+    },
+    track,
+  });
 
   // Open the optional section when it already holds numbers (shared link, or the browser restored the form).
   for (const f of opts.fields) if (inputOf(f.id).value) inputOf(f.id).closest('details')?.setAttribute('open', '');

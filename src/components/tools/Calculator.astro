@@ -2,10 +2,8 @@
 import { CURRENCIES } from '../../lib/format';
 interface Props {
   money?: boolean;
-  /** Show a "Copy link" button. Pass `share: true` to mountCalculator as well. */
-  share?: boolean;
 }
-const { money = true, share = false } = Astro.props;
+const { money = true } = Astro.props;
 ---
 <section aria-label="Calculator" class="calculator">
   <div class="calc-bar">
@@ -23,18 +21,33 @@ const { money = true, share = false } = Astro.props;
   <form class="calc" id="calc" novalidate>
     <slot />
   </form>
-  <div class="result-panel" id="result" data-state="empty" aria-live="polite">
+  <div class="result-peek-dock"><button type="button" class="result-peek" id="result-peek" hidden data-off="true"><span></span> <strong></strong> <em>See details</em></button></div>
+  <p class="visually-hidden" id="result-status" role="status"></p>
+  <div class="result-panel" id="result" data-state="empty" tabindex="-1" role="group" aria-label="Result">
     <p class="result-empty" id="result-empty">Enter your numbers above to see the result.</p>
     <div class="result-body" id="result-body" hidden>
       <p class="result-label" id="result-label"></p>
       <p class="result-headline" id="result-headline"></p>
+      <ul class="result-bars" id="result-bars" role="list" hidden></ul>
       <dl class="result-rows" id="result-rows"></dl>
       <p class="result-note" id="result-note" hidden></p>
       <div class="result-actions">
         <button type="button" class="btn" id="copy-result">Copy result</button>
-        {share && <button type="button" class="btn" id="copy-link">Copy link to these numbers</button>}
+        <button type="button" class="btn" id="copy-link">Copy link to these numbers</button>
+        <button type="button" class="btn" id="add-compare">Add to comparison</button>
       </div>
     </div>
+  </div>
+  <div class="compare-area">
+    <p class="note" id="compare-status" role="status"></p>
+    <section class="compare" id="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">Compare scenarios</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways"><table id="compare-table"></table></div>
+      <div class="calc-actions">
+        <button type="button" class="btn-ghost" id="compare-csv">Download as CSV</button>
+        <button type="button" class="btn-ghost" id="compare-clear">Clear comparison</button>
+      </div>
+    </section>
   </div>
   <noscript><p class="empty">This calculator needs JavaScript. It runs in your browser and sends nothing to a server.</p></noscript>
 </section>

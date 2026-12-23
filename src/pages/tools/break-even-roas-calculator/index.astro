@@ -40,7 +40,7 @@ const faq = [
   faq={faq}
   relatedTools={['roas-calculator', 'cpc-calculator', 'customer-lifetime-value-calculator', 'cac-calculator', 'acos-to-roas-calculator', 'break-even-point-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="aov" label="Average order value" affix="money" placeholder="80" example="80" hint="What a customer pays per order, before ad cost." />
     <NumberField id="cogs" label="Product cost per order" affix="money" placeholder="40" example="40" hint="What the items in an average order cost you." />
     <NumberField id="other" label="Other costs per order" affix="money" optional placeholder="8" example="8" hint="Optional. Shipping, packaging and any flat fees." />
@@ -112,7 +112,6 @@ const faq = [
       { id: 'refund', label: 'Refund rate', optional: true, min: 0, max: 99 },
       { id: 'current', label: 'Your current ROAS', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const r = breakEven({ aov: v.aov!, cogs: v.cogs!, other: v.other ?? 0, feePct: v.fee, refundPct: v.refund, targetProfitPct: v.target });
       if (!r) return { message: 'Your costs are as high as the order value, so no ROAS can break even. Check the numbers or raise the price.' };
@@ -144,6 +143,11 @@ const faq = [
       return {
         label: 'Break-even ROAS',
         headline: `${f.num(r.breakEvenRoas)}×`,
+        bars: [
+          { label: 'Break-even ROAS', value: r.breakEvenRoas, text: `${f.num(r.breakEvenRoas)}×` },
+          ...(v.target != null && r.targetRoas != null ? [{ label: 'Target ROAS', value: r.targetRoas, text: `${f.num(r.targetRoas)}×` }] : []),
+          ...(v.current != null ? [{ label: 'Your ROAS now', value: v.current, text: `${f.num(v.current)}×` }] : []),
+        ],
         rows,
         note,
         copy: `Break-even ROAS ${f.num(r.breakEvenRoas)}× (margin ${f.num(r.marginPct)}%, break-even CPA ${f.money(r.breakEvenCpa)}). Calculated at kpimath.com`,

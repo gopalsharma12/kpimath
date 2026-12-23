@@ -40,7 +40,7 @@ const faq = [
   faq={faq}
   relatedTools={['roas-calculator', 'customer-lifetime-value-calculator', 'ctr-calculator', 'conversion-rate-calculator', 'marketing-roi-calculator', 'utm-builder']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="sent" label="Emails sent" placeholder="20,000" example="20000" hint="Emails delivered across the campaign or period." />
     <NumberField id="click" label="Click rate" affix="percent" placeholder="2.5" example="2.5" hint="Clicks as a share of emails sent." />
     <NumberField id="conv" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that placed an order." />
@@ -110,7 +110,6 @@ const faq = [
       { id: 'unsub', label: 'Unsubscribe rate', optional: true, min: 0, max: 100 },
       { id: 'subvalue', label: 'Yearly profit per subscriber', optional: true, min: 0 },
     ],
-    share: true,
     compute(v, f) {
       const r = emailRoi({ sent: v.sent!, clickPct: v.click!, convPct: v.conv!, aov: v.aov!, cost: v.cost!, marginPct: v.margin });
       if (r.roiRevenuePct == null) return { message: 'Enter a campaign cost above 0 to calculate ROI. Even free emails cost time.' };

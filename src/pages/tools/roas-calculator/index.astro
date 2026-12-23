@@ -41,7 +41,7 @@ const faq = [
   faq={faq}
   relatedTools={['cac-calculator', 'customer-lifetime-value-calculator', 'break-even-roas-calculator', 'cpm-calculator', 'acos-to-roas-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="revenue" label="Ad revenue" affix="money" placeholder="12,400" example="12400" hint="Revenue your ads brought in for the period." />
     <NumberField id="spend" label="Ad spend" affix="money" placeholder="3,100" example="3100" hint="What you spent on those ads in the same period." />
     <NumberField id="target" label="Target ROAS" affix="times" optional placeholder="3" example="3" hint="Optional. For example, 3 for a 3× target." />
@@ -105,7 +105,6 @@ const faq = [
       { id: 'prevRevenue', label: 'Ad revenue last period', optional: true, min: 0 },
       { id: 'prevSpend', label: 'Ad spend last period', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const revenue = v.revenue!, spend = v.spend!, target = v.target;
       const r = roas(revenue, spend);
@@ -149,6 +148,11 @@ const faq = [
       return {
         label: 'Return on ad spend',
         headline: `${f.num(r)}×`,
+        bars: [
+          { label: 'Your ROAS', value: r, text: `${f.num(r)}×` },
+          ...(target != null ? [{ label: 'Your target', value: target, text: `${f.num(target)}×` }] : []),
+          ...(v.margin != null ? [{ label: 'Break-even', value: 100 / v.margin, text: `${f.num(100 / v.margin)}×` }] : []),
+        ],
         rows,
         note,
         copy: `ROAS ${f.num(r)}× (revenue ${f.money(revenue)} ÷ ad spend ${f.money(spend)}). Calculated at kpimath.com`,

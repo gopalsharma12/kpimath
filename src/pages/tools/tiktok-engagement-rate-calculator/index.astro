@@ -43,7 +43,7 @@ const rates = [2, 4, 6, 10];
   faq={faq}
   relatedTools={['engagement-rate-calculator', 'instagram-engagement-rate-calculator', 'youtube-engagement-rate-calculator', 'cpm-calculator']}
 >
-  <Calculator money={false} share>
+  <Calculator money={false}>
     <NumberField id="likes" label="Likes" placeholder="600" example="600" hint="Likes on the video." />
     <NumberField id="comments" label="Comments" placeholder="80" example="80" hint="Enter 0 if none." />
     <NumberField id="shares" label="Shares" placeholder="70" example="70" hint="Enter 0 if none." />
@@ -118,7 +118,6 @@ const rates = [2, 4, 6, 10];
       { id: 'videos', label: 'Videos in these totals', optional: true, min: 1 },
       { id: 'target', label: 'Target rate', optional: true, minExclusive: 0, max: 100 },
     ],
-    share: true,
     compute(v, f) {
       const total = v.likes! + v.comments! + v.shares! + v.saves!;
       const videos = v.videos ?? 1;

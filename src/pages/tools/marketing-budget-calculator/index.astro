@@ -39,7 +39,7 @@ const faq = [
   faq={faq}
   relatedTools={['break-even-roas-calculator', 'cpc-calculator', 'roas-calculator', 'cac-calculator', 'google-ads-budget-calculator', 'break-even-point-calculator']}
 >
-  <Calculator share>
+  <Calculator>
     <NumberField id="goal" label="Revenue goal from paid marketing" affix="money" placeholder="120,000" example="120000" hint="The revenue you want ads to bring in over the period." />
     <NumberField id="aov" label="Average order value" affix="money" placeholder="80" example="80" hint="What a customer pays per order." />
     <NumberField id="conv" label="Conversion rate" affix="percent" placeholder="2.5" example="2.5" hint="Share of paid clicks that become orders." />
@@ -112,7 +112,6 @@ const faq = [
       { id: 'margin', label: 'Profit margin before ads', optional: true, minExclusive: 0, max: 100 },
       { id: 'have', label: 'Ad budget you have', optional: true, minExclusive: 0 },
     ],
-    share: true,
     compute(v, f) {
       const r = planBudget({ revenueGoal: v.goal!, aov: v.aov!, convPct: v.conv!, cpc: v.cpc!, months: v.months });
       const rows = [
