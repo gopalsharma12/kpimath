@@ -155,4 +155,247 @@ const articleLd = {
     boxes.forEach((b) => b.addEventListener('change', update));
     update();
   });
+
+  /** Adds a "Play again" button that restores a finished game to its starting state. */
+  const addReplay = (w: HTMLElement, original: string, play: (w: HTMLElement) => void) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'game-replay'; b.textContent = 'Play again';
+    b.addEventListener('click', () => {
+      w.innerHTML = original;
+      play(w);
+      w.querySelector<HTMLButtonElement>('.game-opt')?.focus({ preventScroll: true });
+      w.scrollIntoView({ block: 'start' });
+    });
+    w.appendChild(b);
+  };
+
+  // 5. Quiz: each .quiz-q has options in a list; data-correct is the 1-based right option; .quiz-why explains.
+  const playQuiz = (w: HTMLElement) => {
+    const original = w.innerHTML;
+    const qs = Array.from(w.querySelectorAll<HTMLElement>('.quiz-q'));
+    const score = w.querySelector<HTMLElement>('.game-score');
+    let right = 0, done = 0;
+    qs.forEach((q) => {
+      const correct = Number(q.dataset.correct);
+      const why = q.querySelector<HTMLElement>('.quiz-why');
+      if (why) why.hidden = true;
+      const items = Array.from(q.querySelectorAll<HTMLLIElement>('li'));
+      items.forEach((li, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'game-opt'; b.innerHTML = li.innerHTML;
+        li.replaceChildren(b);
+        b.addEventListener('click', () => {
+          if (q.dataset.done) return;
+          q.dataset.done = '1'; done++;
+          const ok = i + 1 === correct; if (ok) right++;
+          b.classList.add(ok ? 'is-right' : 'is-wrong');
+          items[correct - 1].querySelector('button')!.classList.add('is-right');
+          items.forEach((l) => (l.querySelector('button') as HTMLButtonElement).disabled = true);
+          if (why) { why.hidden = false; why.prepend(Object.assign(document.createElement('strong'), { textContent: ok ? 'Right. ' : 'Not quite. ' })); }
+          if (score) score.textContent = done === qs.length ? `You got ${right} of ${qs.length}. ${right === qs.length ? 'Full marks.' : 'Read the notes, then try again.'}` : `${right} of ${done} right so far`;
+          if (done === qs.length) addReplay(w, original, playQuiz);
+        });
+      });
+    });
+    if (score) score.textContent = `${qs.length} questions. Tap an answer.`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-widget="quiz"]').forEach(playQuiz);
+
+  // 6. Sorter: each li in .sort-list has data-answer ("a", "b" or "c") and data-why. Labels come from data-a, data-b and an optional data-c.
+  const playSorter = (w: HTMLElement) => {
+    const original = w.innerHTML;
+    const labels: Record<string, string> = { a: w.dataset.a ?? 'A', b: w.dataset.b ?? 'B', ...(w.dataset.c ? { c: w.dataset.c } : {}) };
+    const items = Array.from(w.querySelectorAll<HTMLLIElement>('.sort-list > li'));
+    const score = w.querySelector<HTMLElement>('.game-score');
+    let right = 0, done = 0;
+    items.forEach((li) => {
+      const text = li.innerHTML;
+      const answer = li.dataset.answer!;
+      li.innerHTML = `<span class="sort-text">${text}</span><span class="sort-btns"></span><span class="sort-why" hidden></span>`;
+      const btns = li.querySelector<HTMLElement>('.sort-btns')!;
+      Object.keys(labels).forEach((k) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'game-opt'; b.textContent = labels[k];
+        b.addEventListener('click', () => {
+          if (li.dataset.done) return;
+          li.dataset.done = '1'; done++;
+          const ok = k === answer; if (ok) right++;
+          b.classList.add(ok ? 'is-right' : 'is-wrong');
+          btns.querySelectorAll('button').forEach((x) => { (x as HTMLButtonElement).disabled = true; if (x.textContent === labels[answer]) x.classList.add('is-right'); });
+          const why = li.querySelector<HTMLElement>('.sort-why')!;
+          why.hidden = false; why.textContent = `${ok ? 'Right. ' : 'Not quite. '}${li.dataset.why ?? ''}`;
+          if (score) score.textContent = done === items.length ? `You sorted ${right} of ${items.length} correctly.${right === items.length ? ' Full marks.' : ' Read the notes, then try again.'}` : `${right} of ${done} right so far`;
+          if (done === items.length) addReplay(w, original, playSorter);
+        });
+        btns.appendChild(b);
+      });
+    });
+    if (score) score.textContent = `${items.length} cards. Choose a label for each.`;
+  };
+  document.querySelectorAll<HTMLElement>('[data-widget="sorter"]').forEach(playSorter);
+
+  // 7. Demand Gen budget check (Google recommends a daily budget of at least 10 times the target CPA).
+  document.querySelectorAll<HTMLElement>('[data-widget="tenx"]').forEach((w) => {
+    const cpa = w.querySelector<HTMLInputElement>('[name="cpa"]')!;
+    const day = w.querySelector<HTMLInputElement>('[name="day"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const show = () => {
+      const c = parseFloat(cpa.value), d = parseFloat(day.value);
+      if (!(c > 0)) { out.textContent = 'Enter both numbers to check your budget.'; return; }
+      const need = c * 10;
+      const base = `Google's recommendation for this target is ${fmt(need)} a day, about ${fmt(need * 30.4)} a month.`;
+      if (!(d > 0)) { out.textContent = base; return; }
+      out.textContent = d >= need
+        ? `${base} Your ${fmt(d)} a day covers it.`
+        : `${base} Your ${fmt(d)} a day is ${fmt(d / c)} times the target. Bid for a lighter action that costs ${fmt(d / 10)} or less each, or raise the budget.`;
+    };
+    cpa.addEventListener('input', show);
+    day.addEventListener('input', show);
+  });
+
+  // 8. Funnel what-if: customers before and after improving one step by a relative percentage.
+  document.querySelectorAll<HTMLElement>('[data-widget="funnel"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 1 });
+    const show = () => {
+      const x: Record<string, number> = { v: get('v'), a: get('a'), b: get('b'), c: get('c') };
+      const g = get('g');
+      if (!(x.v > 0) || ![x.a, x.b, x.c].every((r) => r >= 0 && r <= 100) || !(g >= 0)) { out.textContent = 'Enter your numbers to see the difference.'; return; }
+      const total = (y: Record<string, number>) => (y.v * y.a * y.b * y.c) / 1e6;
+      const s = w.querySelector<HTMLSelectElement>('[name="s"]')!.value;
+      const next = x[s] * (1 + g / 100);
+      if (s !== 'v' && next > 100) { out.textContent = 'That would push the step above 100%. Try a smaller improvement.'; return; }
+      const now = total(x), then = total({ ...x, [s]: next });
+      out.textContent = `Customers go from ${fmt(now)} to ${fmt(then)} a month. That step moves from ${fmt(x[s])}${s === 'v' ? '' : '%'} to ${fmt(next)}${s === 'v' ? '' : '%'}. Now switch the step and compare.`;
+    };
+    w.querySelectorAll('input, select').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
+  // 9. Break-even cost per click: profit per sale before ads times conversion rate.
+  document.querySelectorAll<HTMLElement>('[data-widget="maxcpc"]').forEach((w) => {
+    const p = w.querySelector<HTMLInputElement>('[name="p"]')!;
+    const r = w.querySelector<HTMLInputElement>('[name="r"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const show = () => {
+      const a = parseFloat(p.value), b = parseFloat(r.value);
+      if (!(a > 0) || !(b > 0) || b > 100) { out.textContent = 'Enter both numbers to see your limit.'; return; }
+      const cpc = (a * b) / 100;
+      out.textContent = `Break-even is ${fmt(cpc)} a click. To keep half of your profit, pay no more than ${fmt(cpc / 2)}. You need about ${Math.ceil(100 / b)} clicks for each sale.`;
+    };
+    p.addEventListener('input', show);
+    r.addEventListener('input', show);
+  });
+
+  // 10. Cost per sale from a cost per view: view price / (visit rate x conversion rate).
+  document.querySelectorAll<HTMLElement>('[data-widget="cpv"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    const show = () => {
+      const v = get('v'), c = get('c'), r = get('r'), p = get('p');
+      if (![v, c, r, p].every((n) => n > 0) || c > 100 || r > 100) { out.textContent = 'Enter your numbers to see the cost per sale.'; return; }
+      const rate = (c / 100) * (r / 100);
+      const cost = v / rate;
+      out.textContent = `Each sale costs about ${fmt(cost)}, which is ${cost > p ? `${fmt(cost - p)} more than you make` : `${fmt(p - cost)} less than you make`}. You break even at ${fmt(p * rate, 3)} per view, and need about ${Math.ceil(1 / rate).toLocaleString()} views for each sale.`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
+  // 10b. Attribution: share one sale between three ads under a chosen model.
+  document.querySelectorAll<HTMLElement>('[data-widget="credit"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const model = w.querySelector<HTMLSelectElement>('[name="m"]')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const show = () => {
+      const v = get('v'), days = [get('a'), get('b'), get('c')];
+      if (!(v > 0) || days.some((d) => !(d >= 0))) { out.textContent = 'Enter the value of the sale and the days before it.'; return; }
+      if (days[0] < days[1] || days[1] < days[2]) { out.textContent = 'The first ad should be the oldest and the last ad the most recent.'; return; }
+      const weights: Record<string, number[]> = {
+        last: [0, 0, 1], first: [1, 0, 0], linear: [1, 1, 1], position: [40, 20, 40],
+        decay: days.map((d) => 2 ** ((days[2] - d) / 7)),
+      };
+      const share = weights[model.value], sum = share.reduce((x, y) => x + y, 0);
+      out.textContent = ['First ad', 'Second ad', 'Last ad']
+        .map((n, i) => `${n}: ${fmt((v * share[i]) / sum)} (${Math.round((share[i] / sum) * 100)}%)`).join('. ') + '.';
+    };
+    w.querySelectorAll('input, select').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
+  // 11. Campaign plan check: clicks, sales and cost per sale for a budget, plus two harder cases.
+  document.querySelectorAll<HTMLElement>('[data-widget="planner"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const show = () => {
+      const b = get('b'), c = get('c'), r = get('r'), p = get('p');
+      if (![b, c, r, p].every((n) => n > 0) || r > 100) { out.textContent = 'Enter your numbers to check the plan.'; return; }
+      const clicks = b / c, sales = (clicks * r) / 100, cpa = c / (r / 100);
+      const verdict = cpa * 2 <= p ? 'It would still not lose money if only half as many visitors bought.'
+        : cpa * 1.5 <= p ? 'It survives clicks that cost 50% more, but not half the conversion rate.'
+        : cpa <= p ? 'It works only if things go as expected. Clicks that cost 50% more would lose money.'
+        : 'It loses money on each sale. Change the page, the price or the keywords first.';
+      out.textContent = `About ${fmt(clicks, 0)} clicks and ${fmt(sales, 1)} sales, at ${fmt(cpa)} per sale. Profit after ads: ${fmt(sales * p - b, 0)}. ${verdict}${sales < 10 ? ' Fewer than 10 sales is a very small test.' : ''}`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
+
+  // 12. Responsive search ad shuffler: shows random mixes of the typed lines and points out limits and repetition.
+  document.querySelectorAll<HTMLElement>('[data-widget="adpreview"]').forEach((w) => {
+    const area = (n: string) => w.querySelector<HTMLTextAreaElement>(`[name="${n}"]`)!;
+    const lines = (n: string, max: number) => area(n).value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, max);
+    const mock = w.querySelector<HTMLElement>('.ad-mock')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const pick = (list: string[], n: number) => {
+      const a = [...list];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a.slice(0, n);
+    };
+    const draw = () => {
+      const row = (cls: string, text: string) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+      mock.replaceChildren(
+        row('ad-label', 'Sponsored · example.com'),
+        row('ad-head', pick(lines('h', 15), 3).join(' - ') || 'Your headlines appear here'),
+        row('ad-desc', pick(lines('d', 4), 2).join(' ')),
+      );
+    };
+    const check = () => {
+      const h = lines('h', 15), d = lines('d', 4), notes: string[] = [];
+      const long = [...h.filter((l) => [...l].length > 30).map((l) => `"${l}" has ${[...l].length} characters, the limit is 30.`), ...d.filter((l) => [...l].length > 90).map((l) => `"${l.slice(0, 25)}..." has ${[...l].length} characters, the limit is 90.`)];
+      notes.push(...long);
+      if (h.length < 3) notes.push('You need at least 3 headlines.');
+      if (d.length < 2) notes.push('You need at least 2 descriptions.');
+      const skip = new Set(['with', 'your', 'from', 'that', 'this', 'have', 'more', 'before', 'near']);
+      const seen: Record<string, number> = {};
+      h.forEach((l) => new Set(l.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).forEach((x) => { if (!skip.has(x)) seen[x] = (seen[x] ?? 0) + 1; }));
+      const top = Object.entries(seen).sort((a, b) => b[1] - a[1])[0];
+      if (top && h.length >= 4 && top[1] > h.length / 2) notes.push(`"${top[0]}" is in ${top[1]} of ${h.length} headlines. Try lines without it.`);
+      out.textContent = `${h.length} of 15 headlines, ${d.length} of 4 descriptions. ${notes.join(' ') || 'No line is too long.'}`;
+    };
+    w.querySelector('button')!.addEventListener('click', draw);
+    w.querySelectorAll('textarea').forEach((t) => t.addEventListener('input', () => { draw(); check(); }));
+    draw(); check();
+  });
+
+  // 13. Two ad platforms against real orders: claimed sales, the least possible overlap and the blended cost.
+  document.querySelectorAll<HTMLElement>('[data-widget="overlap"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const show = () => {
+      const gs = get('gs'), gc = get('gc'), ms = get('ms'), mc = get('mc'), o = get('o');
+      if (![gs, gc, ms, mc].every((n) => n >= 0) || !(o > 0)) { out.textContent = 'Enter your numbers to compare the reports with your orders.'; return; }
+      const claimed = gc + mc, extra = claimed - o;
+      out.textContent = `The two reports claim ${fmt(claimed, 0)} sales and you had ${fmt(o, 0)} orders. ${extra > 0 ? `At least ${fmt(extra, 0)} of the claims are duplicates or not real orders.` : 'The claims fit inside your orders, but some may still be the same sale.'} Total spend for each order was ${fmt((gs + ms) / o)}${gc > 0 ? `, while Google reports ${fmt(gs / gc)}` : ''}${mc > 0 ? ` ${gc > 0 ? 'and' : ', while'} Meta reports ${fmt(ms / mc)}` : ''}. Orders that came from neither platform are in that total too.`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
 </script>
