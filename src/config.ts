@@ -36,6 +36,7 @@ export const CATEGORIES = {
   planning: { name: 'Budgets and planning', description: 'Marketing budgets, email ROI and forecasting.', intro: "Use these guides before you spend. They show how many sales cover your fixed costs, what a realistic Google Ads budget looks like, and how to work back from a goal to a monthly figure." },
   'google-ads': { name: 'Google Ads', description: 'How Google Ads works, campaign types, bidding and measurement.', intro: "These guides follow Google's own help pages and link to them, so you can check each rule at its source. If you are new, start with how Google Ads works, then choose a campaign type, then set a budget." },
   'seo-aeo-geo': { name: 'SEO, AEO and GEO', description: 'Search and AI-answer visibility, explained and tested.', intro: "SEO is about ranking in search results. AEO and GEO are newer names for being quoted in direct answers and AI tools. The guide here separates what Google has confirmed from what is still opinion." },
+  'platform-updates': { name: 'Platform updates', description: 'Major changes to Google Ads, Meta, Search and AI search, with what to do about each.', intro: "Ad platforms and search engines change their rules often. These guides cover only the changes that affect your campaigns or traffic, say what is confirmed by the platform itself and what is only reported by others, and show the date they were last checked." },
 } as const;
 
 export type CategoryId = keyof typeof CATEGORIES;
