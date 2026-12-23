@@ -57,6 +57,8 @@ Google Ads is the platform for running campaigns for your brand or product direc
 | How is budget set? | An average daily budget; Google may spend up to 2 times it on a day, and up to 30.4 times it in a month |
 | How do you judge it? | Cost per conversion and return on ad spend against your own margin |
 
+Google Ads covers the paid side of search. For the unpaid side, see [SEO vs AEO vs GEO](/blog/seo-vs-aeo-vs-geo/).
+
 ## What is Google Ads in digital marketing?
 
 In digital marketing, Google Ads is the paid search and display channel: advertisers pay to show ads on Google Search and across Google's other properties and partner sites. It is for advertisers who want to reach people at the moment they search. It is not the same as Google AdSense, which is the program publishers use to show other people's ads on their own sites.

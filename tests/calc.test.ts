@@ -11,7 +11,7 @@ import { abTest, sampleSize } from '../src/lib/calc/abtest.ts';
 import { breakEven, profitAtRoas } from '../src/lib/calc/breakeven.ts';
 import { buildUtmUrl, tidyValue } from '../src/lib/calc/utm.ts';
 import { planBudget, fromAdBudget } from '../src/lib/calc/budget.ts';
-import { emailRoi } from '../src/lib/calc/email.ts';
+import { emailRoi, breakEvenOrders, realEmailProfit } from '../src/lib/calc/email.ts';
 import { funnel } from '../src/lib/calc/funnel.ts';
 import { payback } from '../src/lib/calc/payback.ts';
 import { churn } from '../src/lib/calc/churn.ts';
@@ -23,7 +23,7 @@ import { retention } from '../src/lib/calc/retention.ts';
 import { acosToRoas, roasToAcos, tacos } from '../src/lib/calc/acos.ts';
 import { mrr } from '../src/lib/calc/mrr.ts';
 import { breakEvenPoint } from '../src/lib/calc/breakeven-units.ts';
-import { nrr } from '../src/lib/calc/nrr.ts';
+import { nrr, annualised, expansionNeeded } from '../src/lib/calc/nrr.ts';
 import { arpu } from '../src/lib/calc/arpu.ts';
 import { parseNumber } from '../src/lib/parse.ts';
 import { formatMoney, formatNumber, currencySymbol } from '../src/lib/format.ts';
@@ -421,4 +421,22 @@ test('Marketing budget: what a fixed budget brings in', () => {
   const r = fromAdBudget(24000, 80, 2.5, 0.6); // 40,000 clicks, 1,000 orders
   close(r.orders, 1000, 1e-6);
   close(r.revenue, 80000, 1e-6);
+});
+
+test('NRR extras: yearly rate and expansion needed', () => {
+  close(annualised(99, 1), 88.63848717161292, 1e-6);
+  close(annualised(105, 12), 105);
+  close(annualised(90, 6), 81);
+  close(expansionNeeded(500000, 20000, 30000, 110), 100000, 1e-6);
+  assert.equal(expansionNeeded(1000, 0, 0, 90), 0);
+});
+
+test('Email extras: break-even orders and stricter profit', () => {
+  close(breakEvenOrders(400, 60, 50), 400 / 30);
+  close(breakEvenOrders(400, 100), 4);
+  const s = realEmailProfit({ grossProfit: 450, cost: 400, sent: 20000, anywayPct: 20, unsubPct: 0.1, subscriberValue: 2 });
+  close(s.extraProfit, 360);
+  close(s.listLoss, 40);
+  close(s.net, -80);
+  close(s.roiPct, -20);
 });

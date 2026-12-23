@@ -45,6 +45,8 @@ Customer churn counts customers. Revenue churn compares the recurring revenue lo
 
 The two can diverge: a business can lose few customers and still have high revenue churn if those customers were on higher-value plans. Recurly recommends calculating both.
 
+Neither one shows what the customers who stayed did next. If some of them upgraded, the [net revenue retention calculator](/tools/net-revenue-retention-calculator/) puts those upgrades and the losses into one figure.
+
 Example numbers: you start the month with 100 customers paying 10,000 in total. Five leave. If all five were on a 50 plan, customer churn is 5% but revenue churn is only 250 ÷ 10,000 = 2.5%. If all five were on a 500 plan, revenue churn is 2,500 ÷ 10,000 = <strong>25%</strong> with the same customer churn.
 
 ## Monthly churn to annual churn

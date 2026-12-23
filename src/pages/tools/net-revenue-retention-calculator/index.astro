@@ -3,24 +3,28 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { annualised } from '../../../lib/calc/nrr';
 
 const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter the recurring revenue (MRR) from existing customers at the start of the period.',
   'Enter the MRR added by upgrades, cross-sells and extra seats (expansion), lost to downgrades (contraction) and lost to cancellations (churn).',
+  'Open the extra fields to turn a monthly or quarterly result into a yearly one, or to see the expansion you need for a target.',
   'Read net revenue retention (NRR) and gross revenue retention (GRR).',
 ];
 const sources = [
   { title: 'Gainsight: Net revenue retention', url: 'https://www.gainsight.com/blog/net-revenue-retention/' },
+  { title: 'ChartMogul: Net revenue retention (NRR)', url: 'https://chartmogul.com/saas-metrics/nrr/' },
 ];
-const sourcesNote = 'Gainsight gives NRR as (starting MRR + expansion MRR − contraction MRR − churned MRR) ÷ starting MRR × 100, and GRR as the same without expansion. Its worked example (500,000 starting MRR, 75,000 expansion, 20,000 contraction, 30,000 churn) gives an NRR of 105% and a GRR of 90%, and is used here.';
+const sourcesNote = 'Gainsight gives NRR as (starting MRR + expansion MRR − contraction MRR − churned MRR) ÷ starting MRR × 100, and GRR as the same without expansion. Its worked example (500,000 starting MRR, 75,000 expansion, 20,000 contraction, 30,000 churn) gives an NRR of 105% and a GRR of 90%, and is used here. ChartMogul is the source for the benchmark figures and for the note on reactivated customers. The yearly conversion and the expansion needed for a target are this site\'s own arithmetic.';
 const faq = [
   { q: 'What is net revenue retention (NRR)?', a: 'NRR measures how much recurring revenue you keep from existing customers over a period, counting upgrades and losses. Above 100% means existing customers grew your revenue even before any new customers.' },
   { q: 'How do I calculate NRR?', a: 'Add expansion to starting MRR, subtract contraction and churn, divide by starting MRR, and multiply by 100. With 500,000 starting, 75,000 expansion, 20,000 contraction and 30,000 churn, NRR is 105%.' },
   { q: 'What is the difference between NRR and GRR?', a: 'GRR leaves out expansion, so it only shows what you lost and can never go above 100%. NRR includes expansion and can. The gap between the two is the revenue growth from existing customers.' },
   { q: 'What is net dollar retention (NDR)?', a: 'It is another name for net revenue retention. Both use the same formula, so use whichever your team or investors prefer.' },
   { q: 'Which customers should be counted?', a: 'Only customers who were already paying at the start of the period. New customers who joined during the period are left out of both the numerator and the starting MRR.' },
-  { q: 'What is a good NRR?', a: 'Above 100% is the usual goal, since it means the base grows on its own. How high you need to be depends on your market and stage, so track your own trend and compare with similar companies.' },
+  { q: 'What is a good NRR?', a: 'Above 100% means the base grows on its own, but many companies are below it. ChartMogul looked at 3,500 software companies in December 2025 and reports a median NRR of 82% for B2B SaaS, with the top quarter at 97% or more.' },
+  { q: 'How do I turn monthly NRR into yearly NRR?', a: 'Raise the monthly figure to the power of 12. A monthly NRR of 99% is 0.99^12, or 88.6% over a year. Multiplying the monthly loss by 12 gives a slightly wrong answer, because each month starts from a smaller base.' },
 ];
 ---
 <ToolLayout
@@ -28,18 +32,25 @@ const faq = [
   title="Net Revenue Retention (NRR) Calculator"
   description="Free net revenue retention calculator: enter starting MRR, expansion, contraction and churn to get NRR and gross revenue retention (GRR)."
   intro="Net revenue retention (NRR) is (starting MRR + expansion − contraction − churn) ÷ starting MRR × 100. Starting at 500,000 with 75,000 expansion, 20,000 contraction and 30,000 churn gives 105%. Enter your own numbers below."
-  updated="2026-12-16"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['churn-rate-calculator', 'retention-rate-calculator', 'mrr-arr-calculator', 'customer-lifetime-value-calculator']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="start" label="Starting MRR" affix="money" placeholder="500,000" example="500000" hint="From customers you already had at the start." />
     <NumberField id="exp" label="Expansion MRR" affix="money" placeholder="75,000" example="75000" hint="Upgrades, cross-sells, extra seats. Enter 0 if none." />
     <NumberField id="con" label="Contraction MRR" affix="money" placeholder="20,000" example="20000" hint="Lost to downgrades. Enter 0 if none." />
     <NumberField id="churn" label="Churned MRR" affix="money" placeholder="30,000" example="30000" hint="Lost to cancellations. Enter 0 if none." />
+    <details class="more-fields">
+      <summary>Convert to a yearly figure or set a target</summary>
+      <div class="more-grid">
+        <NumberField id="months" label="Months in the period" optional placeholder="3" hint="1 for a month, 3 for a quarter, 12 for a year." />
+        <NumberField id="target" label="Target NRR" affix="percent" optional placeholder="110" hint="Shows the expansion you need with the same losses." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -49,6 +60,41 @@ const faq = [
 
     <h2>Worked example</h2>
     <p>Starting MRR is 500,000. Expansion adds 75,000, contraction removes 20,000 and churn removes 30,000. NRR is (500,000 + 75,000 − 20,000 − 30,000) ÷ 500,000 = <strong>105%</strong>. GRR is (500,000 − 20,000 − 30,000) ÷ 500,000 = <strong>90%</strong>. The 15-point gap is the expansion.</p>
+
+    <h2>Monthly NRR to yearly NRR</h2>
+    <p><span class="formula">yearly NRR = monthly NRR ^ 12</span></p>
+    <p>Always say which period a figure covers. A 98% NRR sounds similar for a month and a year, but it is not.</p>
+    <table>
+      <thead><tr><th scope="col">Monthly NRR</th><th scope="col">Yearly NRR</th></tr></thead>
+      <tbody>
+        {[97, 98, 99, 100, 101, 102].map((m) => <tr><td>{m}%</td><td>{annualised(m, 1).toFixed(1)}%</td></tr>)}
+      </tbody>
+    </table>
+
+    <h2>What NRR does over several years</h2>
+    <p>This is what 100 of MRR from today's customers becomes if the same yearly NRR repeats, with no new customers.</p>
+    <table>
+      <thead><tr><th scope="col">Yearly NRR</th>{[1, 2, 3, 5].map((y) => <th scope="col">After {y} {y === 1 ? 'year' : 'years'}</th>)}</tr></thead>
+      <tbody>
+        {[80, 90, 100, 110, 120].map((n) => <tr><td>{n}%</td>{[1, 2, 3, 5].map((y) => <td>{Math.round(100 * (n / 100) ** y)}</td>)}</tr>)}
+      </tbody>
+    </table>
+    <p>At 80%, two thirds of the revenue is gone in five years, and new sales have to replace it before the business can grow.</p>
+
+    <h2>What is a normal NRR?</h2>
+    <p>In December 2025 <a href="https://chartmogul.com/saas-metrics/nrr/" rel="noopener">ChartMogul</a> looked at 3,500 software companies. The median NRR for B2B SaaS was 82%, and the top quarter reached 97% or more. The page does not say which period those figures cover, only that 12 months is the common choice, so compare them with a yearly NRR and with some care. A result under 100% is common, and your own trend matters more than a round number.</p>
+
+    <h2>How much expansion do you need?</h2>
+    <p><span class="formula">expansion needed = starting MRR × (target NRR − 100%) + contraction + churn</span></p>
+    <p>To reach 110% in the example above, you need 500,000 × 10% + 20,000 + 30,000 = <strong>100,000</strong> of expansion, which is 25,000 more than you had. Cutting churn by 25,000 would get you there too.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Counting new customers.</strong> Someone who joined during the period belongs in new MRR, not in expansion.</li>
+      <li><strong>Reporting NRR without GRR.</strong> A few large upgrades can hide many cancellations. If NRR is 105% and GRR is 75%, you have a churn problem.</li>
+      <li><strong>Treating returning customers differently each time.</strong> ChartMogul adds reactivated customers back in, and Gainsight's formula has no such line. Pick one method and keep it.</li>
+      <li><strong>Trusting a small base.</strong> With 20 customers, one upgrade can move NRR by several points.</li>
+    </ul>
 
     <h2>Existing customers only</h2>
     <p>Both measures use only customers who were already paying at the start. Revenue from new customers is left out, so NRR shows how well you grow and keep the base you have.</p>
@@ -60,7 +106,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { nrr } from '../../../lib/calc/nrr';
+  import { nrr, annualised, expansionNeeded } from '../../../lib/calc/nrr';
 
   mountCalculator({
     fields: [
@@ -68,10 +114,25 @@ const faq = [
       { id: 'exp', label: 'Expansion MRR', min: 0 },
       { id: 'con', label: 'Contraction MRR', min: 0 },
       { id: 'churn', label: 'Churned MRR', min: 0 },
+      { id: 'months', label: 'Months in the period', optional: true, minExclusive: 0, max: 60 },
+      { id: 'target', label: 'Target NRR', optional: true, minExclusive: 0, max: 500 },
     ],
+    share: true,
     compute(v, f) {
       if (v.con! + v.churn! > v.start!) return { message: 'Contraction plus churn cannot be more than starting MRR. Check that all four numbers cover the same customers and period.' };
       const r = nrr(v.start!, v.exp!, v.con!, v.churn!);
+      const extra: { label: string; value: string }[] = [];
+      let more = '';
+      if (v.months != null && v.months !== 12) {
+        const y = annualised(r.nrrPct, v.months);
+        extra.push({ label: 'Yearly NRR at this rate', value: `${f.num(y, 1)}%` }, { label: 'Yearly GRR at this rate', value: `${f.num(annualised(r.grrPct, v.months), 1)}%` });
+        more += ` If every period went the same way, yearly NRR would be ${f.num(y, 1)}%.`;
+      }
+      if (v.target != null) {
+        const need = expansionNeeded(v.start!, v.con!, v.churn!, v.target);
+        extra.push({ label: `Expansion needed for ${f.num(v.target, 2, false)}% NRR`, value: f.money(need) });
+        more += need > v.exp! ? ` To reach ${f.num(v.target, 2, false)}% you need ${f.money(need - v.exp!)} more expansion, or that much less churn and contraction.` : ` You are at or above your ${f.num(v.target, 2, false)}% target.`;
+      }
       return {
         label: 'Net revenue retention (NRR)',
         headline: `${f.num(r.nrrPct)}%`,
@@ -79,8 +140,9 @@ const faq = [
           { label: 'Gross revenue retention (GRR)', value: `${f.num(r.grrPct)}%` },
           { label: 'MRR from the same customers at the end', value: f.money(r.endMrr) },
           { label: r.net >= 0 ? 'Net MRR gained' : 'Net MRR lost', value: f.money(Math.abs(r.net)) },
+          ...extra,
         ],
-        note: r.nrrPct >= 100 ? `Existing customers grew recurring revenue by ${f.money(r.net)} even before new customers.` : `Existing customers shrank recurring revenue by ${f.money(-r.net)}, so new sales must cover the gap just to stay level.`,
+        note: (r.nrrPct >= 100 ? `Existing customers grew recurring revenue by ${f.money(r.net)} even before new customers.` : `Existing customers shrank recurring revenue by ${f.money(-r.net)}, so new sales must cover the gap just to stay level.`) + more,
         copy: `NRR ${f.num(r.nrrPct)}%, GRR ${f.num(r.grrPct)}%. Calculated at kpimath.com`,
       };
     },
