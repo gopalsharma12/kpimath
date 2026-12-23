@@ -125,7 +125,7 @@ There is a catch in that study too. In most pairs, one ad was pinned and the oth
 ## How do you improve an ad that is running?
 
 1. **Wait for enough clicks.** The [significance calculator](/tools/statistical-significance-calculator/) tells you if a difference is likely to be real.
-2. **Read the asset report.** Look for lines that hardly ever show, and lines that show a lot but never lead to a sale.
+2. **Read the asset report.** Look for lines that hardly ever show, and lines that show a lot but never lead to a sale. Links and pictures count too: see the [assets guide](/blog/google-ads-assets/).
 3. **Change two or three lines, not all of them.** New text brings new combinations, and you want to know what caused the result.
 4. **Test an idea, not a comma.** Price against speed is a test. "Book Now" against "Book Today" is not.
 5. **Give a second ad a different idea.** Google reports 6.6% more conversions on average when advertisers go from one ad to two, at a similar cost each. That is Google's own data again.

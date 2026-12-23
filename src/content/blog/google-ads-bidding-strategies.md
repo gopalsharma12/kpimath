@@ -76,7 +76,7 @@ Here is what that does to a budget of 1,000 a month:
 
 *A simplified example. Real campaigns rarely move the full distance.*
 
-**What to do:** open each campaign with the status "Limited by budget". Compare the target with the real cost over the last month, leaving out the most recent days because some sales arrive late. If you liked the real number more, make it your target.
+**What to do:** open each campaign with the status "Limited by budget". Compare the target with the real cost over the last month, leaving out the most recent days because some sales arrive late. If you liked the real number more, make it your target. The [budgets guide](/blog/google-ads-budgets/) helps you decide if more money is worth it.
 
 This applies to Search, Shopping, Performance Max and Demand Gen. App campaigns and the video reach and video view types keep the old behaviour.
 

@@ -127,7 +127,7 @@ Keep one idea per ad. All the images and videos in an ad share its headlines, so
 1. **Check tracking first.** Make sure the Google tag records the action you care about.
 2. **Create the campaign.** Choose Sales, Leads, Website traffic, or YouTube reach, views and engagements, then pick the conversion goal.
 3. **Set bidding and budget.** Maximize conversions is the simple start if you have no history. Add a target CPA once you know your real cost.
-4. **Build ad groups by audience.** Keep past visitors and new people apart. They behave differently and you will want to see both.
+4. **Build ad groups by audience.** Keep past visitors and new people apart. They behave differently and you will want to see both. The [audiences guide](/blog/google-ads-audiences/) compares the types.
 5. **Choose channels.** "All Google channels" is the broad option, with the Display Network as an add-on. Pick by hand only when you have a reason, such as vertical video that belongs on Shorts.
 6. **Decide on optimized targeting.** It is recommended by Google, and it can go beyond the audience you picked. Turn it off if you are testing that audience.
 7. **Add the ads,** then wait. A new campaign can show "Learning" for up to seven days.

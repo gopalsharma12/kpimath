@@ -55,7 +55,7 @@ Google names six parts:
 | --- | --- | --- |
 | Your bid | The most you would pay for a click | Yes |
 | Ad and page quality | Will people click, does it fit, is the page useful? | Yes |
-| Assets | Extra links, prices, phone number | Yes |
+| [Assets](/blog/google-ads-assets/) | Extra links, prices, phone number | Yes |
 | The search | Place, time, device, exact words | Only by targeting |
 | The competition | How close the others are | No |
 | Minimums | What an ad needs to show at all | Indirectly, with quality |

@@ -86,7 +86,7 @@ The network itself stays. [Google says](https://blog.google/products/ads-commerc
 | Setting | In Demand Gen | Do this |
 | --- | --- | --- |
 | Target CPA, target ROAS, maximize conversions or clicks | Works | Nothing |
-| Remarketing lists, Customer Match, custom segments | Works | Nothing |
+| [Remarketing lists](/blog/google-ads-remarketing/), Customer Match, custom segments | Works | Nothing |
 | Responsive ads and static image banners | Works | Add a logo, which is required |
 | Manual CPC | Gone | Use target CPC |
 | Viewable impressions bidding (vCPM) | Gone | Google suggests Maximize clicks |
