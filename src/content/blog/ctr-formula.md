@@ -2,7 +2,7 @@
 title: "CTR formula: how to calculate click-through rate"
 seoTitle: "CTR formula: how to calculate CTR"
 answer: "CTR, click-through rate, equals clicks divided by impressions, times 100. Google gives the example of 5 clicks on 100 impressions, which is a 5% CTR."
-description: "The CTR formula explained with a worked example: divide clicks by impressions, then see how to read the result and where CTR goes wrong."
+description: "The CTR formula with worked examples: clicks ÷ impressions × 100, how to average CTR across campaigns, and how many impressions you need."
 date: 2026-12-23
 category: ad-metrics
 tool: ctr-calculator
@@ -11,6 +11,8 @@ author: gopal
 sources:
   - title: "Google Ads Help: About clickthrough rate (CTR)"
     url: "https://support.google.com/google-ads/answer/2615875"
+  - title: "NIST Engineering Statistics Handbook: Confidence intervals for a proportion"
+    url: "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
 faq:
   - q: "What is the formula for CTR?"
     a: "CTR equals clicks divided by impressions. Multiply by 100 to show it as a percentage. Google's help page gives 5 clicks on 100 impressions as a 5% CTR."
@@ -24,6 +26,8 @@ faq:
     a: "Both are columns in your ads platform's campaign report. Use the same date range and level, such as campaign or ad group, for both."
   - q: "How do I calculate CTR in a spreadsheet?"
     a: "Put clicks in one cell and impressions in another, and divide them. Format the result cell as a percentage so 0.05 shows as 5%."
+  - q: "How do I calculate the average CTR of several campaigns?"
+    a: "Add up all the clicks, add up all the impressions, then divide the two totals. Averaging the CTR percentages is wrong, because a small campaign would count as much as a large one."
 draft: false
 ---
 
@@ -46,11 +50,38 @@ The same formula can be turned around.
 
 To reach a 4% CTR on 40,000 impressions you need 0.04 × 40,000 = 1,600 clicks.
 
+## How to average CTR the right way
+
+Do not average the percentages. Add up the clicks, add up the impressions, then divide once. Averaging percentages gives a tiny campaign the same weight as a large one.
+
+| Campaign | Impressions | Clicks | CTR |
+| --- | --- | --- | --- |
+| Brand search | 2,000 | 400 | 20% |
+| Generic search | 50,000 | 1,500 | 3% |
+| Total | 52,000 | 1,900 | 3.65% |
+
+The simple average of 20% and 3% is 11.5%, more than three times the real figure of 1,900 ÷ 52,000 = 3.65%. In a spreadsheet, that means `=SUM(clicks)/SUM(impressions)`, never `=AVERAGE(ctr)`.
+
+The same table shows why an account's CTR can fall when nothing got worse. If generic search grows while brand stays flat, the total drops, even though both campaigns still have the CTR they had before.
+
+## How many impressions before you trust a CTR?
+
+A CTR from a small sample is a rough estimate. This table shows the range the true CTR probably sits in when you measure 5%, using a 95% Wilson interval, a standard method for percentages.
+
+| Impressions | Clicks | Measured CTR | Likely range |
+| --- | --- | --- | --- |
+| 100 | 5 | 5% | 2.2% to 11.2% |
+| 1,000 | 50 | 5% | 3.8% to 6.5% |
+| 10,000 | 500 | 5% | 4.6% to 5.4% |
+| 100,000 | 5,000 | 5% | 4.9% to 5.1% |
+
+At 100 impressions, an ad on 5% and an ad on 9% could be equally good. To compare two ads properly, put both into the [statistical significance calculator](/tools/statistical-significance-calculator/).
+
 ## Where CTR can mislead
 
 - It ignores what happens after the click. A high CTR with a low conversion rate buys expensive clicks that do not turn into customers.
 - Compare like with like. Search, display and video ads behave very differently.
-- Small numbers swing a lot: 2 clicks on 20 impressions is 10%, but it is not a reliable signal.
+- Brand searches lift the total. People who type your name were already looking for you, so report brand and generic CTR separately.
 
 ### How I improve CTR
 

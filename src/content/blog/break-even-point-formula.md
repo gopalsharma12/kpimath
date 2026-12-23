@@ -2,7 +2,7 @@
 title: "Break-even point formula: how to calculate break-even units"
 seoTitle: "Break-even point formula with a worked example"
 answer: "The break-even point in units equals fixed costs divided by the contribution margin per unit, where contribution margin is the sale price minus the variable cost per unit. With 6,000 in fixed costs, a 50 price and 25 variable cost, you break even at 240 units."
-description: "The break-even point formula in units and revenue, with a worked example, how to add a profit target, and the common mistakes to avoid."
+description: "The break-even point formula in units and revenue, with worked examples for a price change, an ad campaign and more than one product."
 date: 2026-12-23
 category: planning
 tool: break-even-point-calculator
@@ -24,6 +24,8 @@ faq:
     a: "Costs that do not change with the number of units sold, such as rent, salaries and software. Costs that rise with each unit, such as materials and shipping, are variable."
   - q: "Why round break-even units up?"
     a: "You cannot sell part of a unit, so the result is rounded up to the next whole unit. If the maths gives 166.67, you need 167 sales to break even."
+  - q: "How does a discount change the break-even point?"
+    a: "It raises it by more than the discount. With a price of 50, a variable cost of 25 and 6,000 of fixed costs, a 10% discount lifts break-even from 240 to 300 units, a 25% increase."
 draft: false
 ---
 
@@ -44,6 +46,31 @@ To find the units for a profit goal, add it to the fixed costs.
 <p class="formula">units for a target = (fixed costs + profit target) ÷ contribution margin</p>
 
 For a target of 2,000, you need (6,000 + 2,000) ÷ 25 = 320 units.
+
+## What a price change does to break-even
+
+Price moves break-even more than most people expect, because the whole change lands on the contribution margin. This uses the same example: 6,000 of fixed costs and a variable cost of 25.
+
+| Price | Contribution margin | Break-even units | Change in units |
+| --- | --- | --- | --- |
+| 40 (20% off) | 15 | 400 | +67% |
+| 45 (10% off) | 20 | 300 | +25% |
+| 50 | 25 | 240 | none |
+| 55 (10% more) | 30 | 200 | −17% |
+
+A 10% discount means selling 25% more units just to stand still. Check this before you plan a sale.
+
+## Break-even for an ad campaign
+
+Treat the campaign cost as the fixed cost. This is the same formula with different labels.
+
+<p class="formula">sales needed = campaign cost ÷ contribution margin per sale</p>
+
+A campaign that costs 3,000 and sells a product with a margin of 25 needs 3,000 ÷ 25 = <strong>120 sales</strong> to pay for itself. If the landing page converts 2% of visitors, that is 120 ÷ 0.02 = 6,000 visits, so you can pay at most 3,000 ÷ 6,000 = 0.50 a click. For ongoing campaigns, the [break-even ROAS calculator](/tools/break-even-roas-calculator/) gives the same answer as a ratio.
+
+## Break-even with more than one product
+
+Use a weighted average margin based on what you actually sell. Suppose 70% of units are product A with a margin of 25, and 30% are product B with a margin of 10. The weighted margin is 0.7 × 25 + 0.3 × 10 = 20.50. With 6,000 of fixed costs, break-even is 6,000 ÷ 20.50 = 292.7, so 293 units in total. If the mix shifts towards B, you need more.
 
 ## Common mistakes
 
