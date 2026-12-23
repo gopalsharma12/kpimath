@@ -289,4 +289,20 @@ const articleLd = {
     p.addEventListener('input', show);
     r.addEventListener('input', show);
   });
+
+  // 10. Cost per sale from a cost per view: view price / (visit rate x conversion rate).
+  document.querySelectorAll<HTMLElement>('[data-widget="cpv"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    const show = () => {
+      const v = get('v'), c = get('c'), r = get('r'), p = get('p');
+      if (![v, c, r, p].every((n) => n > 0) || c > 100 || r > 100) { out.textContent = 'Enter your numbers to see the cost per sale.'; return; }
+      const rate = (c / 100) * (r / 100);
+      const cost = v / rate;
+      out.textContent = `Each sale costs about ${fmt(cost)}, which is ${cost > p ? `${fmt(cost - p)} more than you make` : `${fmt(p - cost)} less than you make`}. You break even at ${fmt(p * rate, 3)} per view, and need about ${Math.ceil(1 / rate).toLocaleString()} views for each sale.`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
 </script>
