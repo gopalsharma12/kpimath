@@ -324,4 +324,56 @@ const articleLd = {
     w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
     show();
   });
+
+  // 12. Responsive search ad shuffler: shows random mixes of the typed lines and points out limits and repetition.
+  document.querySelectorAll<HTMLElement>('[data-widget="adpreview"]').forEach((w) => {
+    const area = (n: string) => w.querySelector<HTMLTextAreaElement>(`[name="${n}"]`)!;
+    const lines = (n: string, max: number) => area(n).value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, max);
+    const mock = w.querySelector<HTMLElement>('.ad-mock')!;
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const pick = (list: string[], n: number) => {
+      const a = [...list];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a.slice(0, n);
+    };
+    const draw = () => {
+      const row = (cls: string, text: string) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+      mock.replaceChildren(
+        row('ad-label', 'Sponsored · example.com'),
+        row('ad-head', pick(lines('h', 15), 3).join(' - ') || 'Your headlines appear here'),
+        row('ad-desc', pick(lines('d', 4), 2).join(' ')),
+      );
+    };
+    const check = () => {
+      const h = lines('h', 15), d = lines('d', 4), notes: string[] = [];
+      const long = [...h.filter((l) => [...l].length > 30).map((l) => `"${l}" has ${[...l].length} characters, the limit is 30.`), ...d.filter((l) => [...l].length > 90).map((l) => `"${l.slice(0, 25)}..." has ${[...l].length} characters, the limit is 90.`)];
+      notes.push(...long);
+      if (h.length < 3) notes.push('You need at least 3 headlines.');
+      if (d.length < 2) notes.push('You need at least 2 descriptions.');
+      const skip = new Set(['with', 'your', 'from', 'that', 'this', 'have', 'more', 'before', 'near']);
+      const seen: Record<string, number> = {};
+      h.forEach((l) => new Set(l.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).forEach((x) => { if (!skip.has(x)) seen[x] = (seen[x] ?? 0) + 1; }));
+      const top = Object.entries(seen).sort((a, b) => b[1] - a[1])[0];
+      if (top && h.length >= 4 && top[1] > h.length / 2) notes.push(`"${top[0]}" is in ${top[1]} of ${h.length} headlines. Try lines without it.`);
+      out.textContent = `${h.length} of 15 headlines, ${d.length} of 4 descriptions. ${notes.join(' ') || 'No line is too long.'}`;
+    };
+    w.querySelector('button')!.addEventListener('click', draw);
+    w.querySelectorAll('textarea').forEach((t) => t.addEventListener('input', () => { draw(); check(); }));
+    draw(); check();
+  });
+
+  // 13. Two ad platforms against real orders: claimed sales, the least possible overlap and the blended cost.
+  document.querySelectorAll<HTMLElement>('[data-widget="overlap"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const show = () => {
+      const gs = get('gs'), gc = get('gc'), ms = get('ms'), mc = get('mc'), o = get('o');
+      if (![gs, gc, ms, mc].every((n) => n >= 0) || !(o > 0)) { out.textContent = 'Enter your numbers to compare the reports with your orders.'; return; }
+      const claimed = gc + mc, extra = claimed - o;
+      out.textContent = `The two reports claim ${fmt(claimed, 0)} sales and you had ${fmt(o, 0)} orders. ${extra > 0 ? `At least ${fmt(extra, 0)} of the claims are duplicates or not real orders.` : 'The claims fit inside your orders, but some may still be the same sale.'} Total spend for each order was ${fmt((gs + ms) / o)}${gc > 0 ? `, while Google reports ${fmt(gs / gc)}` : ''}${mc > 0 ? ` ${gc > 0 ? 'and' : ', while'} Meta reports ${fmt(ms / mc)}` : ''}. Orders that came from neither platform are in that total too.`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
 </script>

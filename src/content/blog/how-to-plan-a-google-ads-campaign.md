@@ -99,7 +99,7 @@ If the page needs work, move the start date. Every visitor you send to a poor pa
 
 ## How will you count results?
 
-Name the action, the place where it is counted, and the person who checks it works. For example: "Order confirmed page, Google Ads conversion, tested by Asha on Monday." If phone calls matter, plan for those too, or half of your results will be invisible.
+Name the action, the place where it is counted, and the person who checks it works. The [conversion tracking guide](/blog/google-ads-conversion-tracking/) covers the setup. For example: "Order confirmed page, Google Ads conversion, tested by Asha on Monday." If phone calls matter, plan for those too, or half of your results will be invisible.
 
 ## When will you stop, or grow?
 

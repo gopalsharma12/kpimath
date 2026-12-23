@@ -64,7 +64,7 @@ Google's figure is 14% more conversions or conversion value at a similar cost, f
 
 Ask four questions instead:
 
-1. **Is conversion tracking right?** If not, stop. More automation on wrong data gives you wrong results faster.
+1. **Is [conversion tracking](/blog/google-ads-conversion-tracking/) right?** If not, stop. More automation on wrong data gives you wrong results faster.
 2. **Is the campaign limited by budget?** Google says AI Max will not be effective if it is. You cannot pay for the searches you have now.
 3. **Are all your pages safe to send people to?** Think of old offers, job pages and blog posts.
 4. **Are there things your ads must never say?** Medical, legal and finance businesses should be slow here.

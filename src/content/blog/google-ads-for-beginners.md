@@ -71,7 +71,7 @@ You may see a temporary hold on your card, or be asked for a small prepayment. G
 
 A Search campaign needs at least one conversion goal. Choose the action closest to money that you can track: an order, a booking, a submitted form or a phone call.
 
-Set up tracking and test it yourself before you spend anything. Place an order or send the form, then check that it appears. Without this, you will know what you spent but never what you got.
+Set up tracking and test it yourself before you spend anything. The [conversion tracking guide](/blog/google-ads-conversion-tracking/) goes through each screen. Place an order or send the form, then check that it appears. Without this, you will know what you spent but never what you got.
 
 ## Step 3: choose a few keywords that show intent
 
@@ -114,7 +114,7 @@ For the budget, divide what you can spend in a month by 30.4. Google can spend u
 
 ## Step 5: write an ad that answers the search
 
-A responsive search ad needs at least 3 headlines and 2 descriptions. You can add up to 15 headlines of 30 characters and 4 descriptions of 90. Google mixes them, so each one has to make sense alone.
+A responsive search ad needs at least 3 headlines and 2 descriptions. You can add up to 15 headlines of 30 characters and 4 descriptions of 90. Google mixes them, so each one has to make sense alone. There are 15 worked examples in [responsive search ads](/blog/responsive-search-ads/).
 
 Aim for eight to ten that say different things:
 

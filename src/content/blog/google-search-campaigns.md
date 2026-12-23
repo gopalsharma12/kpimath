@@ -95,7 +95,7 @@ AI Max is a set of options inside a Search campaign. Google switches it on by de
 | **Text customization** | Writes extra ad text from your site and ads | Claims you would not make |
 | **Final URL expansion** | Sends people to another page on your site | Visits to old or thin pages |
 
-You can turn search term matching off for an ad group, and the other two off for a campaign. You can also exclude pages and brands. If you rely on pinned headlines, note that Google does not respect the pins when Final URL expansion is on.
+You can turn search term matching off for an ad group, and the other two off for a campaign. You can also exclude pages and brands. If you rely on [pinned headlines](/blog/responsive-search-ads/), note that Google does not respect the pins when Final URL expansion is on.
 
 I would wait until these three are true: sales are tracked correctly, the campaign is not running out of budget, and you already have a decent list of negative keywords. Before that, you are asking a system to find more of something it cannot recognise. The [AI Max guide](/blog/google-ads-ai-max/) covers testing and the move from Dynamic Search Ads.
 

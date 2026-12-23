@@ -121,7 +121,7 @@ One more trap: do not use the "lost to budget" impression share column with Maxi
 
 ## Three expensive mistakes
 
-1. **Counting easy actions as sales.** If a page view or a button click is a primary conversion, the system will happily find people who click buttons.
+1. **Counting easy actions as sales.** If a page view or a button click is a [primary conversion](/blog/google-ads-conversion-tracking/), the system will happily find people who click buttons.
 2. **Splitting data into tiny campaigns.** Four campaigns with five sales each give the system less to work with than one with twenty. More on this in the [Search campaigns guide](/blog/google-search-campaigns/).
 3. **Reacting to a bad Tuesday.** With 3 sales a day on average, a day with none is not strange. Look at two weeks.
 
