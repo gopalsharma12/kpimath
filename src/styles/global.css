@@ -533,3 +533,36 @@ a.sum-row:hover .sum-name { text-decoration: underline; }
 .gh-foot > span:first-child { flex: none; }
 @media (min-width: 48rem) { .gh-filters ul { flex-wrap: wrap; } }
 .doc a { overflow-wrap: anywhere; }
+
+/* ---- Calculator extras: comparison bars, answer bar on phones, scenario table ---- */
+.result-panel:focus { outline: none; }
+.result-bars { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.7rem; }
+.result-bars[hidden] { display: none; }
+.result-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; font-size: var(--step--1); }
+.result-bars span { color: #dfe4ff; }
+.result-bars i { grid-column: 1 / -1; height: 0.6rem; border-radius: 999px; background: linear-gradient(#c3ccff, #c3ccff) 0 / var(--w) 100% no-repeat rgba(255, 255, 255, 0.18); }
+.result-bars li:first-child i { background-image: linear-gradient(#ffd23f, #ffd23f); }
+
+.result-peek-dock { position: sticky; bottom: 0; height: 0; z-index: 5; }
+.result-peek { position: absolute; inset: auto 0 0.5rem; display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.4rem 1rem; border: 2px solid #fff; border-radius: 12px; background: var(--blue); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.result-peek[hidden], .result-peek[data-off='true'] { display: none; }
+.result-peek span { flex: 1; min-width: 0; font-size: 0.8125rem; line-height: 1.25; }
+.result-peek strong { font-size: 1.25rem; white-space: nowrap; }
+.result-peek em { font-style: normal; font-size: 0.8125rem; text-decoration: underline; white-space: nowrap; }
+
+.compare-area .note { margin: 0.75rem 0 0; }
+.compare-area .note:empty { display: none; }
+.compare { margin-top: 1.25rem; }
+.compare h2 { margin: 0 0 0.75rem; font-size: var(--step-1); }
+.compare .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+.compare table { width: 100%; border-collapse: collapse; background: #fff; }
+.compare th, .compare td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: bottom; font-size: var(--step--1); }
+.compare tr > :first-child { text-align: left; min-width: 9rem; }
+.compare tbody th { font-weight: 500; }
+.compare td { white-space: nowrap; }
+.compare .main th, .compare .main td { font-weight: 800; font-size: 1.05rem; background: #fff6d1; }
+.compare thead button { display: block; margin-left: auto; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 500; text-decoration: underline; cursor: pointer; }
+@media (min-width: 64rem) {
+  .result-peek-dock { display: none; }
+  .solo .calculator > .compare-area { grid-column: 1 / -1; }
+}

@@ -25,19 +25,26 @@ export function abTest(i: AbInput): AbResult {
   return { rateA: pA, rateB: pB, absDiff: diff, relLift: pA > 0 ? diff / pA : null, z, pValue, significant: pValue < alpha, ciLow: diff - zc * seU, ciHigh: diff + zc * seU };
 }
 
-export interface SampleInput { baselinePct: number; relLiftPct: number; confidencePct: number; powerPct: number; dailyVisitors?: number | null }
+/** Sample ratio mismatch: chance of a visitor split this uneven if the test really sent half to each version (chi-square, 1 df). */
+export function splitPValue(visitorsA: number, visitorsB: number): number {
+  return Math.min(1, 2 * (1 - normCdf(Math.abs(visitorsA - visitorsB) / Math.sqrt(visitorsA + visitorsB))));
+}
+
+export interface SampleInput { baselinePct: number; relLiftPct: number; confidencePct: number; powerPct: number; dailyVisitors?: number | null; versions?: number }
 export interface SampleResult { targetPct: number; perVariant: number; total: number; days: number | null }
 
-/** n per group = 2 (z_{1-a/2} + z_{1-b})^2 pbar (1 - pbar) / (p1 - p2)^2 (Penn State STAT 509, 1:1 allocation). Two-sided. */
+/** n per group = 2 (z_{1-a/2} + z_{1-b})^2 pbar (1 - pbar) / (p1 - p2)^2 (Penn State STAT 509, equal groups). Two-sided. `versions` includes the control. */
 export function sampleSize(i: SampleInput): SampleResult | null {
   const p1 = i.baselinePct / 100;
   const p2 = p1 * (1 + i.relLiftPct / 100);
   if (!(p2 > 0 && p2 < 1) || p1 === p2) return null;
-  const alpha = 1 - i.confidencePct / 100;
+  const versions = i.versions ?? 2;
+  // Bonferroni: share the error rate between the comparisons with the control.
+  const alpha = (1 - i.confidencePct / 100) / (versions - 1);
   const beta = 1 - i.powerPct / 100;
   const zs = normInv(1 - alpha / 2) + normInv(1 - beta);
   const pbar = (p1 + p2) / 2;
   const perVariant = Math.ceil((2 * zs * zs * pbar * (1 - pbar)) / ((p1 - p2) * (p1 - p2)));
-  const total = perVariant * 2;
+  const total = perVariant * versions;
   return { targetPct: p2 * 100, perVariant, total, days: i.dailyVisitors ? Math.ceil(total / i.dailyVisitors) : null };
 }

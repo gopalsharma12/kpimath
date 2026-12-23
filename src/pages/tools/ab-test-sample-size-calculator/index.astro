@@ -8,13 +8,15 @@ const steps = [
   'Enter your current conversion rate (the baseline) as a percentage.',
   'Enter the smallest relative improvement worth detecting, for example 20 for a 20% lift.',
   'Keep 95% confidence and 80% power, or change them if you have decided on other values.',
+  'Optionally enter how many versions you will test, counting the original.',
   'Optionally add your daily visitors to see how many days the test needs.',
 ];
 const sources = [
   { title: 'Penn State STAT 509: Example: Comparative Treatment Efficacy Studies (sample size for two proportions)', url: 'https://online.stat.psu.edu/stat509/book/export/html/667' },
+  { title: 'NIST/SEMATECH e-Handbook of Statistical Methods: Bonferroni\'s method', url: 'https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm' },
   { title: 'NIST/SEMATECH e-Handbook of Statistical Methods: Do two samples have the same proportion of defects?', url: 'https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm' },
 ];
-const sourcesNote = "The sample size uses the standard normal-approximation formula for comparing two proportions with equal groups, as given in the Penn State course notes. It assumes a two-sided test, one variant against the control, and a fixed sample size that you reach before looking at results. The duration line (total visitors ÷ daily visitors) is this site's own simple arithmetic and assumes steady traffic.";
+const sourcesNote = "The sample size uses the standard normal-approximation formula for comparing two proportions with equal groups, as given in the Penn State course notes. It assumes a two-sided test, each variant compared with the control, and a fixed sample size that you reach before looking at results. With more than two versions, the error rate is divided by the number of comparisons with the control (Bonferroni's method), which is cautious and asks for more visitors. The duration line (total visitors ÷ daily visitors) is this site's own simple arithmetic and assumes steady traffic.";
 
 const faq = [
   { q: 'What is A/B test sample size?', a: 'It is the number of visitors each version needs before a test can reliably detect a difference of a given size. Too few visitors and a real improvement can look like noise.' },
@@ -23,7 +25,7 @@ const faq = [
   { q: 'What do confidence and power mean?', a: 'Confidence of 95% means a 5% chance of calling a difference real when it is luck. Power of 80% means an 80% chance of catching a real difference of the size you set. Both are conventions, not rules.' },
   { q: 'How long should I run an A/B test?', a: 'Until you reach the planned number of visitors per version, ideally over whole weeks so weekday and weekend behaviour are both included. Do not stop early because the numbers look good.' },
   { q: 'What if I do not have enough traffic?', a: 'Test a bigger change, pick a higher-volume page or step, use a metric nearer the top of the funnel such as clicks, or accept that you can only detect large effects. Running an underpowered test mostly produces noise.' },
-  { q: 'Does this work for more than two versions?', a: 'This calculator covers one variant against a control. For more variants, each extra comparison needs its own sample and a stricter confidence level, so the total traffic needed goes up quickly.' },
+  { q: 'Does this work for more than two versions?', a: 'Yes. Enter the number of versions, counting the original. Each new version is compared with the original, and the error rate is shared between those comparisons, so each version needs more visitors as well. At a 5% baseline and a 20% lift, two versions need about 16,318 visitors in total and four versions need about 43,532.' },
 ];
 ---
 <ToolLayout
@@ -31,7 +33,7 @@ const faq = [
   title="A/B Test Sample Size Calculator"
   description="Free A/B test sample size calculator: enter your baseline rate and the lift to detect to get visitors per variant and how many days the test needs."
   intro="The sample size for an A/B test is the number of visitors each version needs to reliably detect the lift you care about. At a 5% baseline conversion rate and a 20% relative lift, you need about 8,159 visitors per version at 95% confidence and 80% power. Enter yours below."
-  updated="2026-12-14"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
@@ -43,7 +45,8 @@ const faq = [
     <NumberField id="lift" label="Minimum lift to detect (relative)" affix="percent" placeholder="20" example="20" hint="20 means 5% should become 6%." />
     <NumberField id="conf" label="Confidence level" affix="percent" optional placeholder="95" example="95" hint="Optional. Defaults to 95%." />
     <NumberField id="power" label="Power" affix="percent" optional placeholder="80" example="80" hint="Optional. Defaults to 80%." />
-    <NumberField id="daily" label="Daily visitors to the test" optional placeholder="1,000" example="1000" hint="Optional. All visitors entering the test, both versions together." />
+    <NumberField id="versions" label="Versions, counting the original" optional placeholder="2" example="2" hint="Optional. Defaults to 2, a normal A/B test." />
+    <NumberField id="daily" label="Daily visitors to the test" optional placeholder="1,000" example="1000" hint="Optional. All visitors entering the test, every version together." />
   </Calculator>
 
   <div slot="explainer">
@@ -69,22 +72,25 @@ const faq = [
       { id: 'lift', label: 'Minimum lift', minExclusive: 0 },
       { id: 'conf', label: 'Confidence level', optional: true, minExclusive: 50, max: 99.99 },
       { id: 'power', label: 'Power', optional: true, minExclusive: 50, max: 99.99 },
+      { id: 'versions', label: 'Versions', optional: true, min: 2, max: 10 },
       { id: 'daily', label: 'Daily visitors', optional: true, minExclusive: 0 },
     ],
     compute(v, f) {
-      const conf = v.conf ?? 95, power = v.power ?? 80;
-      const r = sampleSize({ baselinePct: v.base!, relLiftPct: v.lift!, confidencePct: conf, powerPct: power, dailyVisitors: v.daily });
+      const conf = v.conf ?? 95, power = v.power ?? 80, versions = v.versions ?? 2;
+      if (!Number.isInteger(versions)) return { message: 'Enter a whole number of versions, such as 3.' };
+      const r = sampleSize({ baselinePct: v.base!, relLiftPct: v.lift!, confidencePct: conf, powerPct: power, dailyVisitors: v.daily, versions });
       if (!r) return { message: 'That lift would take the rate to 100% or above. Enter a smaller lift or baseline.' };
       const rows = [
-        { label: 'Total visitors, both versions', value: f.num(r.total, 0) },
+        { label: versions === 2 ? 'Total visitors, both versions' : `Total visitors, all ${versions} versions`, value: f.num(r.total, 0) },
         { label: 'Rate you are trying to detect', value: `${f.num(r.targetPct, 2, false)}%` },
         { label: 'Confidence and power', value: `${f.num(conf, 2, false)}% and ${f.num(power, 2, false)}%` },
       ];
       let note = `Run the test until each version has about ${f.num(r.perVariant, 0)} visitors, then check the result once. Detecting a smaller lift needs many more: halving the lift roughly quadruples the sample.`;
       if (r.days != null) {
         rows.push({ label: 'Days needed at your traffic', value: `${f.num(r.days, 0)} (${f.num(r.days / 7, 1)} weeks)` });
-        note = `At ${f.num(v.daily!, 0)} visitors a day split across two versions, the test needs about ${f.num(r.days, 0)} days. Round up to whole weeks so weekdays and weekends are both covered, and do not stop early.`;
+        note = `At ${f.num(v.daily!, 0)} visitors a day split across ${versions === 2 ? 'two' : versions} versions, the test needs about ${f.num(r.days, 0)} days. Round up to whole weeks so weekdays and weekends are both covered, and do not stop early.`;
       }
+      if (versions > 2) note += ` With ${versions - 1} new versions, each comparison uses a stricter ${f.num(100 - (100 - conf) / (versions - 1), 2, false)}% confidence level so that extra chances to win do not create false winners.`;
       return {
         label: 'Visitors needed per version',
         headline: f.num(r.perVariant, 0),
