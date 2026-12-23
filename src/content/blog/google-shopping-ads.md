@@ -95,7 +95,7 @@ You have 150 characters, but shoppers may only see the first part. Put the words
 
 A pattern that works for most shops: **what it is, main feature, colour or material, size.** Add the brand at the front if people search for it.
 
-Some things are not allowed in a title. See if you can spot them.
+The other fields of a product row are explained in the [Merchant Center feed guide](/blog/google-merchant-center-feed/). Some things are not allowed in a title. See if you can spot them.
 
 <div class="widget" data-widget="sorter" data-a="Fine" data-b="Fix it"><h3>Game: would you upload this title?</h3><p class="widget-sub">Six product titles, checked against Google's title rules.</p><p class="game-score" aria-live="polite"></p><ol class="sort-list"><li data-answer="b" data-why="Capitals for emphasis are not allowed.">LEATHER WALLET FOR MEN brown</li><li data-answer="a" data-why="Clear product, material, colour and size.">Men's Leather Belt, Brown, 95 cm</li><li data-answer="b" data-why="No shipping, price or sale information in titles. Use the shipping and sale price fields.">Ceramic Vase, Blue, 30 cm, Free Delivery</li><li data-answer="a" data-why="USB is an abbreviation, so the capitals are fine.">USB-C Charging Cable, 2 m, Black</li><li data-answer="b" data-why="Your company name does not belong in the title unless it is the product's brand.">Running Socks, 3 Pack, from Dave's Sports Shop</li><li data-answer="b" data-why="Titles written with generative AI must go in the structured_title field and be labelled as AI-generated.">A good title written by an AI tool, uploaded in the normal title field</li></ol></div>
 

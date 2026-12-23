@@ -102,7 +102,7 @@ Select the ads, press Ctrl+H and replace "2026" with "2027". Look at the result 
 
 ### 3. Copy a campaign to a new market
 
-Copy, paste, rename. Then change these before anything else: location, language, budget, final URLs, currency in the text, and the status. The location is the one people forget, and then the Spanish ads run in the UK.
+Copy, paste, rename. Then change these before anything else: location, budget, final URLs, currency in the text, and the status. The location is the one people forget, and then the Spanish ads run in the UK.
 
 ### 4. Add tracking to every link
 
@@ -161,7 +161,7 @@ Also new:
 
 <!-- [OWNER] Optional: the biggest bulk job you did in Editor, how long it took, and a mistake it saved you from or caused. Delete this comment when filled. -->
 
-<div class="widget" data-widget="sorter" data-a="Editor" data-b="Website"><h3>Game: Editor or website?</h3><p class="widget-sub">Pick the quicker and safer place.</p><p class="game-score" aria-live="polite"></p><ol class="sort-list"><li data-answer="a" data-why="One selection, one find and replace.">Change "Summer sale" to "Winter sale" in 90 ads</li><li data-answer="b" data-why="A single number. Opening Editor and syncing takes longer.">Raise one budget by 5</li><li data-answer="a" data-why="Copy, paste, then change location, language and links.">Copy the UK campaign to use it in Ireland</li><li data-answer="b" data-why="Results are easier to read online, and always current.">See how yesterday went</li><li data-answer="a" data-why="You can work on the copy offline and post later.">Write 30 ads on a train without internet</li><li data-answer="b" data-why="Payments and users are not part of Editor.">Add a new payment card</li></ol></div>
+<div class="widget" data-widget="sorter" data-a="Editor" data-b="Website"><h3>Game: Editor or website?</h3><p class="widget-sub">Pick the quicker and safer place.</p><p class="game-score" aria-live="polite"></p><ol class="sort-list"><li data-answer="a" data-why="One selection, one find and replace.">Change "Summer sale" to "Winter sale" in 90 ads</li><li data-answer="b" data-why="A single number. Opening Editor and syncing takes longer.">Raise one budget by 5</li><li data-answer="a" data-why="Copy, paste, then change location, prices and links.">Copy the UK campaign to use it in Ireland</li><li data-answer="b" data-why="Results are easier to read online, and always current.">See how yesterday went</li><li data-answer="a" data-why="You can work on the copy offline and post later.">Write 30 ads on a train without internet</li><li data-answer="b" data-why="Payments and users are not part of Editor.">Add a new payment card</li></ol></div>
 
 ## Your first hour
 
