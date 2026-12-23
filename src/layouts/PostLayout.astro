@@ -8,6 +8,7 @@ import AdSlot from '../components/AdSlot.astro';
 import Toc from '../components/Toc.astro';
 import Faq from '../components/Faq.astro';
 import JsonLd from '../components/JsonLd.astro';
+import { shareImage } from '../lib/og';
 import { SITE, AUTHORS, CATEGORIES } from '../config';
 import { formatDate, readingMinutes, wordCount, postUrl, type Post } from '../lib/posts';
 import type { MarkdownHeading } from 'astro';
@@ -26,6 +27,7 @@ const articleLd = {
   '@type': 'Article',
   headline: d.title,
   description: d.description,
+  image: new URL(shareImage(postUrl(post)), SITE.url).href,
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   mainEntityOfPage: url,

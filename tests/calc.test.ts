@@ -15,12 +15,12 @@ import { emailRoi } from '../src/lib/calc/email.ts';
 import { funnel } from '../src/lib/calc/funnel.ts';
 import { payback } from '../src/lib/calc/payback.ts';
 import { churn } from '../src/lib/calc/churn.ts';
-import { adsBudget } from '../src/lib/calc/adsbudget.ts';
+import { adsBudget, fromBudget, maxCpc } from '../src/lib/calc/adsbudget.ts';
 import { marketingRoi } from '../src/lib/calc/mroi.ts';
-import { cpl } from '../src/lib/calc/cpl.ts';
+import { cpl, maxCpl } from '../src/lib/calc/cpl.ts';
 import { engagement } from '../src/lib/calc/engagement.ts';
 import { retention } from '../src/lib/calc/retention.ts';
-import { acosToRoas, roasToAcos } from '../src/lib/calc/acos.ts';
+import { acosToRoas, roasToAcos, tacos } from '../src/lib/calc/acos.ts';
 import { mrr } from '../src/lib/calc/mrr.ts';
 import { breakEvenPoint } from '../src/lib/calc/breakeven-units.ts';
 import { nrr } from '../src/lib/calc/nrr.ts';
@@ -383,4 +383,15 @@ test('Net revenue retention: Gainsight worked example', () => {
 test('Engagement by views: TikTok and YouTube worked examples', () => {
   close(engagement(800, 1, null, 20000).byImpressionsPct!, 4); // 800 / 20,000
   close(engagement(450, 12000, 9000, 15000).byFollowersPct, 3.75);
+});
+
+test('TACOS, fixed budget, highest CPC and highest CPL: hand-calculated cases', () => {
+  close(tacos(3000, 40000), 7.5); // PPC Land example
+  close(tacos(50, 500), 10);
+  const b = fromBudget(2000, 3, 1.5); // 1,333.33 clicks, 40 conversions
+  close(b.clicks, 4000 / 3);
+  close(b.conversions, 40);
+  close(b.daily, 2000 / 30.4);
+  close(maxCpc(40, 3), 1.2);
+  close(maxCpl(150, 10), 15);
 });
