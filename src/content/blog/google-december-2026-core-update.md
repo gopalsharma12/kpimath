@@ -27,7 +27,7 @@ faq:
     a: "Google says a small drop like that needs no drastic action and recommends avoiding changes to content that is already performing well. A large, sustained drop, such as position 4 to 29, deserves a deeper assessment."
   - q: "Can I recover from a core update?"
     a: "Google says improvements can take a few days to several months to show, because its systems must learn that the whole site is helpful and reliable over time. If nothing changes after a few months, the next core update may be when it does. It gives no guarantee."
-draft: true
+draft: false
 ---
 
 This page was last checked against Google's Search Status Dashboard on 23 December 2026.

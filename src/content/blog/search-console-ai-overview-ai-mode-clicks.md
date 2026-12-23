@@ -21,7 +21,7 @@ faq:
     a: "Google defines it as the percentage of generative AI responses for a query group that included at least one link to your property. It is shown in five ranges (0 to 20%, 20 to 40%, 40 to 60%, 60 to 80%, 80 to 100%) for groups with more than 100 impressions."
   - q: "Does every site get the query groups card now?"
     a: "No. Google says it is rolling out gradually to a global subset of properties first, so you may not see it yet."
-draft: true
+draft: false
 ---
 
 Google's Search Central Blog announced the update on 1 December 2026 under the title "Deeper insights into your Search generative AI and property group performance in Search Console". This page summarises that announcement and was last checked against it on 23 December 2026.

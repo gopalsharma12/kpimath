@@ -12,7 +12,7 @@ Weekly check (Mondays) for changes that affect advertisers or search traffic. Pu
 
 ## Publish rules
 1. Category `platform-updates` (ads) or `seo-aeo-geo` (search and AI search).
-2. Every claim cites an official page. If only third-party reports exist, say so at the top ("unconfirmed") and hold the guide until confirmed.
+2. Cite official pages only (platform dashboards, help centres, official blogs). Third-party roundups are for finding leads, never as sources. If no official page can be read, hold the guide.
 3. Show "last checked" date in the text and set `updated` when facts change.
 4. Real publish date only, never a future date.
 5. Owner reviews and edits every guide before it goes live (editorial policy).
