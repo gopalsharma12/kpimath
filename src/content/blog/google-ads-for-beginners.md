@@ -2,7 +2,7 @@
 title: "Google Ads for beginners: your first campaign, step by step"
 seoTitle: "Google Ads for Beginners: First Campaign Steps"
 answer: "To start with Google Ads, work out the most you can pay for a click, create the account without a campaign, set up conversion tracking, then build one Search campaign with a small group of closely related keywords. Check the search terms after a few days and block the ones that will never buy."
-description: "Google Ads for beginners: work out what you can pay per click, build one Search campaign, change four settings, and follow a simple plan for two weeks."
+description: "Google Ads for beginners: work out what you can pay per click, build one Search campaign, change five settings, and follow a simple plan for two weeks."
 date: 2026-12-23
 tool: google-ads-budget-calculator
 category: google-ads
@@ -21,6 +21,8 @@ sources:
     url: "https://support.google.com/google-ads/answer/7684791"
   - title: "Google Ads Help: About advanced location options"
     url: "https://support.google.com/google-ads/answer/1722038"
+  - title: "Google Ads Help: Set up AI Max for Search campaigns"
+    url: "https://support.google.com/google-ads/answer/15909989"
   - title: "Google Ads Help: About average daily budgets"
     url: "https://support.google.com/google-ads/answer/6385083"
   - title: "Google Ads Help: About applying recommendations automatically"
@@ -94,9 +96,9 @@ Negative keywords stop your ad from showing. They do not work like normal keywor
 
 <div class="widget" data-widget="sorter" data-a="Pay for it" data-b="Block it"><h3>Game: pay for it or block it?</h3><p class="widget-sub">You run ads for a plumber who does emergency repairs in Leeds. Each search costs you money if it is clicked. What would you do?</p><p class="game-score" aria-live="polite"></p><ol class="sort-list"><li data-answer="a" data-why="Urgent, local and exactly your service.">emergency plumber leeds</li><li data-answer="b" data-why="They want a job, not a plumber. Block jobs, job, salary and careers.">plumber jobs leeds</li><li data-answer="b" data-why="They plan to do it themselves. Block how to and diy, at least at first.">how to fix a leaking tap</li><li data-answer="a" data-why="A specific problem that needs someone today.">burst pipe repair near me</li><li data-answer="b" data-why="Training searches bring students. Block course and training.">plumbing course leeds</li><li data-answer="a" data-why="Price questions often come just before a call. Show your call-out fee in the ad.">plumber call out cost leeds</li><li data-answer="b" data-why="A shop for parts, not a repair. Block parts and supplies.">plumbing supplies leeds</li></ol></div>
 
-## Step 4: build the campaign and change four settings
+## Step 4: build the campaign and change five settings
 
-Create a new campaign, choose **Sales**, **Leads** or **Website traffic**, then **Search**. The screens change often, but look for these four:
+Create a new campaign, choose **Sales**, **Leads** or **Website traffic**, then **Search**. The screens change often, but look for these five:
 
 | Setting | What to choose first | Why |
 | --- | --- | --- |
@@ -104,8 +106,9 @@ Create a new campaign, choose **Sales**, **Leads** or **Website traffic**, then 
 | Search partners | Off | Learn from Google's own results first, then test |
 | Location options | Presence | The wider option also includes people only interested in the place |
 | Bidding | Clicks, with a maximum bid | Move to conversions once you have some |
+| AI Max | Off | It is on by default, and it needs sales data to work well |
 
-These are my starting choices for a small local business, not Google's defaults. Google recommends the wider location option in many cases, and for a hotel or an event it makes sense, because the customers are somewhere else.
+These are my starting choices for a small local business, not Google's defaults. The [AI Max guide](/blog/google-ads-ai-max/) explains that last one. Google recommends the wider location option in many cases, and for a hotel or an event it makes sense, because the customers are somewhere else.
 
 For the budget, divide what you can spend in a month by 30.4. Google can spend up to twice your daily amount on a busy day, but not more than 30.4 times it in a month for most campaigns. So 10 a day can be 20 on a Tuesday, and still no more than 304 for the month.
 

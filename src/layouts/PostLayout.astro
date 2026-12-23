@@ -305,4 +305,23 @@ const articleLd = {
     w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
     show();
   });
+
+  // 11. Campaign plan check: clicks, sales and cost per sale for a budget, plus two harder cases.
+  document.querySelectorAll<HTMLElement>('[data-widget="planner"]').forEach((w) => {
+    const get = (n: string) => parseFloat(w.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = w.querySelector<HTMLElement>('.widget-out')!;
+    const fmt = (n: number, d = 2) => n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const show = () => {
+      const b = get('b'), c = get('c'), r = get('r'), p = get('p');
+      if (![b, c, r, p].every((n) => n > 0) || r > 100) { out.textContent = 'Enter your numbers to check the plan.'; return; }
+      const clicks = b / c, sales = (clicks * r) / 100, cpa = c / (r / 100);
+      const verdict = cpa * 2 <= p ? 'It would still not lose money if only half as many visitors bought.'
+        : cpa * 1.5 <= p ? 'It survives clicks that cost 50% more, but not half the conversion rate.'
+        : cpa <= p ? 'It works only if things go as expected. Clicks that cost 50% more would lose money.'
+        : 'It loses money on each sale. Change the page, the price or the keywords first.';
+      out.textContent = `About ${fmt(clicks, 0)} clicks and ${fmt(sales, 1)} sales, at ${fmt(cpa)} per sale. Profit after ads: ${fmt(sales * p - b, 0)}. ${verdict}${sales < 10 ? ' Fewer than 10 sales is a very small test.' : ''}`;
+    };
+    w.querySelectorAll('input').forEach((i) => i.addEventListener('input', show));
+    show();
+  });
 </script>
