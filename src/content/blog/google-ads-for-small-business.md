@@ -141,7 +141,7 @@ The first point is the important one. If the account belongs to the agency, your
 
 - **The area is too big.** Set it to people *in* your area. Otherwise you may pay for somebody far away who only typed the town's name.
 - **Other websites.** Untick the Display Network in a Search campaign.
-- **Changes you did not make.** Google can apply some recommendations automatically. Look under Recommendations, Auto-apply, and switch off what you do not want.
+- **Changes you did not make.** Google can apply some recommendations automatically. Look under Recommendations, Auto-apply, and switch off what you do not want. The [optimization score guide](/blog/google-ads-optimization-score/) goes through the list.
 - **Job seekers and do-it-yourselfers.** Block "jobs", "salary", "course" and "how to" from day one.
 - **Phone calls nobody answers.** Paying for a call and letting it ring is the most expensive leak of all.
 

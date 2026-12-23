@@ -110,7 +110,7 @@ Sometimes. In the PPC.io data without brand, broad clicks cost 4.80 dollars and 
 
 1. **Check the basics:** you count sales correctly and have at least about 30 a month in the campaign. That number is my rule of thumb.
 2. **Take one campaign** that already makes money. Not a new one.
-3. **Use an experiment,** so half of the traffic stays as it was.
+3. **Use an experiment,** so half of the traffic stays as it was. The [experiments guide](/blog/google-ads-experiments/) shows how.
 4. **Give it four weeks.** Read the search terms twice a week, and block what is clearly wrong.
 5. **Compare cost per sale without brand searches.** If sales come from forms, compare good leads and not all leads.
 

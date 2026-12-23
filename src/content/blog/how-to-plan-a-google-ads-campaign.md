@@ -153,7 +153,7 @@ If your sale depends on a season, count backwards from the day people **buy**, n
 
 ## What about Google's own planning tools?
 
-**Keyword Planner** gives search volumes, bid ranges and forecasts, and it suits a new campaign. **Performance Planner** models what happens if you change budgets or targets across campaigns that already run. Google says some campaigns cannot be forecast, so new ones often will not appear until they have history.
+**Keyword Planner** gives search volumes, bid ranges and forecasts, and it suits a new campaign. **Performance Planner** ([how to read it](/blog/google-ads-performance-planner/)) models what happens if you change budgets or targets across campaigns that already run. Google says some campaigns cannot be forecast, so new ones often will not appear until they have history.
 
 Both predict from the past. They do not know that your page is slow or that a rival starts a sale on Monday. Use them for the first draft of your numbers and use the test to correct them.
 
