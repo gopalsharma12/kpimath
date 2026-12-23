@@ -74,4 +74,6 @@ I set the daily budget by dividing the total monthly budget by 30.4, which is th
 - Match ads to searches closely, so you pay for clicks from people who want what you offer.
 - Check CPC against what a conversion is worth, with the <a href="/tools/cpc-calculator/">CPC calculator</a> and your break-even CPA.
 
+Paid clicks are not the only way to be found on Google. The guide to [SEO, AEO and GEO](/blog/seo-vs-aeo-vs-geo/) covers search results and AI answers you do not pay for by the click.
+
 For how the auction and campaign types work, see [What is Google Ads](/blog/what-is-google-ads/).

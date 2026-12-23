@@ -3,17 +3,19 @@ import ToolLayout from '../../../layouts/ToolLayout.astro';
 import Calculator from '../../../components/tools/Calculator.astro';
 import NumberField from '../../../components/tools/NumberField.astro';
 import ToolRef from '../../../components/tools/ToolRef.astro';
+import { breakEvenOrders } from '../../../lib/calc/email';
 
 const steps = [
   'Choose your currency. It only changes how numbers are shown; nothing is converted.',
   'Enter how many emails you sent, and the click rate and the share of clicks that ordered.',
   'Enter your average order value and the total cost of the campaign: software, creative and time.',
   'Optionally add your gross margin to see ROI on profit, not only on revenue.',
+  'Open the extra fields for a stricter result that leaves out orders you would have had anyway and counts the cost of unsubscribes.',
 ];
 const sources = [
   { title: 'Corporate Finance Institute: Return on Investment (ROI) formula', url: 'https://corporatefinanceinstitute.com/resources/knowledge/other/return-on-investment-roi-formula/' },
 ];
-const sourcesNote = "ROI as gain divided by the cost of the investment follows the Corporate Finance Institute, which also notes that ROI ignores time and depends on which costs you count. The email funnel (emails × click rate × conversion rate × order value) and the profit-based version using gross margin are this site's own arithmetic.";
+const sourcesNote = "ROI as gain divided by the cost of the investment follows the Corporate Finance Institute, which also notes that ROI ignores time and depends on which costs you count. The email funnel (emails × click rate × conversion rate × order value), the profit-based version using gross margin, the break-even orders and the stricter result are this site's own arithmetic.";
 
 const faq = [
   { q: 'What is email marketing ROI?', a: 'It is the gain from your email marketing relative to what it cost. Subtract the cost from the revenue or profit email produced, then divide by the cost. An ROI of 125% means every 1 spent returned 1.25 on top of the cost.' },
@@ -21,6 +23,7 @@ const faq = [
   { q: 'Should I use revenue or profit?', a: 'Profit is the safer measure. ROI on revenue treats product costs as free, so it overstates the return. With a 50% margin the same campaign earns 450 of gross profit, and ROI falls from 125% to 12.5%. This calculator shows both when you enter a margin.' },
   { q: 'Which costs should I include?', a: 'Include the email platform, list or data costs, design and copy, discounts you gave, and the time of the people who built and sent it. Leaving costs out inflates ROI, and the result can vary a lot with which ones you count.' },
   { q: 'Why does this use clicks instead of opens?', a: 'Clicks are a more dependable base than opens, because privacy features in some mail apps can register opens that never happened. Starting from clicks and orders also lines up with the figures in your store or analytics.' },
+  { q: 'How many orders does an email need to break even?', a: 'Divide the campaign cost by the gross profit on one order. A 400 campaign selling 60 orders at a 50% margin earns 30 each, so it needs 400 ÷ 30 = 13.3, which means 14 orders.' },
   { q: 'What is a good email ROI?', a: 'This page gives no benchmark, because published figures differ widely by method and industry. Compare each campaign with your own earlier sends and with your other channels, using the same costs every time.' },
   { q: 'Does ROI include repeat purchases?', a: 'Not here. It counts only the orders you enter. If email brings customers back repeatedly, the true value is higher, and you can estimate it with a customer lifetime value calculation.' },
 ];
@@ -30,20 +33,28 @@ const faq = [
   title="Email Marketing ROI Calculator"
   description="Free email marketing ROI calculator: enter emails sent, click and conversion rates, order value and cost to get revenue, ROI and cost per order."
   intro="Email marketing ROI is the gain from a campaign divided by its cost: (revenue − cost) ÷ cost. Sending 20,000 emails with a 2.5% click rate, 3% of clicks ordering at 60 each, for a 400 cost, earns 900 and an ROI of 125% on revenue. Enter yours below."
-  updated="2026-12-14"
+  updated="2026-12-23"
   steps={steps}
   sources={sources}
   sourcesNote={sourcesNote}
   faq={faq}
   relatedTools={['roas-calculator', 'customer-lifetime-value-calculator', 'ctr-calculator', 'conversion-rate-calculator', 'marketing-roi-calculator', 'utm-builder']}
 >
-  <Calculator>
+  <Calculator share>
     <NumberField id="sent" label="Emails sent" placeholder="20,000" example="20000" hint="Emails delivered across the campaign or period." />
     <NumberField id="click" label="Click rate" affix="percent" placeholder="2.5" example="2.5" hint="Clicks as a share of emails sent." />
     <NumberField id="conv" label="Conversion rate" affix="percent" placeholder="3" example="3" hint="Share of clicks that placed an order." />
     <NumberField id="aov" label="Average order value" affix="money" placeholder="60" example="60" hint="What a customer pays per order." />
     <NumberField id="cost" label="Total campaign cost" affix="money" placeholder="400" example="400" hint="Platform, creative, discounts and time." />
     <NumberField id="margin" label="Gross margin" affix="percent" optional placeholder="50" example="50" hint="Optional. Adds ROI based on profit, not revenue." />
+    <details class="more-fields">
+      <summary>Get a stricter result (needs your gross margin)</summary>
+      <div class="more-grid">
+        <NumberField id="anyway" label="Orders you would have had anyway" affix="percent" optional placeholder="20" hint="Your estimate. A holdout test gives a better one." />
+        <NumberField id="unsub" label="Unsubscribe rate" affix="percent" optional placeholder="0.1" hint="Unsubscribes as a share of emails sent." />
+        <NumberField id="subvalue" label="Yearly profit per subscriber" affix="money" optional placeholder="2" hint="Used to put a cost on each unsubscribe." />
+      </div>
+    </details>
   </Calculator>
 
   <div slot="explainer">
@@ -55,6 +66,29 @@ const faq = [
     <p>A store sends 20,000 emails. A 2.5% click rate gives 500 clicks, and 3% of those order, so 15 orders at 60 each is <strong>900</strong> of revenue. The campaign cost 400, so ROI on revenue is (900 − 400) ÷ 400 = <strong>125%</strong>, with 0.045 of revenue per email and 26.67 of cost per order.</p>
     <p>With a 50% gross margin, those orders made 450 of gross profit. ROI on profit is (450 − 400) ÷ 400 = <strong>12.5%</strong>. The campaign paid for itself, but with far less to spare than the revenue figure suggested.</p>
 
+    <h2>How many orders do you need to break even?</h2>
+    <p><span class="formula">break-even orders = campaign cost ÷ (order value × gross margin)</span></p>
+    <p>Each order in the example earns 60 × 50% = 30 of gross profit, so the campaign needs 400 ÷ 30 = 13.3, or 14 orders. It got 15. This table shows the break-even orders for a 400 campaign.</p>
+    <table>
+      <thead><tr><th scope="col">Order value</th>{[30, 50, 70].map((m) => <th scope="col">{m}% margin</th>)}</tr></thead>
+      <tbody>
+        {[25, 60, 100, 250].map((a) => <tr><td>{a}</td>{[30, 50, 70].map((m) => <td>{Math.ceil(breakEvenOrders(400, a, m))}</td>)}</tr>)}
+      </tbody>
+    </table>
+
+    <h2>Did the email cause the sale?</h2>
+    <p>Some people on your list would have bought without the email. If you count their orders, the return looks better than it is. Say 20% of the orders above would have come anyway. Gross profit from the email drops from 450 to 360, which is less than the 400 it cost.</p>
+    <p>Sending also costs you subscribers. If 0.1% of 20,000 people unsubscribe, that is 20 people, and at 2 of yearly profit each it costs another 40. The stricter result is 360 − 40 − 400 = <strong>−80</strong>, an ROI of −20%.</p>
+    <p>To replace the guess with data, run a holdout test: leave a random 10% of the list out of a send, then compare orders per person in the two groups over the same days.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Reporting ROI on revenue only.</strong> The example shows 125% on revenue and 12.5% on profit. Only one of those pays the bills.</li>
+      <li><strong>Forgetting the time spent.</strong> A cheap email tool still needs someone to write, design and test.</li>
+      <li><strong>Mixing up click rates.</strong> This page uses clicks ÷ emails sent. Some tools report clicks ÷ opens, which is a much higher figure and would inflate your result.</li>
+      <li><strong>Judging one send.</strong> With 15 orders, a few more or fewer changes the answer. Add up a month or a quarter before you decide.</li>
+    </ul>
+
     <h2>Reading the result</h2>
     <p>Judge email by the profit it adds, and compare it with paid channels on the same footing: put the same orders into the <ToolRef slug="roas-calculator" text="ROAS calculator" /> and check the click side with the <ToolRef slug="ctr-calculator" text="CTR calculator" />. Email often also brings repeat buyers, so weigh the first order against <ToolRef slug="customer-lifetime-value-calculator" text="customer lifetime value" />.</p>
   </div>
@@ -62,7 +96,7 @@ const faq = [
 
 <script>
   import { mountCalculator } from '../../../lib/tool-ui';
-  import { emailRoi } from '../../../lib/calc/email';
+  import { emailRoi, breakEvenOrders, realEmailProfit } from '../../../lib/calc/email';
 
   mountCalculator({
     fields: [
@@ -72,7 +106,11 @@ const faq = [
       { id: 'aov', label: 'Average order value', min: 0 },
       { id: 'cost', label: 'Total campaign cost', min: 0 },
       { id: 'margin', label: 'Gross margin', optional: true, min: 0, max: 100 },
+      { id: 'anyway', label: 'Orders you would have had anyway', optional: true, min: 0, max: 100 },
+      { id: 'unsub', label: 'Unsubscribe rate', optional: true, min: 0, max: 100 },
+      { id: 'subvalue', label: 'Yearly profit per subscriber', optional: true, min: 0 },
     ],
+    share: true,
     compute(v, f) {
       const r = emailRoi({ sent: v.sent!, clickPct: v.click!, convPct: v.conv!, aov: v.aov!, cost: v.cost!, marginPct: v.margin });
       if (r.roiRevenuePct == null) return { message: 'Enter a campaign cost above 0 to calculate ROI. Even free emails cost time.' };
@@ -94,6 +132,18 @@ const faq = [
         note = r.roiProfitPct >= 0
           ? `After product costs, the campaign made ${f.money(r.grossProfit!)} of gross profit on a ${f.money(v.cost!)} cost, an ROI of ${sign(r.roiProfitPct)}. That is lower than the ${sign(r.roiRevenuePct)} on revenue.`
           : `After product costs, the campaign made ${f.money(r.grossProfit!)} of gross profit on a ${f.money(v.cost!)} cost, so it lost money on the first orders. Repeat purchases may still make it worthwhile.`;
+      }
+      const unit = v.aov! * ((v.margin ?? 100) / 100);
+      if (unit > 0) rows.push({ label: 'Orders needed to break even', value: f.num(Math.ceil(breakEvenOrders(v.cost!, v.aov!, v.margin) - 1e-9), 0) });
+      if (v.anyway != null || (v.unsub != null && v.subvalue != null)) {
+        if (r.grossProfit == null) note += ' Add your gross margin to get the stricter result.';
+        else {
+          const s = realEmailProfit({ grossProfit: r.grossProfit, cost: v.cost!, sent: v.sent!, anywayPct: v.anyway ?? 0, unsubPct: v.unsub ?? 0, subscriberValue: v.subvalue ?? 0 });
+          rows.push({ label: 'Profit the email added', value: f.money(s.extraProfit) });
+          if (s.listLoss > 0) rows.push({ label: 'Cost of unsubscribes', value: f.money(s.listLoss) });
+          rows.push({ label: 'Stricter ROI', value: sign(s.roiPct) });
+          note += s.net >= 0 ? ` On the stricter count it still made ${f.money(s.net)}.` : ` On the stricter count it lost ${f.money(-s.net)}.`;
+        }
       }
       return {
         label,

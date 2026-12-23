@@ -39,3 +39,15 @@ export function emailRoi({ sent, clickPct, convPct, aov, cost, marginPct }: Emai
     costPerOrder: orders > 0 ? cost / orders : null,
   };
 }
+
+/** Orders needed to cover the cost, counting gross profit when a margin is given. */
+export const breakEvenOrders = (cost: number, aov: number, marginPct?: number | null) => cost / (aov * ((marginPct ?? 100) / 100));
+
+export interface RealResult { extraProfit: number; listLoss: number; net: number; roiPct: number }
+/** Profit after leaving out orders that would have come anyway and the value of people who unsubscribed. */
+export function realEmailProfit(i: { grossProfit: number; cost: number; sent: number; anywayPct: number; unsubPct: number; subscriberValue: number }): RealResult {
+  const extraProfit = i.grossProfit * (1 - i.anywayPct / 100);
+  const listLoss = i.sent * (i.unsubPct / 100) * i.subscriberValue;
+  const net = extraProfit - listLoss - i.cost;
+  return { extraProfit, listLoss, net, roiPct: (net / i.cost) * 100 };
+}
