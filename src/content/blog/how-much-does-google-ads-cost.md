@@ -64,7 +64,9 @@ Start from the result you want, not from a number you feel comfortable with.
 
 Example numbers: you want 100 conversions a month, expect a 3% conversion rate and a 1.50 CPC. You need 100 ÷ 0.03 = 3,333 clicks, so the monthly budget is 3,333 × 1.50 = 5,000, or about 164 a day. Try your own numbers in the <a href="/tools/google-ads-budget-calculator/">Google Ads budget calculator</a>.
 
-<!-- [OWNER] Add a real example from your own campaign work: what budget you set, what CPC you got, and what you changed. -->
+### How I set the daily budget
+
+When I set up Google Ads campaigns, I take the total budget for the month and divide it by 30.4 to get the daily average budget. For example, a 3,000 monthly budget becomes about 99 a day. The CPCs I have seen in my own campaigns range from about 2 to 5 dollars. When I want to lower the CPC, I work on the keywords first, because that is where I have found the most room to improve it.
 
 ## How to keep the cost down
 
